@@ -1,0 +1,31 @@
+City data + query are usable.
+  src/city/cityQuery.ts: CityData(json, bin) (no three; runs in Node), loadCityData(base = 'city/') in the browser, fetchBin/unpack for gzipped .bin.
+  Node: json = public/city/city.json; bin = gunzipSync(public/city/city.bin) as an exact ArrayBuffer (see src/city/cityQuery.test.ts).
+  Extras beyond CityQuery: spawns [{x,z,heading}] (>320 m from every garage), lots, pois[].sub, base(x,z), kerbDist(x,z), surface(x,z).
+  nearestRoad(): returns ONE reused object (copy what you keep); t = metres from node a along the edge; heading = direction a -> b.
+  collide(): out must hold ready-made Contact objects; deepest first.
+  POI heading: the way out (towards the street). garage/paint/hide 'deck','wash': drive in from the street, reverse out. hide 'bridge': an alley under a building.
+  breakers: stand on the pavement, r 10, not solid. stops: at the kerb, heading = traffic direction. One-way streets and streets with a raised median (two one-way edges) exist: edge.oneway, driven a -> b. Otherwise keep right of the centre line.
+  Note: Node's strip-types cannot strip `enum Surface`; import it as a type only, or run with --experimental-transform-types.
+
+  Low solids (barriers, stone beds, statue feet from tools/city/.cache/dressing_solids.json) stop cars and do not block sight (city.json 'low').
+  Light rail: every mapped track has its bed in the roadway; station platforms are islands with a 12 cm kerb (city.json 'platforms').
+  city.bin and the .r16.gz fields travel as differences; CityData and fetchBin() undo it.
+
+Renderer side
+  src/city/city.ts: City.load(onProgress), .query (CityData), .root, .update(dt, camera, focus), .setBreakers, .setRoadblocks, .marks (the hand-made landmarks, already loaded and in .root: do not load them a second time).
+  city.marks.patchRoofs(fields, outlines) (outlines = /city/landmarks/outlines.json) gives their true roofs to the light; the field loader may call it before the light is baked.
+  public/city/roofs.r16 and ground.r16 (raw) are for tools only; the game loads the .gz with fetchBin(). Leave the raw ones and provenance.json out of the deployed site.
+  The open structures (garages, canopies, car washes, decks, underpasses) are not in roofs.r16: their lamps reach their floors; their shadows come from the near shadow map.
+
+Map: x -2064..4236, z -892..924 (tools/city/area.py is the one place for it): downtown, the Avenues' edge, 600 South with Trolley Square, the whole campus with hospital, Fort Douglas and Research Park.
+  CITY_EAST=0 bakes the smaller map of before (x to 2186, z to 686). CITY_OUT=<folder>/ writes elsewhere than public/city; look at it with /dev/city.html?data=/<folder>/ .
+  At the start the bake reads docs/landmarks.json and public/city/landmarks/skip.json + outlines.json: models finished later need 'again mesh fields far', until then the plain house stands in them.
+
+Bake: run in D:/rally/Getaway
+  D:/rally/geo/.venv/Scripts/python.exe -u tools/city/bake.py all                      everything
+  D:/rally/geo/.venv/Scripts/python.exe -u tools/city/bake.py again mesh fields far    when only street_facts, dressing or landmarks have grown (keeps the street network)
+Check afterwards
+  D:/rally/geo/.venv/Scripts/python.exe tools/city/check_lights.py      signals and lamps against the map
+  D:/rally/geo/.venv/Scripts/python.exe tools/city/trax.py              share of the mapped tracks on a bed
+  node --test --experimental-strip-types src/city/cityQuery.test.ts

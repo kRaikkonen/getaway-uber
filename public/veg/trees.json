@@ -1,0 +1,7376 @@
+{
+ "formatVersion": 1,
+ "stride": 64,
+ "source": "RallyGame TreeLibrary.asset (generated, own C# tree generator)",
+ "kinds": [
+  {
+   "name": "gambel_oak",
+   "form": "broadleaf",
+   "variants": [
+    {
+     "lods": [
+      {
+       "vertexOffset": 0,
+       "vertexCount": 9397,
+       "indexOffset": 601408,
+       "indexBytes": 2,
+       "indexCount": 17544,
+       "submeshes": [
+        [
+         0,
+         5364
+        ],
+        [
+         5364,
+         12180
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 636496,
+       "vertexCount": 2535,
+       "indexOffset": 798736,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1104
+        ],
+        [
+         1104,
+         3396
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 807736,
+       "vertexCount": 536,
+       "indexOffset": 842040,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      20.0,
+      60.0,
+      125.0
+     ],
+     "wood": "M_Tree_gambel_oak_Wood",
+     "foliage": "M_Tree_gambel_oak_Foliage",
+     "height": 4.6584473,
+     "crownRadius": 1.6889813,
+     "crownBase": 0.8960476,
+     "trunkRadius": 0.6745871
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 843840,
+       "vertexCount": 9200,
+       "indexOffset": 1432640,
+       "indexBytes": 2,
+       "indexCount": 17268,
+       "submeshes": [
+        [
+         0,
+         5388
+        ],
+        [
+         5388,
+         11880
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 1467176,
+       "vertexCount": 2542,
+       "indexOffset": 1629864,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1092
+        ],
+        [
+         1092,
+         3408
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 1638864,
+       "vertexCount": 532,
+       "indexOffset": 1672912,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      20.0,
+      60.0,
+      125.0
+     ],
+     "wood": "M_Tree_gambel_oak_Wood",
+     "foliage": "M_Tree_gambel_oak_Foliage",
+     "height": 4.4354854,
+     "crownRadius": 1.5403949,
+     "crownBase": 0.99169505,
+     "trunkRadius": 0.5718789
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 1674712,
+       "vertexCount": 7954,
+       "indexOffset": 2183768,
+       "indexBytes": 2,
+       "indexCount": 15234,
+       "submeshes": [
+        [
+         0,
+         5376
+        ],
+        [
+         5376,
+         9858
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 2214236,
+       "vertexCount": 2562,
+       "indexOffset": 2378204,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1080
+        ],
+        [
+         1080,
+         3420
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 2387204,
+       "vertexCount": 528,
+       "indexOffset": 2420996,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      20.0,
+      60.0,
+      125.0
+     ],
+     "wood": "M_Tree_gambel_oak_Wood",
+     "foliage": "M_Tree_gambel_oak_Foliage",
+     "height": 4.5238547,
+     "crownRadius": 1.5528384,
+     "crownBase": 1.102592,
+     "trunkRadius": 0.68522674
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 2422796,
+       "vertexCount": 9024,
+       "indexOffset": 3000332,
+       "indexBytes": 2,
+       "indexCount": 16800,
+       "submeshes": [
+        [
+         0,
+         5388
+        ],
+        [
+         5388,
+         11412
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 3033932,
+       "vertexCount": 2562,
+       "indexOffset": 3197900,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1092
+        ],
+        [
+         1092,
+         3408
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 3206900,
+       "vertexCount": 528,
+       "indexOffset": 3240692,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      20.0,
+      60.0,
+      125.0
+     ],
+     "wood": "M_Tree_gambel_oak_Wood",
+     "foliage": "M_Tree_gambel_oak_Foliage",
+     "height": 4.1981263,
+     "crownRadius": 1.4127719,
+     "crownBase": 0.9559959,
+     "trunkRadius": 0.8108523
+    }
+   ],
+   "card": {
+    "material": "M_Tree_gambel_oak_Card",
+    "rects": [
+     [
+      0.025878906,
+      0.0009765625,
+      0.4741211,
+      0.49902344
+     ],
+     [
+      0.5576172,
+      0.0009765625,
+      0.9423828,
+      0.49902344
+     ],
+     [
+      0.03955078,
+      0.50097656,
+      0.46044922,
+      0.99902344
+     ],
+     [
+      0.53027344,
+      0.50097656,
+      0.9692383,
+      0.99902344
+     ]
+    ],
+    "aspect": [
+     0.9,
+     0.77254903,
+     0.845098,
+     0.8813726
+    ]
+   }
+  },
+  {
+   "name": "bigtooth_maple",
+   "form": "broadleaf",
+   "variants": [
+    {
+     "lods": [
+      {
+       "vertexOffset": 3242492,
+       "vertexCount": 9681,
+       "indexOffset": 3862076,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5364
+        ],
+        [
+         5364,
+         12636
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 3898076,
+       "vertexCount": 2545,
+       "indexOffset": 4060956,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1092
+        ],
+        [
+         1092,
+         3408
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 4069956,
+       "vertexCount": 528,
+       "indexOffset": 4103748,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      30.759718,
+      92.27915,
+      192.24823
+     ],
+     "wood": "M_Tree_bigtooth_maple_Wood",
+     "foliage": "M_Tree_bigtooth_maple_Foliage",
+     "height": 7.6899295,
+     "crownRadius": 1.9955691,
+     "crownBase": 2.5227396,
+     "trunkRadius": 0.64388436
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 4105548,
+       "vertexCount": 9588,
+       "indexOffset": 4719180,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5364
+        ],
+        [
+         5364,
+         12636
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 4755180,
+       "vertexCount": 2535,
+       "indexOffset": 4917420,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1104
+        ],
+        [
+         1104,
+         3396
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 4926420,
+       "vertexCount": 536,
+       "indexOffset": 4960724,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      30.932383,
+      92.79715,
+      193.3274
+     ],
+     "wood": "M_Tree_bigtooth_maple_Wood",
+     "foliage": "M_Tree_bigtooth_maple_Foliage",
+     "height": 7.7330956,
+     "crownRadius": 2.2853394,
+     "crownBase": 2.4057212,
+     "trunkRadius": 0.61961806
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 4962524,
+       "vertexCount": 9672,
+       "indexOffset": 5581532,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5376
+        ],
+        [
+         5376,
+         12624
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 5617532,
+       "vertexCount": 2545,
+       "indexOffset": 5780412,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1092
+        ],
+        [
+         1092,
+         3408
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 5789412,
+       "vertexCount": 528,
+       "indexOffset": 5823204,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      27.50653,
+      82.51959,
+      171.91582
+     ],
+     "wood": "M_Tree_bigtooth_maple_Wood",
+     "foliage": "M_Tree_bigtooth_maple_Foliage",
+     "height": 6.8766327,
+     "crownRadius": 2.0322313,
+     "crownBase": 2.0808864,
+     "trunkRadius": 0.6009138
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 5825004,
+       "vertexCount": 10148,
+       "indexOffset": 6474476,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         4500
+        ],
+        [
+         4500,
+         13500
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 6510476,
+       "vertexCount": 2572,
+       "indexOffset": 6675084,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1080
+        ],
+        [
+         1080,
+         3420
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 6684084,
+       "vertexCount": 528,
+       "indexOffset": 6717876,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      25.067204,
+      75.201614,
+      156.67003
+     ],
+     "wood": "M_Tree_bigtooth_maple_Wood",
+     "foliage": "M_Tree_bigtooth_maple_Foliage",
+     "height": 6.266801,
+     "crownRadius": 1.5977865,
+     "crownBase": 2.4138973,
+     "trunkRadius": 0.5324582
+    }
+   ],
+   "card": {
+    "material": "M_Tree_bigtooth_maple_Card",
+    "rects": [
+     [
+      0.08984375,
+      0.0009765625,
+      0.41015625,
+      0.49902344
+     ],
+     [
+      0.5839844,
+      0.0009765625,
+      0.9160156,
+      0.49902344
+     ],
+     [
+      0.08642578,
+      0.50097656,
+      0.41308594,
+      0.99902344
+     ],
+     [
+      0.5786133,
+      0.50097656,
+      0.92089844,
+      0.99902344
+     ]
+    ],
+    "aspect": [
+     0.6431373,
+     0.6666667,
+     0.65588236,
+     0.6872549
+    ]
+   }
+  },
+  {
+   "name": "aspen",
+   "form": "broadleaf",
+   "variants": [
+    {
+     "lods": [
+      {
+       "vertexOffset": 6719676,
+       "vertexCount": 9961,
+       "indexOffset": 7357180,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5040
+        ],
+        [
+         5040,
+         12960
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 7393180,
+       "vertexCount": 2616,
+       "indexOffset": 7560604,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1020
+        ],
+        [
+         1020,
+         3480
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 7569604,
+       "vertexCount": 540,
+       "indexOffset": 7604164,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      34.37443,
+      103.12329,
+      214.8402
+     ],
+     "wood": "M_Tree_aspen_Wood",
+     "foliage": "M_Tree_aspen_Foliage",
+     "height": 8.593608,
+     "crownRadius": 1.7627705,
+     "crownBase": 3.562541,
+     "trunkRadius": 0.087772004
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 7605964,
+       "vertexCount": 10363,
+       "indexOffset": 8269196,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         3972
+        ],
+        [
+         3972,
+         14028
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 8305196,
+       "vertexCount": 2684,
+       "indexOffset": 8476972,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         828
+        ],
+        [
+         828,
+         3672
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 8485972,
+       "vertexCount": 540,
+       "indexOffset": 8520532,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      38.10942,
+      114.32826,
+      238.18388
+     ],
+     "wood": "M_Tree_aspen_Wood",
+     "foliage": "M_Tree_aspen_Foliage",
+     "height": 9.527355,
+     "crownRadius": 1.6306663,
+     "crownBase": 5.1699843,
+     "trunkRadius": 0.101957135
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 8522332,
+       "vertexCount": 9900,
+       "indexOffset": 9155932,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5196
+        ],
+        [
+         5196,
+         12804
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 9191932,
+       "vertexCount": 2599,
+       "indexOffset": 9358268,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1068
+        ],
+        [
+         1068,
+         3432
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 9367268,
+       "vertexCount": 540,
+       "indexOffset": 9401828,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      33.66071,
+      100.98213,
+      210.37944
+     ],
+     "wood": "M_Tree_aspen_Wood",
+     "foliage": "M_Tree_aspen_Foliage",
+     "height": 8.415177,
+     "crownRadius": 1.7804083,
+     "crownBase": 3.3658705,
+     "trunkRadius": 0.085986145
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 9403628,
+       "vertexCount": 10139,
+       "indexOffset": 10052524,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         4560
+        ],
+        [
+         4560,
+         13440
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 10088524,
+       "vertexCount": 2650,
+       "indexOffset": 10258124,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         924
+        ],
+        [
+         924,
+         3576
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 10267124,
+       "vertexCount": 540,
+       "indexOffset": 10301684,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      38.783756,
+      116.35127,
+      242.39848
+     ],
+     "wood": "M_Tree_aspen_Wood",
+     "foliage": "M_Tree_aspen_Foliage",
+     "height": 9.695939,
+     "crownRadius": 1.7606852,
+     "crownBase": 4.9941998,
+     "trunkRadius": 0.10051755
+    }
+   ],
+   "card": {
+    "material": "M_Tree_aspen_Card",
+    "rects": [
+     [
+      0.0009765625,
+      0.001953125,
+      0.24902344,
+      0.9873047
+     ],
+     [
+      0.26953125,
+      0.001953125,
+      0.47998047,
+      0.9980469
+     ],
+     [
+      0.50097656,
+      0.001953125,
+      0.74902344,
+      0.953125
+     ],
+     [
+      0.76220703,
+      0.001953125,
+      0.9873047,
+      0.9980469
+     ]
+    ],
+    "aspect": [
+     0.50346875,
+     0.422549,
+     0.52156055,
+     0.45196077
+    ]
+   }
+  },
+  {
+   "name": "douglas_fir",
+   "form": "conifer",
+   "variants": [
+    {
+     "lods": [
+      {
+       "vertexOffset": 10303484,
+       "vertexCount": 9721,
+       "indexOffset": 10925628,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5376
+        ],
+        [
+         5376,
+         12624
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 10961628,
+       "vertexCount": 2582,
+       "indexOffset": 11126876,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1116
+        ],
+        [
+         1116,
+         3384
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 11135876,
+       "vertexCount": 540,
+       "indexOffset": 11170436,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      50.671227,
+      152.01367,
+      316.69516
+     ],
+     "wood": "M_Tree_douglas_fir_Wood",
+     "foliage": "M_Tree_douglas_fir_Foliage",
+     "height": 12.667807,
+     "crownRadius": 1.9634057,
+     "crownBase": 0.742117,
+     "trunkRadius": 0.15745175
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 11172236,
+       "vertexCount": 9666,
+       "indexOffset": 11790860,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5376
+        ],
+        [
+         5376,
+         12624
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 11826860,
+       "vertexCount": 2582,
+       "indexOffset": 11992108,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1116
+        ],
+        [
+         1116,
+         3384
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 12001108,
+       "vertexCount": 540,
+       "indexOffset": 12035668,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      60.699936,
+      182.09981,
+      379.3746
+     ],
+     "wood": "M_Tree_douglas_fir_Wood",
+     "foliage": "M_Tree_douglas_fir_Foliage",
+     "height": 15.174984,
+     "crownRadius": 2.3422382,
+     "crownBase": 0.80697775,
+     "trunkRadius": 0.18721546
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 12037468,
+       "vertexCount": 9660,
+       "indexOffset": 12655708,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5400
+        ],
+        [
+         5400,
+         12600
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 12691708,
+       "vertexCount": 2582,
+       "indexOffset": 12856956,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1116
+        ],
+        [
+         1116,
+         3384
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 12865956,
+       "vertexCount": 540,
+       "indexOffset": 12900516,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      57.063347,
+      171.19003,
+      356.6459
+     ],
+     "wood": "M_Tree_douglas_fir_Wood",
+     "foliage": "M_Tree_douglas_fir_Foliage",
+     "height": 14.265837,
+     "crownRadius": 2.370166,
+     "crownBase": 0.8543978,
+     "trunkRadius": 0.17571937
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 12902316,
+       "vertexCount": 9700,
+       "indexOffset": 13523116,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5388
+        ],
+        [
+         5388,
+         12612
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 13559116,
+       "vertexCount": 2582,
+       "indexOffset": 13724364,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1116
+        ],
+        [
+         1116,
+         3384
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 13733364,
+       "vertexCount": 540,
+       "indexOffset": 13767924,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      53.227337,
+      159.682,
+      332.67087
+     ],
+     "wood": "M_Tree_douglas_fir_Wood",
+     "foliage": "M_Tree_douglas_fir_Foliage",
+     "height": 13.306834,
+     "crownRadius": 2.0083647,
+     "crownBase": 0.49978557,
+     "trunkRadius": 0.16135196
+    }
+   ],
+   "card": {
+    "material": "M_Tree_douglas_fir_Card",
+    "rects": [
+     [
+      0.12207031,
+      0.0009765625,
+      0.3774414,
+      0.49902344
+     ],
+     [
+      0.6269531,
+      0.0009765625,
+      0.8730469,
+      0.49902344
+     ],
+     [
+      0.109375,
+      0.50097656,
+      0.390625,
+      0.99902344
+     ],
+     [
+      0.6401367,
+      0.50097656,
+      0.859375,
+      0.99902344
+     ]
+    ],
+    "aspect": [
+     0.5127451,
+     0.49411765,
+     0.5647059,
+     0.44019607
+    ]
+   }
+  },
+  {
+   "name": "white_fir",
+   "form": "conifer",
+   "variants": [
+    {
+     "lods": [
+      {
+       "vertexOffset": 13769724,
+       "vertexCount": 9660,
+       "indexOffset": 14387964,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5400
+        ],
+        [
+         5400,
+         12600
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 14423964,
+       "vertexCount": 2582,
+       "indexOffset": 14589212,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1116
+        ],
+        [
+         1116,
+         3384
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 14598212,
+       "vertexCount": 540,
+       "indexOffset": 14632772,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      65.93612,
+      197.80835,
+      412.10074
+     ],
+     "wood": "M_Tree_white_fir_Wood",
+     "foliage": "M_Tree_white_fir_Foliage",
+     "height": 16.48403,
+     "crownRadius": 2.4715402,
+     "crownBase": 1.1160824,
+     "trunkRadius": 0.19932237
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 14634572,
+       "vertexCount": 9665,
+       "indexOffset": 15253132,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5400
+        ],
+        [
+         5400,
+         12600
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 15289132,
+       "vertexCount": 2582,
+       "indexOffset": 15454380,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1116
+        ],
+        [
+         1116,
+         3384
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 15463380,
+       "vertexCount": 540,
+       "indexOffset": 15497940,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      56.78683,
+      170.36049,
+      354.9177
+     ],
+     "wood": "M_Tree_white_fir_Wood",
+     "foliage": "M_Tree_white_fir_Foliage",
+     "height": 14.196708,
+     "crownRadius": 2.2852914,
+     "crownBase": 0.9364689,
+     "trunkRadius": 0.17237236
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 15499740,
+       "vertexCount": 9670,
+       "indexOffset": 16118620,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5400
+        ],
+        [
+         5400,
+         12600
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 16154620,
+       "vertexCount": 2582,
+       "indexOffset": 16319868,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1116
+        ],
+        [
+         1116,
+         3384
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 16328868,
+       "vertexCount": 540,
+       "indexOffset": 16363428,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      60.98956,
+      182.96867,
+      381.18475
+     ],
+     "wood": "M_Tree_white_fir_Wood",
+     "foliage": "M_Tree_white_fir_Foliage",
+     "height": 15.24739,
+     "crownRadius": 2.1208277,
+     "crownBase": 0.9752086,
+     "trunkRadius": 0.1857264
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 16365228,
+       "vertexCount": 9696,
+       "indexOffset": 16985772,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5376
+        ],
+        [
+         5376,
+         12624
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 17021772,
+       "vertexCount": 2582,
+       "indexOffset": 17187020,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1116
+        ],
+        [
+         1116,
+         3384
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 17196020,
+       "vertexCount": 540,
+       "indexOffset": 17230580,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      56.14651,
+      168.43953,
+      350.91568
+     ],
+     "wood": "M_Tree_white_fir_Wood",
+     "foliage": "M_Tree_white_fir_Foliage",
+     "height": 14.036628,
+     "crownRadius": 2.081177,
+     "crownBase": 1.2071209,
+     "trunkRadius": 0.1693207
+    }
+   ],
+   "card": {
+    "material": "M_Tree_white_fir_Card",
+    "rects": [
+     [
+      0.0068359375,
+      0.001953125,
+      0.24316406,
+      0.9980469
+     ],
+     [
+      0.25097656,
+      0.001953125,
+      0.49853516,
+      0.9980469
+     ],
+     [
+      0.51171875,
+      0.001953125,
+      0.73828125,
+      0.9980469
+     ],
+     [
+      0.7558594,
+      0.001953125,
+      0.99365234,
+      0.9980469
+     ]
+    ],
+    "aspect": [
+     0.4745098,
+     0.4970588,
+     0.45490196,
+     0.47745097
+    ]
+   }
+  },
+  {
+   "name": "subalpine_fir",
+   "form": "conifer",
+   "variants": [
+    {
+     "lods": [
+      {
+       "vertexOffset": 17232380,
+       "vertexCount": 9685,
+       "indexOffset": 17852220,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5388
+        ],
+        [
+         5388,
+         12612
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 17888220,
+       "vertexCount": 2582,
+       "indexOffset": 18053468,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1116
+        ],
+        [
+         1116,
+         3384
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 18062468,
+       "vertexCount": 540,
+       "indexOffset": 18097028,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      74.31394,
+      222.94183,
+      464.46213
+     ],
+     "wood": "M_Tree_subalpine_fir_Wood",
+     "foliage": "M_Tree_subalpine_fir_Foliage",
+     "height": 18.578485,
+     "crownRadius": 1.9609629,
+     "crownBase": 0.45745027,
+     "trunkRadius": 0.16661292
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 18098828,
+       "vertexCount": 9685,
+       "indexOffset": 18718668,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5400
+        ],
+        [
+         5400,
+         12600
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 18754668,
+       "vertexCount": 2582,
+       "indexOffset": 18919916,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1116
+        ],
+        [
+         1116,
+         3384
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 18928916,
+       "vertexCount": 540,
+       "indexOffset": 18963476,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      71.58972,
+      214.76917,
+      447.43576
+     ],
+     "wood": "M_Tree_subalpine_fir_Wood",
+     "foliage": "M_Tree_subalpine_fir_Foliage",
+     "height": 17.89743,
+     "crownRadius": 1.8464291,
+     "crownBase": 0.5285002,
+     "trunkRadius": 0.15847717
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 18965276,
+       "vertexCount": 9660,
+       "indexOffset": 19583516,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5400
+        ],
+        [
+         5400,
+         12600
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 19619516,
+       "vertexCount": 2582,
+       "indexOffset": 19784764,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1116
+        ],
+        [
+         1116,
+         3384
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 19793764,
+       "vertexCount": 540,
+       "indexOffset": 19828324,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      79.09204,
+      237.27612,
+      494.32526
+     ],
+     "wood": "M_Tree_subalpine_fir_Wood",
+     "foliage": "M_Tree_subalpine_fir_Foliage",
+     "height": 19.77301,
+     "crownRadius": 2.2614434,
+     "crownBase": 0.4332473,
+     "trunkRadius": 0.17793141
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 19830124,
+       "vertexCount": 9665,
+       "indexOffset": 20448684,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5400
+        ],
+        [
+         5400,
+         12600
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 20484684,
+       "vertexCount": 2582,
+       "indexOffset": 20649932,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1116
+        ],
+        [
+         1116,
+         3384
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 20658932,
+       "vertexCount": 540,
+       "indexOffset": 20693492,
+       "indexBytes": 2,
+       "indexCount": 900,
+       "submeshes": [
+        [
+         0,
+         216
+        ],
+        [
+         216,
+         684
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      71.674126,
+      215.02237,
+      447.9633
+     ],
+     "wood": "M_Tree_subalpine_fir_Wood",
+     "foliage": "M_Tree_subalpine_fir_Foliage",
+     "height": 17.918531,
+     "crownRadius": 2.1258407,
+     "crownBase": 0.56357914,
+     "trunkRadius": 0.16267109
+    }
+   ],
+   "card": {
+    "material": "M_Tree_subalpine_fir_Card",
+    "rects": [
+     [
+      0.05126953,
+      0.001953125,
+      0.19873047,
+      0.9980469
+     ],
+     [
+      0.29003906,
+      0.001953125,
+      0.45996094,
+      0.9980469
+     ],
+     [
+      0.5415039,
+      0.001953125,
+      0.7080078,
+      0.9980469
+     ],
+     [
+      0.78466797,
+      0.001953125,
+      0.96533203,
+      0.9980469
+     ]
+    ],
+    "aspect": [
+     0.29607844,
+     0.34117648,
+     0.33431372,
+     0.3627451
+    ]
+   }
+  },
+  {
+   "name": "narrowleaf_cottonwood",
+   "form": "broadleaf",
+   "variants": [
+    {
+     "lods": [
+      {
+       "vertexOffset": 20695292,
+       "vertexCount": 9530,
+       "indexOffset": 21305212,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5394
+        ],
+        [
+         5394,
+         12606
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 21341212,
+       "vertexCount": 2524,
+       "indexOffset": 21502748,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1122
+        ],
+        [
+         1122,
+         3378
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 21511748,
+       "vertexCount": 529,
+       "indexOffset": 21545604,
+       "indexBytes": 2,
+       "indexCount": 897,
+       "submeshes": [
+        [
+         0,
+         225
+        ],
+        [
+         225,
+         672
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      60.09264,
+      180.27792,
+      375.579
+     ],
+     "wood": "M_Tree_narrowleaf_cottonwood_Wood",
+     "foliage": "M_Tree_narrowleaf_cottonwood_Foliage",
+     "height": 15.02316,
+     "crownRadius": 3.373769,
+     "crownBase": 5.7496557,
+     "trunkRadius": 0.27072284
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 21547400,
+       "vertexCount": 9544,
+       "indexOffset": 22158216,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5358
+        ],
+        [
+         5358,
+         12642
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 22194216,
+       "vertexCount": 2524,
+       "indexOffset": 22355752,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1122
+        ],
+        [
+         1122,
+         3378
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 22364752,
+       "vertexCount": 529,
+       "indexOffset": 22398608,
+       "indexBytes": 2,
+       "indexCount": 897,
+       "submeshes": [
+        [
+         0,
+         225
+        ],
+        [
+         225,
+         672
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      63.136677,
+      189.41003,
+      394.60422
+     ],
+     "wood": "M_Tree_narrowleaf_cottonwood_Wood",
+     "foliage": "M_Tree_narrowleaf_cottonwood_Foliage",
+     "height": 15.784169,
+     "crownRadius": 3.4056084,
+     "crownBase": 6.638309,
+     "trunkRadius": 0.26249877
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 22400404,
+       "vertexCount": 9567,
+       "indexOffset": 23012692,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5382
+        ],
+        [
+         5382,
+         12618
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 23048692,
+       "vertexCount": 2534,
+       "indexOffset": 23210868,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1110
+        ],
+        [
+         1110,
+         3390
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 23219868,
+       "vertexCount": 521,
+       "indexOffset": 23253212,
+       "indexBytes": 2,
+       "indexCount": 897,
+       "submeshes": [
+        [
+         0,
+         225
+        ],
+        [
+         225,
+         672
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      57.611298,
+      172.8339,
+      360.07062
+     ],
+     "wood": "M_Tree_narrowleaf_cottonwood_Wood",
+     "foliage": "M_Tree_narrowleaf_cottonwood_Foliage",
+     "height": 14.402824,
+     "crownRadius": 3.1667652,
+     "crownBase": 5.497973,
+     "trunkRadius": 0.22212592
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 23255008,
+       "vertexCount": 9554,
+       "indexOffset": 23866464,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5394
+        ],
+        [
+         5394,
+         12606
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 23902464,
+       "vertexCount": 2524,
+       "indexOffset": 24064000,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1122
+        ],
+        [
+         1122,
+         3378
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 24073000,
+       "vertexCount": 529,
+       "indexOffset": 24106856,
+       "indexBytes": 2,
+       "indexCount": 897,
+       "submeshes": [
+        [
+         0,
+         225
+        ],
+        [
+         225,
+         672
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      52.58314,
+      157.74942,
+      328.64462
+     ],
+     "wood": "M_Tree_narrowleaf_cottonwood_Wood",
+     "foliage": "M_Tree_narrowleaf_cottonwood_Foliage",
+     "height": 13.145785,
+     "crownRadius": 2.7812681,
+     "crownBase": 5.118284,
+     "trunkRadius": 0.23432742
+    }
+   ],
+   "card": {
+    "material": "M_Tree_narrowleaf_cottonwood_Card",
+    "rects": [
+     [
+      0.10449219,
+      0.0009765625,
+      0.3955078,
+      0.49902344
+     ],
+     [
+      0.6113281,
+      0.0009765625,
+      0.8886719,
+      0.49902344
+     ],
+     [
+      0.12402344,
+      0.50097656,
+      0.37597656,
+      0.99902344
+     ],
+     [
+      0.62841797,
+      0.50097656,
+      0.87109375,
+      0.99902344
+     ]
+    ],
+    "aspect": [
+     0.58431375,
+     0.5568628,
+     0.5058824,
+     0.4872549
+    ]
+   }
+  },
+  {
+   "name": "box_elder",
+   "form": "broadleaf",
+   "variants": [
+    {
+     "lods": [
+      {
+       "vertexOffset": 24108652,
+       "vertexCount": 9641,
+       "indexOffset": 24725676,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5382
+        ],
+        [
+         5382,
+         12618
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 24761676,
+       "vertexCount": 2524,
+       "indexOffset": 24923212,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1122
+        ],
+        [
+         1122,
+         3378
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 24932212,
+       "vertexCount": 529,
+       "indexOffset": 24966068,
+       "indexBytes": 2,
+       "indexCount": 897,
+       "submeshes": [
+        [
+         0,
+         225
+        ],
+        [
+         225,
+         672
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      39.486515,
+      118.45955,
+      246.79073
+     ],
+     "wood": "M_Tree_box_elder_Wood",
+     "foliage": "M_Tree_box_elder_Foliage",
+     "height": 9.871629,
+     "crownRadius": 2.5880814,
+     "crownBase": 3.3079863,
+     "trunkRadius": 0.18655506
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 24967864,
+       "vertexCount": 9602,
+       "indexOffset": 25582392,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5382
+        ],
+        [
+         5382,
+         12618
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 25618392,
+       "vertexCount": 2548,
+       "indexOffset": 25781464,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1122
+        ],
+        [
+         1122,
+         3378
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 25790464,
+       "vertexCount": 545,
+       "indexOffset": 25825344,
+       "indexBytes": 2,
+       "indexCount": 897,
+       "submeshes": [
+        [
+         0,
+         225
+        ],
+        [
+         225,
+         672
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      39.07281,
+      117.21843,
+      244.20506
+     ],
+     "wood": "M_Tree_box_elder_Wood",
+     "foliage": "M_Tree_box_elder_Foliage",
+     "height": 9.768203,
+     "crownRadius": 2.639446,
+     "crownBase": 2.6714118,
+     "trunkRadius": 0.23084891
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 25827140,
+       "vertexCount": 9572,
+       "indexOffset": 26439748,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5358
+        ],
+        [
+         5358,
+         12642
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 26475748,
+       "vertexCount": 2538,
+       "indexOffset": 26638180,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1122
+        ],
+        [
+         1122,
+         3378
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 26647180,
+       "vertexCount": 545,
+       "indexOffset": 26682060,
+       "indexBytes": 2,
+       "indexCount": 897,
+       "submeshes": [
+        [
+         0,
+         225
+        ],
+        [
+         225,
+         672
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      35.915176,
+      107.74553,
+      224.46985
+     ],
+     "wood": "M_Tree_box_elder_Wood",
+     "foliage": "M_Tree_box_elder_Foliage",
+     "height": 8.978794,
+     "crownRadius": 2.7847185,
+     "crownBase": 2.6141696,
+     "trunkRadius": 0.7559847
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 26683856,
+       "vertexCount": 9611,
+       "indexOffset": 27298960,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5370
+        ],
+        [
+         5370,
+         12630
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 27334960,
+       "vertexCount": 2548,
+       "indexOffset": 27498032,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1122
+        ],
+        [
+         1122,
+         3378
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 27507032,
+       "vertexCount": 545,
+       "indexOffset": 27541912,
+       "indexBytes": 2,
+       "indexCount": 897,
+       "submeshes": [
+        [
+         0,
+         225
+        ],
+        [
+         225,
+         672
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      32.56769,
+      97.70308,
+      203.54808
+     ],
+     "wood": "M_Tree_box_elder_Wood",
+     "foliage": "M_Tree_box_elder_Foliage",
+     "height": 8.141923,
+     "crownRadius": 2.406159,
+     "crownBase": 2.5094943,
+     "trunkRadius": 0.64026666
+    }
+   ],
+   "card": {
+    "material": "M_Tree_box_elder_Card",
+    "rects": [
+     [
+      0.091308594,
+      0.0009765625,
+      0.40820312,
+      0.49902344
+     ],
+     [
+      0.59228516,
+      0.0009765625,
+      0.90722656,
+      0.49902344
+     ],
+     [
+      0.05419922,
+      0.50097656,
+      0.44580078,
+      0.99902344
+     ],
+     [
+      0.5800781,
+      0.50097656,
+      0.9199219,
+      0.99902344
+     ]
+    ],
+    "aspect": [
+     0.6362745,
+     0.63235295,
+     0.7862745,
+     0.68235296
+    ]
+   }
+  },
+  {
+   "name": "juniper",
+   "form": "juniper",
+   "variants": [
+    {
+     "lods": [
+      {
+       "vertexOffset": 27543708,
+       "vertexCount": 6593,
+       "indexOffset": 27965660,
+       "indexBytes": 2,
+       "indexCount": 12000,
+       "submeshes": [
+        [
+         0,
+         3600
+        ],
+        [
+         3600,
+         8400
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 27989660,
+       "vertexCount": 1708,
+       "indexOffset": 28098972,
+       "indexBytes": 2,
+       "indexCount": 3000,
+       "submeshes": [
+        [
+         0,
+         732
+        ],
+        [
+         732,
+         2268
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 28104972,
+       "vertexCount": 352,
+       "indexOffset": 28127500,
+       "indexBytes": 2,
+       "indexCount": 600,
+       "submeshes": [
+        [
+         0,
+         144
+        ],
+        [
+         144,
+         456
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      20.0,
+      60.0,
+      125.0
+     ],
+     "wood": "M_Tree_juniper_Wood",
+     "foliage": "M_Tree_juniper_Foliage",
+     "height": 3.650985,
+     "crownRadius": 1.3068024,
+     "crownBase": 0.44965273,
+     "trunkRadius": 0.6166649
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 28128700,
+       "vertexCount": 6510,
+       "indexOffset": 28545340,
+       "indexBytes": 2,
+       "indexCount": 12000,
+       "submeshes": [
+        [
+         0,
+         3594
+        ],
+        [
+         3594,
+         8406
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 28569340,
+       "vertexCount": 1698,
+       "indexOffset": 28678012,
+       "indexBytes": 2,
+       "indexCount": 3000,
+       "submeshes": [
+        [
+         0,
+         732
+        ],
+        [
+         732,
+         2268
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 28684012,
+       "vertexCount": 356,
+       "indexOffset": 28706796,
+       "indexBytes": 2,
+       "indexCount": 600,
+       "submeshes": [
+        [
+         0,
+         144
+        ],
+        [
+         144,
+         456
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      20.0,
+      60.0,
+      125.0
+     ],
+     "wood": "M_Tree_juniper_Wood",
+     "foliage": "M_Tree_juniper_Foliage",
+     "height": 3.9694133,
+     "crownRadius": 1.4141364,
+     "crownBase": 0.48042318,
+     "trunkRadius": 0.6792104
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 28707996,
+       "vertexCount": 6632,
+       "indexOffset": 29132444,
+       "indexBytes": 2,
+       "indexCount": 12000,
+       "submeshes": [
+        [
+         0,
+         3600
+        ],
+        [
+         3600,
+         8400
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 29156444,
+       "vertexCount": 1714,
+       "indexOffset": 29266140,
+       "indexBytes": 2,
+       "indexCount": 3000,
+       "submeshes": [
+        [
+         0,
+         750
+        ],
+        [
+         750,
+         2250
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 29272140,
+       "vertexCount": 356,
+       "indexOffset": 29294924,
+       "indexBytes": 2,
+       "indexCount": 600,
+       "submeshes": [
+        [
+         0,
+         144
+        ],
+        [
+         144,
+         456
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      20.0,
+      60.0,
+      125.0
+     ],
+     "wood": "M_Tree_juniper_Wood",
+     "foliage": "M_Tree_juniper_Foliage",
+     "height": 4.690088,
+     "crownRadius": 1.310587,
+     "crownBase": 0.421193,
+     "trunkRadius": 0.27790946
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 29296124,
+       "vertexCount": 6448,
+       "indexOffset": 29708796,
+       "indexBytes": 2,
+       "indexCount": 12000,
+       "submeshes": [
+        [
+         0,
+         3588
+        ],
+        [
+         3588,
+         8412
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 29732796,
+       "vertexCount": 1694,
+       "indexOffset": 29841212,
+       "indexBytes": 2,
+       "indexCount": 3000,
+       "submeshes": [
+        [
+         0,
+         750
+        ],
+        [
+         750,
+         2250
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 29847212,
+       "vertexCount": 356,
+       "indexOffset": 29869996,
+       "indexBytes": 2,
+       "indexCount": 600,
+       "submeshes": [
+        [
+         0,
+         144
+        ],
+        [
+         144,
+         456
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      20.970968,
+      62.912903,
+      131.06856
+     ],
+     "wood": "M_Tree_juniper_Wood",
+     "foliage": "M_Tree_juniper_Foliage",
+     "height": 5.242742,
+     "crownRadius": 1.8229975,
+     "crownBase": 0.48419866,
+     "trunkRadius": 0.71686953
+    }
+   ],
+   "card": {
+    "material": "M_Tree_juniper_Card",
+    "rects": [
+     [
+      0.0009765625,
+      0.0009765625,
+      0.49902344,
+      0.49267578
+     ],
+     [
+      0.50439453,
+      0.0009765625,
+      0.9951172,
+      0.49902344
+     ],
+     [
+      0.0009765625,
+      0.50097656,
+      0.49902344,
+      0.9736328
+     ],
+     [
+      0.5073242,
+      0.50097656,
+      0.9926758,
+      0.99902344
+     ]
+    ],
+    "aspect": [
+     1.0129097,
+     0.9852941,
+     1.053719,
+     0.9745098
+    ]
+   }
+  },
+  {
+   "name": "mountain_mahogany",
+   "form": "shrub",
+   "variants": [
+    {
+     "lods": [
+      {
+       "vertexOffset": 29871196,
+       "vertexCount": 4872,
+       "indexOffset": 30183004,
+       "indexBytes": 2,
+       "indexCount": 9000,
+       "submeshes": [
+        [
+         0,
+         2676
+        ],
+        [
+         2676,
+         6324
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 30201004,
+       "vertexCount": 1296,
+       "indexOffset": 30283948,
+       "indexBytes": 2,
+       "indexCount": 2250,
+       "submeshes": [
+        [
+         0,
+         528
+        ],
+        [
+         528,
+         1722
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 30288448,
+       "vertexCount": 276,
+       "indexOffset": 30306112,
+       "indexBytes": 2,
+       "indexCount": 450,
+       "submeshes": [
+        [
+         0,
+         108
+        ],
+        [
+         108,
+         342
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      20.0,
+      60.0,
+      125.0
+     ],
+     "wood": "M_Tree_mountain_mahogany_Wood",
+     "foliage": "M_Tree_mountain_mahogany_Foliage",
+     "height": 4.9905977,
+     "crownRadius": 1.8802458,
+     "crownBase": 1.1830668,
+     "trunkRadius": 0.7696882
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 30307012,
+       "vertexCount": 4918,
+       "indexOffset": 30621764,
+       "indexBytes": 2,
+       "indexCount": 9000,
+       "submeshes": [
+        [
+         0,
+         2700
+        ],
+        [
+         2700,
+         6300
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 30639764,
+       "vertexCount": 1290,
+       "indexOffset": 30722324,
+       "indexBytes": 2,
+       "indexCount": 2250,
+       "submeshes": [
+        [
+         0,
+         540
+        ],
+        [
+         540,
+         1710
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 30726824,
+       "vertexCount": 276,
+       "indexOffset": 30744488,
+       "indexBytes": 2,
+       "indexCount": 450,
+       "submeshes": [
+        [
+         0,
+         108
+        ],
+        [
+         108,
+         342
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      20.0,
+      60.0,
+      125.0
+     ],
+     "wood": "M_Tree_mountain_mahogany_Wood",
+     "foliage": "M_Tree_mountain_mahogany_Foliage",
+     "height": 4.5398693,
+     "crownRadius": 1.4101955,
+     "crownBase": 0.9969755,
+     "trunkRadius": 0.7756899
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 30745388,
+       "vertexCount": 4856,
+       "indexOffset": 31056172,
+       "indexBytes": 2,
+       "indexCount": 9000,
+       "submeshes": [
+        [
+         0,
+         2676
+        ],
+        [
+         2676,
+         6324
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 31074172,
+       "vertexCount": 1300,
+       "indexOffset": 31157372,
+       "indexBytes": 2,
+       "indexCount": 2250,
+       "submeshes": [
+        [
+         0,
+         540
+        ],
+        [
+         540,
+         1710
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 31161872,
+       "vertexCount": 276,
+       "indexOffset": 31179536,
+       "indexBytes": 2,
+       "indexCount": 450,
+       "submeshes": [
+        [
+         0,
+         108
+        ],
+        [
+         108,
+         342
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      20.0,
+      60.0,
+      125.0
+     ],
+     "wood": "M_Tree_mountain_mahogany_Wood",
+     "foliage": "M_Tree_mountain_mahogany_Foliage",
+     "height": 4.861223,
+     "crownRadius": 1.8783909,
+     "crownBase": 1.2287194,
+     "trunkRadius": 0.83370215
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 31180436,
+       "vertexCount": 4929,
+       "indexOffset": 31495892,
+       "indexBytes": 2,
+       "indexCount": 9000,
+       "submeshes": [
+        [
+         0,
+         2676
+        ],
+        [
+         2676,
+         6324
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 31513892,
+       "vertexCount": 1290,
+       "indexOffset": 31596452,
+       "indexBytes": 2,
+       "indexCount": 2250,
+       "submeshes": [
+        [
+         0,
+         540
+        ],
+        [
+         540,
+         1710
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 31600952,
+       "vertexCount": 276,
+       "indexOffset": 31618616,
+       "indexBytes": 2,
+       "indexCount": 450,
+       "submeshes": [
+        [
+         0,
+         108
+        ],
+        [
+         108,
+         342
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      20.0,
+      60.0,
+      125.0
+     ],
+     "wood": "M_Tree_mountain_mahogany_Wood",
+     "foliage": "M_Tree_mountain_mahogany_Foliage",
+     "height": 4.0504003,
+     "crownRadius": 1.2672012,
+     "crownBase": 0.91208076,
+     "trunkRadius": 0.7495054
+    }
+   ],
+   "card": {
+    "material": "M_Tree_mountain_mahogany_Card",
+    "rects": [
+     [
+      0.016601562,
+      0.0009765625,
+      0.48339844,
+      0.49902344
+     ],
+     [
+      0.5859375,
+      0.0009765625,
+      0.9135742,
+      0.49902344
+     ],
+     [
+      0.0009765625,
+      0.50097656,
+      0.49902344,
+      0.9555664
+     ],
+     [
+      0.5151367,
+      0.50097656,
+      0.984375,
+      0.99902344
+     ]
+    ],
+    "aspect": [
+     0.9372549,
+     0.6578431,
+     1.0955961,
+     0.94215685
+    ]
+   }
+  },
+  {
+   "name": "willow",
+   "form": "shrub",
+   "variants": [
+    {
+     "lods": [
+      {
+       "vertexOffset": 31619516,
+       "vertexCount": 4836,
+       "indexOffset": 31929020,
+       "indexBytes": 2,
+       "indexCount": 9000,
+       "submeshes": [
+        [
+         0,
+         2700
+        ],
+        [
+         2700,
+         6300
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 31947020,
+       "vertexCount": 1304,
+       "indexOffset": 32030476,
+       "indexBytes": 2,
+       "indexCount": 2250,
+       "submeshes": [
+        [
+         0,
+         540
+        ],
+        [
+         540,
+         1710
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 32034976,
+       "vertexCount": 268,
+       "indexOffset": 32052128,
+       "indexBytes": 2,
+       "indexCount": 450,
+       "submeshes": [
+        [
+         0,
+         144
+        ],
+        [
+         144,
+         306
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      20.0,
+      60.0,
+      125.0
+     ],
+     "wood": "M_Tree_willow_Wood",
+     "foliage": "M_Tree_willow_Foliage",
+     "height": 4.5338235,
+     "crownRadius": 1.4846499,
+     "crownBase": 0.9773054,
+     "trunkRadius": 0.69336694
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 32053028,
+       "vertexCount": 4848,
+       "indexOffset": 32363300,
+       "indexBytes": 2,
+       "indexCount": 9000,
+       "submeshes": [
+        [
+         0,
+         2676
+        ],
+        [
+         2676,
+         6324
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 32381300,
+       "vertexCount": 1296,
+       "indexOffset": 32464244,
+       "indexBytes": 2,
+       "indexCount": 2250,
+       "submeshes": [
+        [
+         0,
+         540
+        ],
+        [
+         540,
+         1710
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 32468744,
+       "vertexCount": 276,
+       "indexOffset": 32486408,
+       "indexBytes": 2,
+       "indexCount": 450,
+       "submeshes": [
+        [
+         0,
+         108
+        ],
+        [
+         108,
+         342
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      20.199644,
+      60.59893,
+      126.24777
+     ],
+     "wood": "M_Tree_willow_Wood",
+     "foliage": "M_Tree_willow_Foliage",
+     "height": 5.049911,
+     "crownRadius": 1.5875146,
+     "crownBase": 0.94880515,
+     "trunkRadius": 0.64814085
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 32487308,
+       "vertexCount": 4838,
+       "indexOffset": 32796940,
+       "indexBytes": 2,
+       "indexCount": 9000,
+       "submeshes": [
+        [
+         0,
+         2676
+        ],
+        [
+         2676,
+         6324
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 32814940,
+       "vertexCount": 1320,
+       "indexOffset": 32899420,
+       "indexBytes": 2,
+       "indexCount": 2250,
+       "submeshes": [
+        [
+         0,
+         540
+        ],
+        [
+         540,
+         1710
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 32903920,
+       "vertexCount": 260,
+       "indexOffset": 32920560,
+       "indexBytes": 2,
+       "indexCount": 450,
+       "submeshes": [
+        [
+         0,
+         180
+        ],
+        [
+         180,
+         270
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      21.591585,
+      64.77476,
+      134.9474
+     ],
+     "wood": "M_Tree_willow_Wood",
+     "foliage": "M_Tree_willow_Foliage",
+     "height": 5.3978963,
+     "crownRadius": 2.032986,
+     "crownBase": 1.1301545,
+     "trunkRadius": 0.68912435
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 32921460,
+       "vertexCount": 4838,
+       "indexOffset": 33231092,
+       "indexBytes": 2,
+       "indexCount": 9000,
+       "submeshes": [
+        [
+         0,
+         2688
+        ],
+        [
+         2688,
+         6312
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 33249092,
+       "vertexCount": 1300,
+       "indexOffset": 33332292,
+       "indexBytes": 2,
+       "indexCount": 2250,
+       "submeshes": [
+        [
+         0,
+         558
+        ],
+        [
+         558,
+         1692
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 33336792,
+       "vertexCount": 272,
+       "indexOffset": 33354200,
+       "indexBytes": 2,
+       "indexCount": 450,
+       "submeshes": [
+        [
+         0,
+         126
+        ],
+        [
+         126,
+         324
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      20.0,
+      60.0,
+      125.0
+     ],
+     "wood": "M_Tree_willow_Wood",
+     "foliage": "M_Tree_willow_Foliage",
+     "height": 4.5226445,
+     "crownRadius": 1.439891,
+     "crownBase": 0.94314206,
+     "trunkRadius": 0.8352842
+    }
+   ],
+   "card": {
+    "material": "M_Tree_willow_Card",
+    "rects": [
+     [
+      0.06738281,
+      0.0009765625,
+      0.4321289,
+      0.49902344
+     ],
+     [
+      0.5683594,
+      0.0009765625,
+      0.9316406,
+      0.49902344
+     ],
+     [
+      0.045410156,
+      0.50097656,
+      0.45410156,
+      0.99902344
+     ],
+     [
+      0.5253906,
+      0.50097656,
+      0.9746094,
+      0.99902344
+     ]
+    ],
+    "aspect": [
+     0.7323529,
+     0.7294118,
+     0.82058823,
+     0.9019608
+    ]
+   }
+  },
+  {
+   "name": "urban_broadleaf",
+   "form": "broadleaf",
+   "variants": [
+    {
+     "lods": [
+      {
+       "vertexOffset": 33355100,
+       "vertexCount": 9584,
+       "indexOffset": 33968476,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5382
+        ],
+        [
+         5382,
+         12618
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 34004476,
+       "vertexCount": 2524,
+       "indexOffset": 34166012,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1122
+        ],
+        [
+         1122,
+         3378
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 34175012,
+       "vertexCount": 529,
+       "indexOffset": 34208868,
+       "indexBytes": 2,
+       "indexCount": 897,
+       "submeshes": [
+        [
+         0,
+         225
+        ],
+        [
+         225,
+         672
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      45.125443,
+      135.37633,
+      282.03403
+     ],
+     "wood": "M_Tree_urban_broadleaf_Wood",
+     "foliage": "M_Tree_urban_broadleaf_Foliage",
+     "height": 11.281361,
+     "crownRadius": 2.7364588,
+     "crownBase": 4.1507497,
+     "trunkRadius": 0.1760594
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 34210664,
+       "vertexCount": 9583,
+       "indexOffset": 34823976,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5358
+        ],
+        [
+         5358,
+         12642
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 34859976,
+       "vertexCount": 2524,
+       "indexOffset": 35021512,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1122
+        ],
+        [
+         1122,
+         3378
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 35030512,
+       "vertexCount": 529,
+       "indexOffset": 35064368,
+       "indexBytes": 2,
+       "indexCount": 897,
+       "submeshes": [
+        [
+         0,
+         225
+        ],
+        [
+         225,
+         672
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      43.14778,
+      129.44334,
+      269.67365
+     ],
+     "wood": "M_Tree_urban_broadleaf_Wood",
+     "foliage": "M_Tree_urban_broadleaf_Foliage",
+     "height": 10.786945,
+     "crownRadius": 2.720626,
+     "crownBase": 4.0864177,
+     "trunkRadius": 0.17514145
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 35066164,
+       "vertexCount": 9644,
+       "indexOffset": 35683380,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5382
+        ],
+        [
+         5382,
+         12618
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 35719380,
+       "vertexCount": 2534,
+       "indexOffset": 35881556,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1110
+        ],
+        [
+         1110,
+         3390
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 35890556,
+       "vertexCount": 521,
+       "indexOffset": 35923900,
+       "indexBytes": 2,
+       "indexCount": 897,
+       "submeshes": [
+        [
+         0,
+         225
+        ],
+        [
+         225,
+         672
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      41.725567,
+      125.1767,
+      260.7848
+     ],
+     "wood": "M_Tree_urban_broadleaf_Wood",
+     "foliage": "M_Tree_urban_broadleaf_Foliage",
+     "height": 10.431392,
+     "crownRadius": 2.6758223,
+     "crownBase": 4.1791215,
+     "trunkRadius": 0.17397216
+    },
+    {
+     "lods": [
+      {
+       "vertexOffset": 35925696,
+       "vertexCount": 9556,
+       "indexOffset": 36537280,
+       "indexBytes": 2,
+       "indexCount": 18000,
+       "submeshes": [
+        [
+         0,
+         5394
+        ],
+        [
+         5394,
+         12606
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 36573280,
+       "vertexCount": 2524,
+       "indexOffset": 36734816,
+       "indexBytes": 2,
+       "indexCount": 4500,
+       "submeshes": [
+        [
+         0,
+         1122
+        ],
+        [
+         1122,
+         3378
+        ]
+       ]
+      },
+      {
+       "vertexOffset": 36743816,
+       "vertexCount": 529,
+       "indexOffset": 36777672,
+       "indexBytes": 2,
+       "indexCount": 897,
+       "submeshes": [
+        [
+         0,
+         225
+        ],
+        [
+         225,
+         672
+        ]
+       ]
+      }
+     ],
+     "lodMaxDistance": [
+      48.032623,
+      144.09787,
+      300.2039
+     ],
+     "wood": "M_Tree_urban_broadleaf_Wood",
+     "foliage": "M_Tree_urban_broadleaf_Foliage",
+     "height": 12.008156,
+     "crownRadius": 2.9712584,
+     "crownBase": 4.592515,
+     "trunkRadius": 0.19089302
+    }
+   ],
+   "card": {
+    "material": "M_Tree_urban_broadleaf_Card",
+    "rects": [
+     [
+      0.11425781,
+      0.0009765625,
+      0.3852539,
+      0.49902344
+     ],
+     [
+      0.6230469,
+      0.0009765625,
+      0.8769531,
+      0.49902344
+     ],
+     [
+      0.10644531,
+      0.50097656,
+      0.3930664,
+      0.99902344
+     ],
+     [
+      0.6118164,
+      0.50097656,
+      0.8881836,
+      0.99902344
+     ]
+    ],
+    "aspect": [
+     0.5441176,
+     0.50980395,
+     0.5754902,
+     0.55490196
+    ]
+   }
+  }
+ ],
+ "grasses": [
+  {
+   "name": "bunchgrass",
+   "lodMaxDistance": [
+    12.0,
+    35.0,
+    70.0
+   ],
+   "densityPerM2": 4.0,
+   "weight": 1.0,
+   "drynessRange": [
+    0.0,
+    1.0
+   ],
+   "scaleRange": [
+    0.8,
+    1.2
+   ],
+   "height": 0.5187217,
+   "radius": 0.3570817,
+   "lods": [
+    {
+     "vertexOffset": 36779468,
+     "vertexCount": 495,
+     "indexOffset": 36811148,
+     "indexBytes": 2,
+     "indexCount": 1155,
+     "submeshes": [
+      [
+       0,
+       1155
+      ]
+     ]
+    },
+    {
+     "vertexOffset": 36813460,
+     "vertexCount": 133,
+     "indexOffset": 36821972,
+     "indexBytes": 2,
+     "indexCount": 285,
+     "submeshes": [
+      [
+       0,
+       285
+      ]
+     ]
+    },
+    {
+     "vertexOffset": 36822544,
+     "vertexCount": 35,
+     "indexOffset": 36824784,
+     "indexBytes": 2,
+     "indexCount": 63,
+     "submeshes": [
+      [
+       0,
+       63
+      ]
+     ]
+    }
+   ],
+   "material": "M_Grass_bunchgrass"
+  },
+  {
+   "name": "cheatgrass",
+   "lodMaxDistance": [
+    12.0,
+    35.0,
+    70.0
+   ],
+   "densityPerM2": 8.0,
+   "weight": 1.0,
+   "drynessRange": [
+    0.4,
+    1.0
+   ],
+   "scaleRange": [
+    0.8,
+    1.2
+   ],
+   "height": 0.23048054,
+   "radius": 0.3095736,
+   "lods": [
+    {
+     "vertexOffset": 36824912,
+     "vertexCount": 434,
+     "indexOffset": 36852688,
+     "indexBytes": 2,
+     "indexCount": 930,
+     "submeshes": [
+      [
+       0,
+       930
+      ]
+     ]
+    },
+    {
+     "vertexOffset": 36854548,
+     "vertexCount": 105,
+     "indexOffset": 36861268,
+     "indexBytes": 2,
+     "indexCount": 189,
+     "submeshes": [
+      [
+       0,
+       189
+      ]
+     ]
+    },
+    {
+     "vertexOffset": 36861648,
+     "vertexCount": 40,
+     "indexOffset": 36864208,
+     "indexBytes": 2,
+     "indexCount": 72,
+     "submeshes": [
+      [
+       0,
+       72
+      ]
+     ]
+    }
+   ],
+   "material": "M_Grass_cheatgrass"
+  },
+  {
+   "name": "meadow",
+   "lodMaxDistance": [
+    12.0,
+    35.0,
+    70.0
+   ],
+   "densityPerM2": 7.0,
+   "weight": 1.0,
+   "drynessRange": [
+    0.0,
+    0.55
+   ],
+   "scaleRange": [
+    0.8,
+    1.2
+   ],
+   "height": 0.32457542,
+   "radius": 0.33891895,
+   "lods": [
+    {
+     "vertexOffset": 36864352,
+     "vertexCount": 420,
+     "indexOffset": 36891232,
+     "indexBytes": 2,
+     "indexCount": 900,
+     "submeshes": [
+      [
+       0,
+       900
+      ]
+     ]
+    },
+    {
+     "vertexOffset": 36893032,
+     "vertexCount": 100,
+     "indexOffset": 36899432,
+     "indexBytes": 2,
+     "indexCount": 180,
+     "submeshes": [
+      [
+       0,
+       180
+      ]
+     ]
+    },
+    {
+     "vertexOffset": 36899792,
+     "vertexCount": 40,
+     "indexOffset": 36902352,
+     "indexBytes": 2,
+     "indexCount": 72,
+     "submeshes": [
+      [
+       0,
+       72
+      ]
+     ]
+    }
+   ],
+   "material": "M_Grass_meadow"
+  }
+ ],
+ "shrubs": [
+  {
+   "channel": 1,
+   "weight": 3.0,
+   "densityPerM2": 0.5,
+   "scaleRange": [
+    0.75,
+    1.25
+   ],
+   "cardMaxDistance": 400.0,
+   "shadowMaxDistance": 80.0,
+   "kind": {
+    "name": "big_sagebrush",
+    "form": "shrub",
+    "variants": [
+     {
+      "lods": [
+       {
+        "vertexOffset": 36902496,
+        "vertexCount": 1965,
+        "indexOffset": 37028256,
+        "indexBytes": 2,
+        "indexCount": 3600,
+        "submeshes": [
+         [
+          0,
+          1080
+         ],
+         [
+          1080,
+          2520
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 37035456,
+        "vertexCount": 528,
+        "indexOffset": 37069248,
+        "indexBytes": 2,
+        "indexCount": 900,
+        "submeshes": [
+         [
+          0,
+          198
+         ],
+         [
+          198,
+          702
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 37071048,
+        "vertexCount": 148,
+        "indexOffset": 37080520,
+        "indexBytes": 2,
+        "indexCount": 240,
+        "submeshes": [
+         [
+          0,
+          54
+         ],
+         [
+          54,
+          186
+         ]
+        ]
+       }
+      ],
+      "lodMaxDistance": [
+       20.0,
+       60.0,
+       125.0
+      ],
+      "wood": "M_Shrub_big_sagebrush_Wood",
+      "foliage": "M_Shrub_big_sagebrush_Foliage",
+      "height": 0.97552204,
+      "crownRadius": 0.48778751,
+      "crownBase": 0.1840472,
+      "trunkRadius": 0.029972726
+     },
+     {
+      "lods": [
+       {
+        "vertexOffset": 37081000,
+        "vertexCount": 1965,
+        "indexOffset": 37206760,
+        "indexBytes": 2,
+        "indexCount": 3600,
+        "submeshes": [
+         [
+          0,
+          1080
+         ],
+         [
+          1080,
+          2520
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 37213960,
+        "vertexCount": 528,
+        "indexOffset": 37247752,
+        "indexBytes": 2,
+        "indexCount": 900,
+        "submeshes": [
+         [
+          0,
+          198
+         ],
+         [
+          198,
+          702
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 37249552,
+        "vertexCount": 148,
+        "indexOffset": 37259024,
+        "indexBytes": 2,
+        "indexCount": 240,
+        "submeshes": [
+         [
+          0,
+          54
+         ],
+         [
+          54,
+          186
+         ]
+        ]
+       }
+      ],
+      "lodMaxDistance": [
+       20.0,
+       60.0,
+       125.0
+      ],
+      "wood": "M_Shrub_big_sagebrush_Wood",
+      "foliage": "M_Shrub_big_sagebrush_Foliage",
+      "height": 0.9366281,
+      "crownRadius": 0.46438664,
+      "crownBase": 0.15954031,
+      "trunkRadius": 0.029074978
+     },
+     {
+      "lods": [
+       {
+        "vertexOffset": 37259504,
+        "vertexCount": 1950,
+        "indexOffset": 37384304,
+        "indexBytes": 2,
+        "indexCount": 3600,
+        "submeshes": [
+         [
+          0,
+          1080
+         ],
+         [
+          1080,
+          2520
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 37391504,
+        "vertexCount": 540,
+        "indexOffset": 37426064,
+        "indexBytes": 2,
+        "indexCount": 900,
+        "submeshes": [
+         [
+          0,
+          216
+         ],
+         [
+          216,
+          684
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 37427864,
+        "vertexCount": 136,
+        "indexOffset": 37436568,
+        "indexBytes": 2,
+        "indexCount": 240,
+        "submeshes": [
+         [
+          0,
+          108
+         ],
+         [
+          108,
+          132
+         ]
+        ]
+       }
+      ],
+      "lodMaxDistance": [
+       20.0,
+       60.0,
+       125.0
+      ],
+      "wood": "M_Shrub_big_sagebrush_Wood",
+      "foliage": "M_Shrub_big_sagebrush_Foliage",
+      "height": 1.1268362,
+      "crownRadius": 0.5684053,
+      "crownBase": 0.19531314,
+      "trunkRadius": 0.036605414
+     },
+     {
+      "lods": [
+       {
+        "vertexOffset": 37437048,
+        "vertexCount": 1955,
+        "indexOffset": 37562168,
+        "indexBytes": 2,
+        "indexCount": 3600,
+        "submeshes": [
+         [
+          0,
+          1080
+         ],
+         [
+          1080,
+          2520
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 37569368,
+        "vertexCount": 528,
+        "indexOffset": 37603160,
+        "indexBytes": 2,
+        "indexCount": 900,
+        "submeshes": [
+         [
+          0,
+          216
+         ],
+         [
+          216,
+          684
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 37604960,
+        "vertexCount": 140,
+        "indexOffset": 37613920,
+        "indexBytes": 2,
+        "indexCount": 240,
+        "submeshes": [
+         [
+          0,
+          90
+         ],
+         [
+          90,
+          150
+         ]
+        ]
+       }
+      ],
+      "lodMaxDistance": [
+       20.0,
+       60.0,
+       125.0
+      ],
+      "wood": "M_Shrub_big_sagebrush_Wood",
+      "foliage": "M_Shrub_big_sagebrush_Foliage",
+      "height": 0.8976542,
+      "crownRadius": 0.48778751,
+      "crownBase": 0.1324976,
+      "trunkRadius": 0.027677625
+     }
+    ],
+    "card": {
+     "material": "M_Shrub_big_sagebrush_Card",
+     "rects": [
+      [
+       0.0009765625,
+       0.0009765625,
+       0.49902344,
+       0.39501953
+      ],
+      [
+       0.50097656,
+       0.0009765625,
+       0.99902344,
+       0.375
+      ],
+      [
+       0.0009765625,
+       0.50097656,
+       0.49902344,
+       0.921875
+      ],
+      [
+       0.50097656,
+       0.50097656,
+       0.99902344,
+       0.9140625
+      ]
+     ],
+     "aspect": [
+      1.2639406,
+      1.3315927,
+      1.1832947,
+      1.2056738
+     ]
+    }
+   }
+  },
+  {
+   "channel": 1,
+   "weight": 1.0,
+   "densityPerM2": 0.5,
+   "scaleRange": [
+    0.75,
+    1.25
+   ],
+   "cardMaxDistance": 400.0,
+   "shadowMaxDistance": 80.0,
+   "kind": {
+    "name": "rubber_rabbitbrush",
+    "form": "shrub",
+    "variants": [
+     {
+      "lods": [
+       {
+        "vertexOffset": 37614400,
+        "vertexCount": 1992,
+        "indexOffset": 37741888,
+        "indexBytes": 2,
+        "indexCount": 3600,
+        "submeshes": [
+         [
+          0,
+          1026
+         ],
+         [
+          1026,
+          2574
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 37749088,
+        "vertexCount": 552,
+        "indexOffset": 37784416,
+        "indexBytes": 2,
+        "indexCount": 900,
+        "submeshes": [
+         [
+          0,
+          198
+         ],
+         [
+          198,
+          702
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 37786216,
+        "vertexCount": 128,
+        "indexOffset": 37794408,
+        "indexBytes": 2,
+        "indexCount": 240,
+        "submeshes": [
+         [
+          0,
+          144
+         ],
+         [
+          144,
+          96
+         ]
+        ]
+       }
+      ],
+      "lodMaxDistance": [
+       20.0,
+       60.0,
+       125.0
+      ],
+      "wood": "M_Shrub_rubber_rabbitbrush_Wood",
+      "foliage": "M_Shrub_rubber_rabbitbrush_Foliage",
+      "height": 0.9467353,
+      "crownRadius": 0.43610796,
+      "crownBase": 0.1580492,
+      "trunkRadius": 0.015464854
+     },
+     {
+      "lods": [
+       {
+        "vertexOffset": 37794888,
+        "vertexCount": 1992,
+        "indexOffset": 37922376,
+        "indexBytes": 2,
+        "indexCount": 3600,
+        "submeshes": [
+         [
+          0,
+          1026
+         ],
+         [
+          1026,
+          2574
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 37929576,
+        "vertexCount": 552,
+        "indexOffset": 37964904,
+        "indexBytes": 2,
+        "indexCount": 900,
+        "submeshes": [
+         [
+          0,
+          198
+         ],
+         [
+          198,
+          702
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 37966704,
+        "vertexCount": 128,
+        "indexOffset": 37974896,
+        "indexBytes": 2,
+        "indexCount": 240,
+        "submeshes": [
+         [
+          0,
+          144
+         ],
+         [
+          144,
+          96
+         ]
+        ]
+       }
+      ],
+      "lodMaxDistance": [
+       20.0,
+       60.0,
+       125.0
+      ],
+      "wood": "M_Shrub_rubber_rabbitbrush_Wood",
+      "foliage": "M_Shrub_rubber_rabbitbrush_Foliage",
+      "height": 1.0559583,
+      "crownRadius": 0.4548642,
+      "crownBase": 0.20504555,
+      "trunkRadius": 0.016938087
+     },
+     {
+      "lods": [
+       {
+        "vertexOffset": 37975376,
+        "vertexCount": 1964,
+        "indexOffset": 38101072,
+        "indexBytes": 2,
+        "indexCount": 3600,
+        "submeshes": [
+         [
+          0,
+          1080
+         ],
+         [
+          1080,
+          2520
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 38108272,
+        "vertexCount": 544,
+        "indexOffset": 38143088,
+        "indexBytes": 2,
+        "indexCount": 900,
+        "submeshes": [
+         [
+          0,
+          216
+         ],
+         [
+          216,
+          684
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 38144888,
+        "vertexCount": 128,
+        "indexOffset": 38153080,
+        "indexBytes": 2,
+        "indexCount": 240,
+        "submeshes": [
+         [
+          0,
+          144
+         ],
+         [
+          144,
+          96
+         ]
+        ]
+       }
+      ],
+      "lodMaxDistance": [
+       20.0,
+       60.0,
+       125.0
+      ],
+      "wood": "M_Shrub_rubber_rabbitbrush_Wood",
+      "foliage": "M_Shrub_rubber_rabbitbrush_Foliage",
+      "height": 1.1015133,
+      "crownRadius": 0.45311135,
+      "crownBase": 0.19121851,
+      "trunkRadius": 0.018147184
+     },
+     {
+      "lods": [
+       {
+        "vertexOffset": 38153560,
+        "vertexCount": 1955,
+        "indexOffset": 38278680,
+        "indexBytes": 2,
+        "indexCount": 3600,
+        "submeshes": [
+         [
+          0,
+          1080
+         ],
+         [
+          1080,
+          2520
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 38285880,
+        "vertexCount": 528,
+        "indexOffset": 38319672,
+        "indexBytes": 2,
+        "indexCount": 900,
+        "submeshes": [
+         [
+          0,
+          216
+         ],
+         [
+          216,
+          684
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 38321472,
+        "vertexCount": 140,
+        "indexOffset": 38330432,
+        "indexBytes": 2,
+        "indexCount": 240,
+        "submeshes": [
+         [
+          0,
+          90
+         ],
+         [
+          90,
+          150
+         ]
+        ]
+       }
+      ],
+      "lodMaxDistance": [
+       20.0,
+       60.0,
+       125.0
+      ],
+      "wood": "M_Shrub_rubber_rabbitbrush_Wood",
+      "foliage": "M_Shrub_rubber_rabbitbrush_Foliage",
+      "height": 0.92467046,
+      "crownRadius": 0.41073623,
+      "crownBase": 0.14375404,
+      "trunkRadius": 0.0143186
+     }
+    ],
+    "card": {
+     "material": "M_Shrub_rubber_rabbitbrush_Card",
+     "rects": [
+      [
+       0.0009765625,
+       0.0009765625,
+       0.49902344,
+       0.48388672
+      ],
+      [
+       0.5053711,
+       0.0009765625,
+       0.9946289,
+       0.49902344
+      ],
+      [
+       0.0009765625,
+       0.50097656,
+       0.49902344,
+       0.9863281
+      ],
+      [
+       0.50097656,
+       0.50097656,
+       0.99902344,
+       0.9707031
+      ]
+     ],
+     "aspect": [
+      1.0313448,
+      0.9823529,
+      1.0261569,
+      1.060291
+     ]
+    }
+   }
+  },
+  {
+   "channel": 2,
+   "weight": 1.0,
+   "densityPerM2": 0.55,
+   "scaleRange": [
+    0.75,
+    1.25
+   ],
+   "cardMaxDistance": 400.0,
+   "shadowMaxDistance": 80.0,
+   "kind": {
+    "name": "mountain_snowberry",
+    "form": "shrub",
+    "variants": [
+     {
+      "lods": [
+       {
+        "vertexOffset": 38330912,
+        "vertexCount": 1980,
+        "indexOffset": 38457632,
+        "indexBytes": 2,
+        "indexCount": 3600,
+        "submeshes": [
+         [
+          0,
+          1044
+         ],
+         [
+          1044,
+          2556
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 38464832,
+        "vertexCount": 548,
+        "indexOffset": 38499904,
+        "indexBytes": 2,
+        "indexCount": 900,
+        "submeshes": [
+         [
+          0,
+          198
+         ],
+         [
+          198,
+          702
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 38501704,
+        "vertexCount": 132,
+        "indexOffset": 38510152,
+        "indexBytes": 2,
+        "indexCount": 240,
+        "submeshes": [
+         [
+          0,
+          126
+         ],
+         [
+          126,
+          114
+         ]
+        ]
+       }
+      ],
+      "lodMaxDistance": [
+       20.0,
+       60.0,
+       125.0
+      ],
+      "wood": "M_Shrub_mountain_snowberry_Wood",
+      "foliage": "M_Shrub_mountain_snowberry_Foliage",
+      "height": 0.88014764,
+      "crownRadius": 0.59708214,
+      "crownBase": 0.11774139,
+      "trunkRadius": 0.013083878
+     },
+     {
+      "lods": [
+       {
+        "vertexOffset": 38510632,
+        "vertexCount": 1960,
+        "indexOffset": 38636072,
+        "indexBytes": 2,
+        "indexCount": 3600,
+        "submeshes": [
+         [
+          0,
+          1080
+         ],
+         [
+          1080,
+          2520
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 38643272,
+        "vertexCount": 528,
+        "indexOffset": 38677064,
+        "indexBytes": 2,
+        "indexCount": 900,
+        "submeshes": [
+         [
+          0,
+          216
+         ],
+         [
+          216,
+          684
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 38678864,
+        "vertexCount": 144,
+        "indexOffset": 38688080,
+        "indexBytes": 2,
+        "indexCount": 240,
+        "submeshes": [
+         [
+          0,
+          72
+         ],
+         [
+          72,
+          168
+         ]
+        ]
+       }
+      ],
+      "lodMaxDistance": [
+       20.0,
+       60.0,
+       125.0
+      ],
+      "wood": "M_Shrub_mountain_snowberry_Wood",
+      "foliage": "M_Shrub_mountain_snowberry_Foliage",
+      "height": 1.0064985,
+      "crownRadius": 0.5330024,
+      "crownBase": 0.13846645,
+      "trunkRadius": 0.014465619
+     },
+     {
+      "lods": [
+       {
+        "vertexOffset": 38688560,
+        "vertexCount": 1950,
+        "indexOffset": 38813360,
+        "indexBytes": 2,
+        "indexCount": 3600,
+        "submeshes": [
+         [
+          0,
+          1080
+         ],
+         [
+          1080,
+          2520
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 38820560,
+        "vertexCount": 540,
+        "indexOffset": 38855120,
+        "indexBytes": 2,
+        "indexCount": 900,
+        "submeshes": [
+         [
+          0,
+          216
+         ],
+         [
+          216,
+          684
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 38856920,
+        "vertexCount": 136,
+        "indexOffset": 38865624,
+        "indexBytes": 2,
+        "indexCount": 240,
+        "submeshes": [
+         [
+          0,
+          108
+         ],
+         [
+          108,
+          132
+         ]
+        ]
+       }
+      ],
+      "lodMaxDistance": [
+       20.0,
+       60.0,
+       125.0
+      ],
+      "wood": "M_Shrub_mountain_snowberry_Wood",
+      "foliage": "M_Shrub_mountain_snowberry_Foliage",
+      "height": 0.8835222,
+      "crownRadius": 0.58360225,
+      "crownBase": 0.13001473,
+      "trunkRadius": 0.012853436
+     },
+     {
+      "lods": [
+       {
+        "vertexOffset": 38866104,
+        "vertexCount": 1955,
+        "indexOffset": 38991224,
+        "indexBytes": 2,
+        "indexCount": 3600,
+        "submeshes": [
+         [
+          0,
+          1080
+         ],
+         [
+          1080,
+          2520
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 38998424,
+        "vertexCount": 528,
+        "indexOffset": 39032216,
+        "indexBytes": 2,
+        "indexCount": 900,
+        "submeshes": [
+         [
+          0,
+          216
+         ],
+         [
+          216,
+          684
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 39034016,
+        "vertexCount": 140,
+        "indexOffset": 39042976,
+        "indexBytes": 2,
+        "indexCount": 240,
+        "submeshes": [
+         [
+          0,
+          90
+         ],
+         [
+          90,
+          150
+         ]
+        ]
+       }
+      ],
+      "lodMaxDistance": [
+       20.0,
+       60.0,
+       125.0
+      ],
+      "wood": "M_Shrub_mountain_snowberry_Wood",
+      "foliage": "M_Shrub_mountain_snowberry_Foliage",
+      "height": 0.94680476,
+      "crownRadius": 0.61286676,
+      "crownBase": 0.12677579,
+      "trunkRadius": 0.014129259
+     }
+    ],
+    "card": {
+     "material": "M_Shrub_mountain_snowberry_Card",
+     "rects": [
+      [
+       0.0009765625,
+       0.0009765625,
+       0.49902344,
+       0.3564453
+      ],
+      [
+       0.50097656,
+       0.0009765625,
+       0.99902344,
+       0.36279297
+      ],
+      [
+       0.0009765625,
+       0.50097656,
+       0.49902344,
+       0.8198242
+      ],
+      [
+       0.50097656,
+       0.50097656,
+       0.99902344,
+       0.77197266
+      ]
+     ],
+     "aspect": [
+      1.4010988,
+      1.3765182,
+      1.5620215,
+      1.8378378
+     ]
+    }
+   }
+  },
+  {
+   "channel": 2,
+   "weight": 1.75,
+   "densityPerM2": 0.55,
+   "scaleRange": [
+    0.75,
+    1.25
+   ],
+   "cardMaxDistance": 400.0,
+   "shadowMaxDistance": 80.0,
+   "kind": {
+    "name": "scrub_oak",
+    "form": "shrub",
+    "variants": [
+     {
+      "lods": [
+       {
+        "vertexOffset": 39043456,
+        "vertexCount": 1807,
+        "indexOffset": 39159104,
+        "indexBytes": 2,
+        "indexCount": 3378,
+        "submeshes": [
+         [
+          0,
+          1080
+         ],
+         [
+          1080,
+          2298
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 39165860,
+        "vertexCount": 528,
+        "indexOffset": 39199652,
+        "indexBytes": 2,
+        "indexCount": 900,
+        "submeshes": [
+         [
+          0,
+          216
+         ],
+         [
+          216,
+          684
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 39201452,
+        "vertexCount": 140,
+        "indexOffset": 39210412,
+        "indexBytes": 2,
+        "indexCount": 240,
+        "submeshes": [
+         [
+          0,
+          90
+         ],
+         [
+          90,
+          150
+         ]
+        ]
+       }
+      ],
+      "lodMaxDistance": [
+       20.0,
+       60.0,
+       125.0
+      ],
+      "wood": "M_Shrub_scrub_oak_Wood",
+      "foliage": "M_Shrub_scrub_oak_Foliage",
+      "height": 1.9914508,
+      "crownRadius": 0.87175965,
+      "crownBase": 0.37946773,
+      "trunkRadius": 0.57230914
+     },
+     {
+      "lods": [
+       {
+        "vertexOffset": 39210892,
+        "vertexCount": 1595,
+        "indexOffset": 39312972,
+        "indexBytes": 2,
+        "indexCount": 3060,
+        "submeshes": [
+         [
+          0,
+          1080
+         ],
+         [
+          1080,
+          1980
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 39319092,
+        "vertexCount": 528,
+        "indexOffset": 39352884,
+        "indexBytes": 2,
+        "indexCount": 900,
+        "submeshes": [
+         [
+          0,
+          216
+         ],
+         [
+          216,
+          684
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 39354684,
+        "vertexCount": 140,
+        "indexOffset": 39363644,
+        "indexBytes": 2,
+        "indexCount": 240,
+        "submeshes": [
+         [
+          0,
+          90
+         ],
+         [
+          90,
+          150
+         ]
+        ]
+       }
+      ],
+      "lodMaxDistance": [
+       20.0,
+       60.0,
+       125.0
+      ],
+      "wood": "M_Shrub_scrub_oak_Wood",
+      "foliage": "M_Shrub_scrub_oak_Foliage",
+      "height": 1.9184892,
+      "crownRadius": 0.92576957,
+      "crownBase": 0.39542603,
+      "trunkRadius": 0.5820848
+     },
+     {
+      "lods": [
+       {
+        "vertexOffset": 39364124,
+        "vertexCount": 1720,
+        "indexOffset": 39474204,
+        "indexBytes": 2,
+        "indexCount": 3234,
+        "submeshes": [
+         [
+          0,
+          1080
+         ],
+         [
+          1080,
+          2154
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 39480672,
+        "vertexCount": 544,
+        "indexOffset": 39515488,
+        "indexBytes": 2,
+        "indexCount": 900,
+        "submeshes": [
+         [
+          0,
+          216
+         ],
+         [
+          216,
+          684
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 39517288,
+        "vertexCount": 128,
+        "indexOffset": 39525480,
+        "indexBytes": 2,
+        "indexCount": 240,
+        "submeshes": [
+         [
+          0,
+          144
+         ],
+         [
+          144,
+          96
+         ]
+        ]
+       }
+      ],
+      "lodMaxDistance": [
+       20.0,
+       60.0,
+       125.0
+      ],
+      "wood": "M_Shrub_scrub_oak_Wood",
+      "foliage": "M_Shrub_scrub_oak_Foliage",
+      "height": 2.0850015,
+      "crownRadius": 1.0221802,
+      "crownBase": 0.39916548,
+      "trunkRadius": 0.66286784
+     },
+     {
+      "lods": [
+       {
+        "vertexOffset": 39525960,
+        "vertexCount": 1643,
+        "indexOffset": 39631112,
+        "indexBytes": 2,
+        "indexCount": 3132,
+        "submeshes": [
+         [
+          0,
+          1080
+         ],
+         [
+          1080,
+          2052
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 39637376,
+        "vertexCount": 528,
+        "indexOffset": 39671168,
+        "indexBytes": 2,
+        "indexCount": 900,
+        "submeshes": [
+         [
+          0,
+          216
+         ],
+         [
+          216,
+          684
+         ]
+        ]
+       },
+       {
+        "vertexOffset": 39672968,
+        "vertexCount": 140,
+        "indexOffset": 39681928,
+        "indexBytes": 2,
+        "indexCount": 240,
+        "submeshes": [
+         [
+          0,
+          90
+         ],
+         [
+          90,
+          150
+         ]
+        ]
+       }
+      ],
+      "lodMaxDistance": [
+       20.0,
+       60.0,
+       125.0
+      ],
+      "wood": "M_Shrub_scrub_oak_Wood",
+      "foliage": "M_Shrub_scrub_oak_Foliage",
+      "height": 1.9466903,
+      "crownRadius": 0.9444911,
+      "crownBase": 0.4285915,
+      "trunkRadius": 0.491801
+     }
+    ],
+    "card": {
+     "material": "M_Shrub_scrub_oak_Card",
+     "rects": [
+      [
+       0.0048828125,
+       0.0009765625,
+       0.4951172,
+       0.49902344
+      ],
+      [
+       0.50097656,
+       0.0009765625,
+       0.99902344,
+       0.4477539
+      ],
+      [
+       0.0009765625,
+       0.50097656,
+       0.49902344,
+       0.9003906
+      ],
+      [
+       0.50097656,
+       0.50097656,
+       0.99902344,
+       0.8989258
+      ]
+     ],
+     "aspect": [
+      0.9843137,
+      1.1147541,
+      1.2469437,
+      1.2515337
+     ]
+    }
+   }
+  }
+ ],
+ "materials": {
+  "M_Tree_gambel_oak_Wood": {
+   "baseMap": "bark_oak_maple_albedo",
+   "bumpMap": "bark_oak_maple_normal",
+   "baseColor": [
+    1.2293397811186146,
+    1.572168040073183,
+    1.9146844153942622,
+    1.0
+   ],
+   "cutoff": 0.0,
+   "alphaClip": 0.0,
+   "cull": 2.0,
+   "smoothness": 0.12,
+   "translucency": 0.0,
+   "translucencyReach": 2.0,
+   "windBend": 0.8,
+   "directOcclusion": 0.5,
+   "indirectOcclusion": 0.6,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 0.0,
+    "_BumpScale": 1.0,
+    "_Cull": 2.0,
+    "_Cutoff": 0.0,
+    "_DirectOcclusion": 0.5,
+    "_IndirectOcclusion": 0.6,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.12,
+    "_Translucency": 0.0,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.8
+   },
+   "colors": {
+    "_BaseColor": [
+     1.2293397811186146,
+     1.572168040073183,
+     1.9146844153942622,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_gambel_oak_Foliage": {
+   "baseMap": "T_Twig_dead_oak_Albedo",
+   "bumpMap": "T_Twig_dead_oak_Normal",
+   "baseColor": [
+    0.4142290551943981,
+    0.41806393730302654,
+    0.41520884583966355,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.12,
+   "translucency": 0.15,
+   "translucencyReach": 2.0,
+   "windBend": 0.8,
+   "directOcclusion": 0.35,
+   "indirectOcclusion": 0.6,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_DirectOcclusion": 0.35,
+    "_IndirectOcclusion": 0.6,
+    "_LeafF0": 0.03,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.05,
+    "_Smoothness": 0.12,
+    "_Translucency": 0.15,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.8
+   },
+   "colors": {
+    "_BaseColor": [
+     0.4142290551943981,
+     0.41806393730302654,
+     0.41520884583966355,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_gambel_oak_Card": {
+   "baseMap": "T_Card_gambel_oak_Albedo",
+   "bumpMap": "T_Card_gambel_oak_Normal",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.15,
+   "translucency": 0.075,
+   "translucencyReach": 2.0,
+   "windBend": 0.8,
+   "directOcclusion": 0.0,
+   "indirectOcclusion": 0.0,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_LeafF0": 0.03,
+    "_LeafSheen": 0.05,
+    "_Smoothness": 0.15,
+    "_Translucency": 0.075,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.8
+   },
+   "colors": {
+    "_BaseColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_bigtooth_maple_Wood": {
+   "baseMap": "bark_oak_maple_albedo",
+   "bumpMap": "bark_oak_maple_normal",
+   "baseColor": [
+    1.6913931668999136,
+    2.3098467463340575,
+    3.042622323631339,
+    1.0
+   ],
+   "cutoff": 0.0,
+   "alphaClip": 0.0,
+   "cull": 2.0,
+   "smoothness": 0.12,
+   "translucency": 0.0,
+   "translucencyReach": 2.0,
+   "windBend": 0.8,
+   "directOcclusion": 0.25,
+   "indirectOcclusion": 0.4,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 0.0,
+    "_BumpScale": 1.0,
+    "_Cull": 2.0,
+    "_Cutoff": 0.0,
+    "_DirectOcclusion": 0.25,
+    "_IndirectOcclusion": 0.4,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.12,
+    "_Translucency": 0.0,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.8
+   },
+   "colors": {
+    "_BaseColor": [
+     1.6913931668999136,
+     2.3098467463340575,
+     3.042622323631339,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_bigtooth_maple_Foliage": {
+   "baseMap": "T_Twig_bare_maple_Albedo",
+   "bumpMap": "T_Twig_bare_maple_Normal",
+   "baseColor": [
+    0.48689070268324824,
+    0.4770661117683231,
+    0.48671336046325564,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.1,
+   "translucency": 0.03,
+   "translucencyReach": 2.0,
+   "windBend": 0.8,
+   "directOcclusion": 0.2,
+   "indirectOcclusion": 0.4,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_DirectOcclusion": 0.2,
+    "_IndirectOcclusion": 0.4,
+    "_LeafF0": 0.03,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.04,
+    "_Smoothness": 0.1,
+    "_Translucency": 0.03,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.8
+   },
+   "colors": {
+    "_BaseColor": [
+     0.48689070268324824,
+     0.4770661117683231,
+     0.48671336046325564,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_bigtooth_maple_Card": {
+   "baseMap": "T_Card_bigtooth_maple_Albedo",
+   "bumpMap": "T_Card_bigtooth_maple_Normal",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.15,
+   "translucency": 0.015,
+   "translucencyReach": 2.0,
+   "windBend": 0.8,
+   "directOcclusion": 0.0,
+   "indirectOcclusion": 0.0,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_LeafF0": 0.03,
+    "_LeafSheen": 0.04,
+    "_Smoothness": 0.15,
+    "_Translucency": 0.015,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.8
+   },
+   "colors": {
+    "_BaseColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_aspen_Wood": {
+   "baseMap": "bark_cottonwood_willow_albedo",
+   "bumpMap": "bark_cottonwood_willow_normal",
+   "baseColor": [
+    1.9686393249022935,
+    2.5960172146213307,
+    2.93287066744123,
+    1.0
+   ],
+   "cutoff": 0.0,
+   "alphaClip": 0.0,
+   "cull": 2.0,
+   "smoothness": 0.12,
+   "translucency": 0.0,
+   "translucencyReach": 2.0,
+   "windBend": 1.04,
+   "directOcclusion": 0.25,
+   "indirectOcclusion": 0.4,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 0.0,
+    "_BumpScale": 1.0,
+    "_Cull": 2.0,
+    "_Cutoff": 0.0,
+    "_DirectOcclusion": 0.25,
+    "_IndirectOcclusion": 0.4,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.12,
+    "_Translucency": 0.0,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 1.04
+   },
+   "colors": {
+    "_BaseColor": [
+     1.9686393249022935,
+     2.5960172146213307,
+     2.93287066744123,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_aspen_Foliage": {
+   "baseMap": "T_Twig_bare_fine_Albedo",
+   "bumpMap": "T_Twig_bare_fine_Normal",
+   "baseColor": [
+    0.49988942461819286,
+    0.5218452446535307,
+    0.5771438666342196,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.1,
+   "translucency": 0.03,
+   "translucencyReach": 2.0,
+   "windBend": 1.04,
+   "directOcclusion": 0.2,
+   "indirectOcclusion": 0.4,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_DirectOcclusion": 0.2,
+    "_IndirectOcclusion": 0.4,
+    "_LeafF0": 0.03,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.04,
+    "_Smoothness": 0.1,
+    "_Translucency": 0.03,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 1.04
+   },
+   "colors": {
+    "_BaseColor": [
+     0.49988942461819286,
+     0.5218452446535307,
+     0.5771438666342196,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_aspen_Card": {
+   "baseMap": "T_Card_aspen_Albedo",
+   "bumpMap": "T_Card_aspen_Normal",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.15,
+   "translucency": 0.015,
+   "translucencyReach": 2.0,
+   "windBend": 1.04,
+   "directOcclusion": 0.0,
+   "indirectOcclusion": 0.0,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_LeafF0": 0.03,
+    "_LeafSheen": 0.04,
+    "_Smoothness": 0.15,
+    "_Translucency": 0.015,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 1.04
+   },
+   "colors": {
+    "_BaseColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_douglas_fir_Wood": {
+   "baseMap": "bark_conifer_albedo",
+   "bumpMap": "bark_conifer_normal",
+   "baseColor": [
+    1.095677731814055,
+    1.2771684711011115,
+    1.4856359768816065,
+    1.0
+   ],
+   "cutoff": 0.0,
+   "alphaClip": 0.0,
+   "cull": 2.0,
+   "smoothness": 0.12,
+   "translucency": 0.0,
+   "translucencyReach": 2.0,
+   "windBend": 0.55,
+   "directOcclusion": 0.5,
+   "indirectOcclusion": 0.6,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 0.0,
+    "_BumpScale": 1.0,
+    "_Cull": 2.0,
+    "_Cutoff": 0.0,
+    "_DirectOcclusion": 0.5,
+    "_IndirectOcclusion": 0.6,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.12,
+    "_Translucency": 0.0,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.55
+   },
+   "colors": {
+    "_BaseColor": [
+     1.095677731814055,
+     1.2771684711011115,
+     1.4856359768816065,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_douglas_fir_Foliage": {
+   "baseMap": "T_Twig_conifer_Albedo",
+   "bumpMap": "T_Twig_conifer_Normal",
+   "baseColor": [
+    0.24704376438699074,
+    0.2693598261669953,
+    0.4446543137197408,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.16,
+   "translucency": 0.18,
+   "translucencyReach": 2.0,
+   "windBend": 0.55,
+   "directOcclusion": 0.35,
+   "indirectOcclusion": 0.6,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_DirectOcclusion": 0.35,
+    "_IndirectOcclusion": 0.6,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.16,
+    "_Translucency": 0.18,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.55
+   },
+   "colors": {
+    "_BaseColor": [
+     0.24704376438699074,
+     0.2693598261669953,
+     0.4446543137197408,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_douglas_fir_Card": {
+   "baseMap": "T_Card_douglas_fir_Albedo",
+   "bumpMap": "T_Card_douglas_fir_Normal",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.15,
+   "translucency": 0.09,
+   "translucencyReach": 2.0,
+   "windBend": 0.55,
+   "directOcclusion": 0.0,
+   "indirectOcclusion": 0.0,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_LeafF0": 0.028,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.15,
+    "_Translucency": 0.09,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.55
+   },
+   "colors": {
+    "_BaseColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_white_fir_Wood": {
+   "baseMap": "bark_conifer_albedo",
+   "bumpMap": "bark_conifer_normal",
+   "baseColor": [
+    1.3370775953252563,
+    1.8702651799711099,
+    2.730091422785373,
+    1.0
+   ],
+   "cutoff": 0.0,
+   "alphaClip": 0.0,
+   "cull": 2.0,
+   "smoothness": 0.12,
+   "translucency": 0.0,
+   "translucencyReach": 2.0,
+   "windBend": 0.5,
+   "directOcclusion": 0.5,
+   "indirectOcclusion": 0.6,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 0.0,
+    "_BumpScale": 1.0,
+    "_Cull": 2.0,
+    "_Cutoff": 0.0,
+    "_DirectOcclusion": 0.5,
+    "_IndirectOcclusion": 0.6,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.12,
+    "_Translucency": 0.0,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.5
+   },
+   "colors": {
+    "_BaseColor": [
+     1.3370775953252563,
+     1.8702651799711099,
+     2.730091422785373,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_white_fir_Foliage": {
+   "baseMap": "T_Twig_conifer_Albedo",
+   "bumpMap": "T_Twig_conifer_Normal",
+   "baseColor": [
+    0.28935475536026883,
+    0.29878055217870997,
+    0.5607035991318926,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.14,
+   "translucency": 0.18,
+   "translucencyReach": 2.0,
+   "windBend": 0.5,
+   "directOcclusion": 0.35,
+   "indirectOcclusion": 0.6,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_DirectOcclusion": 0.35,
+    "_IndirectOcclusion": 0.6,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.14,
+    "_Translucency": 0.18,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.5
+   },
+   "colors": {
+    "_BaseColor": [
+     0.28935475536026883,
+     0.29878055217870997,
+     0.5607035991318926,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_white_fir_Card": {
+   "baseMap": "T_Card_white_fir_Albedo",
+   "bumpMap": "T_Card_white_fir_Normal",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.15,
+   "translucency": 0.09,
+   "translucencyReach": 2.0,
+   "windBend": 0.5,
+   "directOcclusion": 0.0,
+   "indirectOcclusion": 0.0,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_LeafF0": 0.028,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.15,
+    "_Translucency": 0.09,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.5
+   },
+   "colors": {
+    "_BaseColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_subalpine_fir_Wood": {
+   "baseMap": "bark_conifer_albedo",
+   "bumpMap": "bark_conifer_normal",
+   "baseColor": [
+    1.4357841978119636,
+    2.105170799326462,
+    3.2496887340729534,
+    1.0
+   ],
+   "cutoff": 0.0,
+   "alphaClip": 0.0,
+   "cull": 2.0,
+   "smoothness": 0.12,
+   "translucency": 0.0,
+   "translucencyReach": 2.0,
+   "windBend": 0.5,
+   "directOcclusion": 0.5,
+   "indirectOcclusion": 0.6,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 0.0,
+    "_BumpScale": 1.0,
+    "_Cull": 2.0,
+    "_Cutoff": 0.0,
+    "_DirectOcclusion": 0.5,
+    "_IndirectOcclusion": 0.6,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.12,
+    "_Translucency": 0.0,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.5
+   },
+   "colors": {
+    "_BaseColor": [
+     1.4357841978119636,
+     2.105170799326462,
+     3.2496887340729534,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_subalpine_fir_Foliage": {
+   "baseMap": "T_Twig_conifer_Albedo",
+   "bumpMap": "T_Twig_conifer_Normal",
+   "baseColor": [
+    0.29152942034540136,
+    0.32272075034269493,
+    0.6229597199090416,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.16,
+   "translucency": 0.2,
+   "translucencyReach": 2.0,
+   "windBend": 0.5,
+   "directOcclusion": 0.35,
+   "indirectOcclusion": 0.6,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_DirectOcclusion": 0.35,
+    "_IndirectOcclusion": 0.6,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.16,
+    "_Translucency": 0.2,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.5
+   },
+   "colors": {
+    "_BaseColor": [
+     0.29152942034540136,
+     0.32272075034269493,
+     0.6229597199090416,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_subalpine_fir_Card": {
+   "baseMap": "T_Card_subalpine_fir_Albedo",
+   "bumpMap": "T_Card_subalpine_fir_Normal",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.15,
+   "translucency": 0.1,
+   "translucencyReach": 2.0,
+   "windBend": 0.5,
+   "directOcclusion": 0.0,
+   "indirectOcclusion": 0.0,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_LeafF0": 0.028,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.15,
+    "_Translucency": 0.1,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.5
+   },
+   "colors": {
+    "_BaseColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_narrowleaf_cottonwood_Wood": {
+   "baseMap": "bark_cottonwood_willow_albedo",
+   "bumpMap": "bark_cottonwood_willow_normal",
+   "baseColor": [
+    0.6424000478647274,
+    0.7572443077179705,
+    0.905846403722156,
+    1.0
+   ],
+   "cutoff": 0.0,
+   "alphaClip": 0.0,
+   "cull": 2.0,
+   "smoothness": 0.12,
+   "translucency": 0.0,
+   "translucencyReach": 2.0,
+   "windBend": 0.88000005,
+   "directOcclusion": 0.25,
+   "indirectOcclusion": 0.4,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 0.0,
+    "_BumpScale": 1.0,
+    "_Cull": 2.0,
+    "_Cutoff": 0.0,
+    "_DirectOcclusion": 0.25,
+    "_IndirectOcclusion": 0.4,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.12,
+    "_Translucency": 0.0,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.88000005
+   },
+   "colors": {
+    "_BaseColor": [
+     0.6424000478647274,
+     0.7572443077179705,
+     0.905846403722156,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_narrowleaf_cottonwood_Foliage": {
+   "baseMap": "T_Twig_bare_wand_Albedo",
+   "bumpMap": "T_Twig_bare_wand_Normal",
+   "baseColor": [
+    0.5323873938974647,
+    0.5641032323502176,
+    0.6204518486854623,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.1,
+   "translucency": 0.03,
+   "translucencyReach": 2.0,
+   "windBend": 0.88000005,
+   "directOcclusion": 0.2,
+   "indirectOcclusion": 0.4,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_DirectOcclusion": 0.2,
+    "_IndirectOcclusion": 0.4,
+    "_LeafF0": 0.03,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.04,
+    "_Smoothness": 0.1,
+    "_Translucency": 0.03,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.88000005
+   },
+   "colors": {
+    "_BaseColor": [
+     0.5323873938974647,
+     0.5641032323502176,
+     0.6204518486854623,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_narrowleaf_cottonwood_Card": {
+   "baseMap": "T_Card_narrowleaf_cottonwood_Albedo",
+   "bumpMap": "T_Card_narrowleaf_cottonwood_Normal",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.15,
+   "translucency": 0.015,
+   "translucencyReach": 2.0,
+   "windBend": 0.88000005,
+   "directOcclusion": 0.0,
+   "indirectOcclusion": 0.0,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_LeafF0": 0.03,
+    "_LeafSheen": 0.04,
+    "_Smoothness": 0.15,
+    "_Translucency": 0.015,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.88000005
+   },
+   "colors": {
+    "_BaseColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_box_elder_Wood": {
+   "baseMap": "bark_oak_maple_albedo",
+   "bumpMap": "bark_oak_maple_normal",
+   "baseColor": [
+    1.529516251326625,
+    2.0092358010772258,
+    2.5313278352943818,
+    1.0
+   ],
+   "cutoff": 0.0,
+   "alphaClip": 0.0,
+   "cull": 2.0,
+   "smoothness": 0.12,
+   "translucency": 0.0,
+   "translucencyReach": 2.0,
+   "windBend": 0.8,
+   "directOcclusion": 0.25,
+   "indirectOcclusion": 0.4,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 0.0,
+    "_BumpScale": 1.0,
+    "_Cull": 2.0,
+    "_Cutoff": 0.0,
+    "_DirectOcclusion": 0.25,
+    "_IndirectOcclusion": 0.4,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.12,
+    "_Translucency": 0.0,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.8
+   },
+   "colors": {
+    "_BaseColor": [
+     1.529516251326625,
+     2.0092358010772258,
+     2.5313278352943818,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_box_elder_Foliage": {
+   "baseMap": "T_Twig_bare_maple_Albedo",
+   "bumpMap": "T_Twig_bare_maple_Normal",
+   "baseColor": [
+    0.4980109345513957,
+    0.5254760975602557,
+    0.5437521998905398,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.1,
+   "translucency": 0.03,
+   "translucencyReach": 2.0,
+   "windBend": 0.8,
+   "directOcclusion": 0.2,
+   "indirectOcclusion": 0.4,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_DirectOcclusion": 0.2,
+    "_IndirectOcclusion": 0.4,
+    "_LeafF0": 0.03,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.04,
+    "_Smoothness": 0.1,
+    "_Translucency": 0.03,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.8
+   },
+   "colors": {
+    "_BaseColor": [
+     0.4980109345513957,
+     0.5254760975602557,
+     0.5437521998905398,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_box_elder_Card": {
+   "baseMap": "T_Card_box_elder_Albedo",
+   "bumpMap": "T_Card_box_elder_Normal",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.15,
+   "translucency": 0.015,
+   "translucencyReach": 2.0,
+   "windBend": 0.8,
+   "directOcclusion": 0.0,
+   "indirectOcclusion": 0.0,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_LeafF0": 0.03,
+    "_LeafSheen": 0.04,
+    "_Smoothness": 0.15,
+    "_Translucency": 0.015,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.8
+   },
+   "colors": {
+    "_BaseColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_juniper_Wood": {
+   "baseMap": "bark_juniper_albedo",
+   "bumpMap": "bark_juniper_normal",
+   "baseColor": [
+    1.8567866391186325,
+    2.3219412875251892,
+    3.0184052294777732,
+    1.0
+   ],
+   "cutoff": 0.0,
+   "alphaClip": 0.0,
+   "cull": 2.0,
+   "smoothness": 0.12,
+   "translucency": 0.0,
+   "translucencyReach": 2.0,
+   "windBend": 0.3,
+   "directOcclusion": 0.5,
+   "indirectOcclusion": 0.6,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 0.0,
+    "_BumpScale": 1.0,
+    "_Cull": 2.0,
+    "_Cutoff": 0.0,
+    "_DirectOcclusion": 0.5,
+    "_IndirectOcclusion": 0.6,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.12,
+    "_Translucency": 0.0,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.3
+   },
+   "colors": {
+    "_BaseColor": [
+     1.8567866391186325,
+     2.3219412875251892,
+     3.0184052294777732,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_juniper_Foliage": {
+   "baseMap": "T_Twig_conifer_Albedo",
+   "bumpMap": "T_Twig_conifer_Normal",
+   "baseColor": [
+    0.39803946848518545,
+    0.3392326485113165,
+    0.723347251459186,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.12,
+   "translucency": 0.12,
+   "translucencyReach": 2.0,
+   "windBend": 0.3,
+   "directOcclusion": 0.35,
+   "indirectOcclusion": 0.6,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_DirectOcclusion": 0.35,
+    "_IndirectOcclusion": 0.6,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.12,
+    "_Translucency": 0.12,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.3
+   },
+   "colors": {
+    "_BaseColor": [
+     0.39803946848518545,
+     0.3392326485113165,
+     0.723347251459186,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_juniper_Card": {
+   "baseMap": "T_Card_juniper_Albedo",
+   "bumpMap": "T_Card_juniper_Normal",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.15,
+   "translucency": 0.06,
+   "translucencyReach": 2.0,
+   "windBend": 0.3,
+   "directOcclusion": 0.0,
+   "indirectOcclusion": 0.0,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_LeafF0": 0.028,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.15,
+    "_Translucency": 0.06,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.3
+   },
+   "colors": {
+    "_BaseColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_mountain_mahogany_Wood": {
+   "baseMap": "bark_juniper_albedo",
+   "bumpMap": "bark_juniper_normal",
+   "baseColor": [
+    1.7965252334860984,
+    2.8027551431408413,
+    4.326583324809316,
+    1.0
+   ],
+   "cutoff": 0.0,
+   "alphaClip": 0.0,
+   "cull": 2.0,
+   "smoothness": 0.12,
+   "translucency": 0.0,
+   "translucencyReach": 2.0,
+   "windBend": 0.7,
+   "directOcclusion": 0.5,
+   "indirectOcclusion": 0.6,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 0.0,
+    "_BumpScale": 1.0,
+    "_Cull": 2.0,
+    "_Cutoff": 0.0,
+    "_DirectOcclusion": 0.5,
+    "_IndirectOcclusion": 0.6,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.12,
+    "_Translucency": 0.0,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.7
+   },
+   "colors": {
+    "_BaseColor": [
+     1.7965252334860984,
+     2.8027551431408413,
+     4.326583324809316,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_mountain_mahogany_Foliage": {
+   "baseMap": "T_Twig_broadleaf_Albedo",
+   "bumpMap": "T_Twig_broadleaf_Normal",
+   "baseColor": [
+    0.38519984909120314,
+    0.3292075264565518,
+    0.5815926854943234,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.15,
+   "translucency": 0.22,
+   "translucencyReach": 2.0,
+   "windBend": 0.7,
+   "directOcclusion": 0.35,
+   "indirectOcclusion": 0.6,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_DirectOcclusion": 0.35,
+    "_IndirectOcclusion": 0.6,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.15,
+    "_Translucency": 0.22,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.7
+   },
+   "colors": {
+    "_BaseColor": [
+     0.38519984909120314,
+     0.3292075264565518,
+     0.5815926854943234,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_mountain_mahogany_Card": {
+   "baseMap": "T_Card_mountain_mahogany_Albedo",
+   "bumpMap": "T_Card_mountain_mahogany_Normal",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.15,
+   "translucency": 0.11,
+   "translucencyReach": 2.0,
+   "windBend": 0.7,
+   "directOcclusion": 0.0,
+   "indirectOcclusion": 0.0,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_LeafF0": 0.028,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.15,
+    "_Translucency": 0.11,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.7
+   },
+   "colors": {
+    "_BaseColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_willow_Wood": {
+   "baseMap": "bark_cottonwood_willow_albedo",
+   "bumpMap": "bark_cottonwood_willow_normal",
+   "baseColor": [
+    0.6676086756635223,
+    0.6979627030307534,
+    0.6320605606337976,
+    1.0
+   ],
+   "cutoff": 0.0,
+   "alphaClip": 0.0,
+   "cull": 2.0,
+   "smoothness": 0.12,
+   "translucency": 0.0,
+   "translucencyReach": 2.0,
+   "windBend": 1.12,
+   "directOcclusion": 0.25,
+   "indirectOcclusion": 0.4,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 0.0,
+    "_BumpScale": 1.0,
+    "_Cull": 2.0,
+    "_Cutoff": 0.0,
+    "_DirectOcclusion": 0.25,
+    "_IndirectOcclusion": 0.4,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.12,
+    "_Translucency": 0.0,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 1.12
+   },
+   "colors": {
+    "_BaseColor": [
+     0.6676086756635223,
+     0.6979627030307534,
+     0.6320605606337976,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_willow_Foliage": {
+   "baseMap": "T_Twig_bare_wand_Albedo",
+   "bumpMap": "T_Twig_bare_wand_Normal",
+   "baseColor": [
+    0.6652604583801687,
+    0.5915744314378609,
+    0.43623795318055103,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.1,
+   "translucency": 0.03,
+   "translucencyReach": 2.0,
+   "windBend": 1.12,
+   "directOcclusion": 0.2,
+   "indirectOcclusion": 0.4,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_DirectOcclusion": 0.2,
+    "_IndirectOcclusion": 0.4,
+    "_LeafF0": 0.03,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.04,
+    "_Smoothness": 0.1,
+    "_Translucency": 0.03,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 1.12
+   },
+   "colors": {
+    "_BaseColor": [
+     0.6652604583801687,
+     0.5915744314378609,
+     0.43623795318055103,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_willow_Card": {
+   "baseMap": "T_Card_willow_Albedo",
+   "bumpMap": "T_Card_willow_Normal",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.15,
+   "translucency": 0.015,
+   "translucencyReach": 2.0,
+   "windBend": 1.12,
+   "directOcclusion": 0.0,
+   "indirectOcclusion": 0.0,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_LeafF0": 0.03,
+    "_LeafSheen": 0.04,
+    "_Smoothness": 0.15,
+    "_Translucency": 0.015,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 1.12
+   },
+   "colors": {
+    "_BaseColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_urban_broadleaf_Wood": {
+   "baseMap": "bark_oak_maple_albedo",
+   "bumpMap": "bark_oak_maple_normal",
+   "baseColor": [
+    1.5404883843326351,
+    2.0068137051700474,
+    2.4994219377602005,
+    1.0
+   ],
+   "cutoff": 0.0,
+   "alphaClip": 0.0,
+   "cull": 2.0,
+   "smoothness": 0.12,
+   "translucency": 0.0,
+   "translucencyReach": 2.0,
+   "windBend": 0.71999997,
+   "directOcclusion": 0.25,
+   "indirectOcclusion": 0.4,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 0.0,
+    "_BumpScale": 1.0,
+    "_Cull": 2.0,
+    "_Cutoff": 0.0,
+    "_DirectOcclusion": 0.25,
+    "_IndirectOcclusion": 0.4,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.12,
+    "_Translucency": 0.0,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.71999997
+   },
+   "colors": {
+    "_BaseColor": [
+     1.5404883843326351,
+     2.0068137051700474,
+     2.4994219377602005,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_urban_broadleaf_Foliage": {
+   "baseMap": "T_Twig_bare_fine_Albedo",
+   "bumpMap": "T_Twig_bare_fine_Normal",
+   "baseColor": [
+    0.47331360068859724,
+    0.48115980986355156,
+    0.4917570687530767,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.1,
+   "translucency": 0.03,
+   "translucencyReach": 2.0,
+   "windBend": 0.71999997,
+   "directOcclusion": 0.2,
+   "indirectOcclusion": 0.4,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_DirectOcclusion": 0.2,
+    "_IndirectOcclusion": 0.4,
+    "_LeafF0": 0.03,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.04,
+    "_Smoothness": 0.1,
+    "_Translucency": 0.03,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.71999997
+   },
+   "colors": {
+    "_BaseColor": [
+     0.47331360068859724,
+     0.48115980986355156,
+     0.4917570687530767,
+     1.0
+    ]
+   }
+  },
+  "M_Tree_urban_broadleaf_Card": {
+   "baseMap": "T_Card_urban_broadleaf_Albedo",
+   "bumpMap": "T_Card_urban_broadleaf_Normal",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.15,
+   "translucency": 0.015,
+   "translucencyReach": 2.0,
+   "windBend": 0.71999997,
+   "directOcclusion": 0.0,
+   "indirectOcclusion": 0.0,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_LeafF0": 0.03,
+    "_LeafSheen": 0.04,
+    "_Smoothness": 0.15,
+    "_Translucency": 0.015,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.71999997
+   },
+   "colors": {
+    "_BaseColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "M_Grass_bunchgrass": {
+   "baseMap": null,
+   "bumpMap": null,
+   "baseColor": [
+    0.1330894328948259,
+    0.11204538755751106,
+    0.09100131999049063,
+    1.0
+   ],
+   "cutoff": 0.0,
+   "alphaClip": 0.0,
+   "cull": 0.0,
+   "smoothness": 0.1,
+   "translucency": 0.175,
+   "translucencyReach": 2.0,
+   "windBend": 0.8,
+   "directOcclusion": 0.5,
+   "indirectOcclusion": 0.6,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 0.0,
+    "_BladeWidth": 0.022,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.0,
+    "_DirectOcclusion": 0.5,
+    "_DryVariation": 0.15,
+    "_FarNormalUp": 0.5,
+    "_GrassF0": 0.03,
+    "_GrassSheen": 0.1,
+    "_GroundBlend": 0.35,
+    "_IndirectOcclusion": 0.6,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_MinBladePixels": 1.2,
+    "_Smoothness": 0.1,
+    "_Translucency": 0.175,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.8
+   },
+   "colors": {
+    "_BaseColor": [
+     0.1330894328948259,
+     0.11204538755751106,
+     0.09100131999049063,
+     1.0
+    ],
+    "_DryColor": [
+     0.18735946945217802,
+     0.14314259352890996,
+     0.10791904952395431,
+     1.0
+    ],
+    "_GroundColor": [
+     0.11678339324709495,
+     0.09863287826860757,
+     0.06412187163840652,
+     1.0
+    ]
+   }
+  },
+  "M_Grass_cheatgrass": {
+   "baseMap": null,
+   "bumpMap": null,
+   "baseColor": [
+    0.1270848066968969,
+    0.10104284372761742,
+    0.07916759348940333,
+    1.0
+   ],
+   "cutoff": 0.0,
+   "alphaClip": 0.0,
+   "cull": 0.0,
+   "smoothness": 0.1,
+   "translucency": 0.225,
+   "translucencyReach": 2.0,
+   "windBend": 1.2,
+   "directOcclusion": 0.5,
+   "indirectOcclusion": 0.6,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 0.0,
+    "_BladeWidth": 0.015,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.0,
+    "_DirectOcclusion": 0.5,
+    "_DryVariation": 0.15,
+    "_FarNormalUp": 0.5,
+    "_GrassF0": 0.03,
+    "_GrassSheen": 0.1,
+    "_GroundBlend": 0.35,
+    "_IndirectOcclusion": 0.6,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_MinBladePixels": 1.2,
+    "_Smoothness": 0.1,
+    "_Translucency": 0.225,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 1.2
+   },
+   "colors": {
+    "_BaseColor": [
+     0.1270848066968969,
+     0.10104284372761742,
+     0.07916759348940333,
+     1.0
+    ],
+    "_DryColor": [
+     0.1817563870560777,
+     0.13212293580623174,
+     0.09507257903638863,
+     1.0
+    ],
+    "_GroundColor": [
+     0.11678339324709495,
+     0.09863287826860757,
+     0.06412187163840652,
+     1.0
+    ]
+   }
+  },
+  "M_Grass_meadow": {
+   "baseMap": null,
+   "bumpMap": null,
+   "baseColor": [
+    0.10782816588820301,
+    0.09282597159696417,
+    0.07876143926056699,
+    1.0
+   ],
+   "cutoff": 0.0,
+   "alphaClip": 0.0,
+   "cull": 0.0,
+   "smoothness": 0.1,
+   "translucency": 0.25,
+   "translucencyReach": 2.0,
+   "windBend": 1.1,
+   "directOcclusion": 0.5,
+   "indirectOcclusion": 0.6,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 0.0,
+    "_BladeWidth": 0.02,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.0,
+    "_DirectOcclusion": 0.5,
+    "_DryVariation": 0.15,
+    "_FarNormalUp": 0.5,
+    "_GrassF0": 0.03,
+    "_GrassSheen": 0.1,
+    "_GroundBlend": 0.35,
+    "_IndirectOcclusion": 0.6,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_MinBladePixels": 1.2,
+    "_Smoothness": 0.1,
+    "_Translucency": 0.25,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 1.1
+   },
+   "colors": {
+    "_BaseColor": [
+     0.10782816588820301,
+     0.09282597159696417,
+     0.07876143926056699,
+     1.0
+    ],
+    "_DryColor": [
+     0.1579032881207276,
+     0.12489890695308073,
+     0.0983659989960096,
+     1.0
+    ],
+    "_GroundColor": [
+     0.11678339324709495,
+     0.09863287826860757,
+     0.06412187163840652,
+     1.0
+    ]
+   }
+  },
+  "M_Shrub_big_sagebrush_Wood": {
+   "baseMap": "bark_juniper_albedo",
+   "bumpMap": "bark_juniper_normal",
+   "baseColor": [
+    1.963032491518422,
+    2.9767720523153973,
+    4.435333496483248,
+    1.0
+   ],
+   "cutoff": 0.0,
+   "alphaClip": 0.0,
+   "cull": 2.0,
+   "smoothness": 0.12,
+   "translucency": 0.0,
+   "translucencyReach": 2.0,
+   "windBend": 0.4,
+   "directOcclusion": 0.5,
+   "indirectOcclusion": 0.6,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 0.0,
+    "_BumpScale": 1.0,
+    "_Cull": 2.0,
+    "_Cutoff": 0.0,
+    "_DirectOcclusion": 0.5,
+    "_IndirectOcclusion": 0.6,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.12,
+    "_Translucency": 0.0,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.4
+   },
+   "colors": {
+    "_BaseColor": [
+     1.963032491518422,
+     2.9767720523153973,
+     4.435333496483248,
+     1.0
+    ]
+   }
+  },
+  "M_Shrub_big_sagebrush_Foliage": {
+   "baseMap": "T_Twig_sage_Albedo",
+   "bumpMap": "T_Twig_sage_Normal",
+   "baseColor": [
+    1.1195364084116386,
+    0.9288690811775748,
+    1.6855303971699958,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.12,
+   "translucency": 0.15,
+   "translucencyReach": 2.0,
+   "windBend": 0.4,
+   "directOcclusion": 0.35,
+   "indirectOcclusion": 0.6,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_DirectOcclusion": 0.35,
+    "_IndirectOcclusion": 0.6,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.12,
+    "_Translucency": 0.15,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.4
+   },
+   "colors": {
+    "_BaseColor": [
+     1.1195364084116386,
+     0.9288690811775748,
+     1.6855303971699958,
+     1.0
+    ]
+   }
+  },
+  "M_Shrub_big_sagebrush_Card": {
+   "baseMap": "T_Card_big_sagebrush_Albedo",
+   "bumpMap": "T_Card_big_sagebrush_Normal",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.15,
+   "translucency": 0.075,
+   "translucencyReach": 2.0,
+   "windBend": 0.4,
+   "directOcclusion": 0.0,
+   "indirectOcclusion": 0.0,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_LeafF0": 0.028,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.15,
+    "_Translucency": 0.075,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.4
+   },
+   "colors": {
+    "_BaseColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "M_Shrub_rubber_rabbitbrush_Wood": {
+   "baseMap": "bark_cottonwood_willow_albedo",
+   "bumpMap": "bark_cottonwood_willow_normal",
+   "baseColor": [
+    0.7366438281230663,
+    0.9241577901761386,
+    1.0544118926016763,
+    1.0
+   ],
+   "cutoff": 0.0,
+   "alphaClip": 0.0,
+   "cull": 2.0,
+   "smoothness": 0.12,
+   "translucency": 0.0,
+   "translucencyReach": 2.0,
+   "windBend": 0.6,
+   "directOcclusion": 0.5,
+   "indirectOcclusion": 0.6,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 0.0,
+    "_BumpScale": 1.0,
+    "_Cull": 2.0,
+    "_Cutoff": 0.0,
+    "_DirectOcclusion": 0.5,
+    "_IndirectOcclusion": 0.6,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.12,
+    "_Translucency": 0.0,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.6
+   },
+   "colors": {
+    "_BaseColor": [
+     0.7366438281230663,
+     0.9241577901761386,
+     1.0544118926016763,
+     1.0
+    ]
+   }
+  },
+  "M_Shrub_rubber_rabbitbrush_Foliage": {
+   "baseMap": "T_Twig_rabbitbrush_Albedo",
+   "bumpMap": "T_Twig_rabbitbrush_Normal",
+   "baseColor": [
+    0.9869873599590623,
+    0.6439150534304098,
+    1.1297626383156023,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.1,
+   "translucency": 0.08,
+   "translucencyReach": 2.0,
+   "windBend": 0.6,
+   "directOcclusion": 0.35,
+   "indirectOcclusion": 0.6,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_DirectOcclusion": 0.35,
+    "_IndirectOcclusion": 0.6,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.1,
+    "_Translucency": 0.08,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.6
+   },
+   "colors": {
+    "_BaseColor": [
+     0.9869873599590623,
+     0.6439150534304098,
+     1.1297626383156023,
+     1.0
+    ]
+   }
+  },
+  "M_Shrub_rubber_rabbitbrush_Card": {
+   "baseMap": "T_Card_rubber_rabbitbrush_Albedo",
+   "bumpMap": "T_Card_rubber_rabbitbrush_Normal",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.15,
+   "translucency": 0.04,
+   "translucencyReach": 2.0,
+   "windBend": 0.6,
+   "directOcclusion": 0.0,
+   "indirectOcclusion": 0.0,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_LeafF0": 0.028,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.15,
+    "_Translucency": 0.04,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.6
+   },
+   "colors": {
+    "_BaseColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "M_Shrub_mountain_snowberry_Wood": {
+   "baseMap": "bark_oak_maple_albedo",
+   "bumpMap": "bark_oak_maple_normal",
+   "baseColor": [
+    1.6774150891368036,
+    2.145452555887802,
+    2.582667808822716,
+    1.0
+   ],
+   "cutoff": 0.0,
+   "alphaClip": 0.0,
+   "cull": 2.0,
+   "smoothness": 0.12,
+   "translucency": 0.0,
+   "translucencyReach": 2.0,
+   "windBend": 0.64000005,
+   "directOcclusion": 0.25,
+   "indirectOcclusion": 0.4,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 0.0,
+    "_BumpScale": 1.0,
+    "_Cull": 2.0,
+    "_Cutoff": 0.0,
+    "_DirectOcclusion": 0.25,
+    "_IndirectOcclusion": 0.4,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.12,
+    "_Translucency": 0.0,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.64000005
+   },
+   "colors": {
+    "_BaseColor": [
+     1.6774150891368036,
+     2.145452555887802,
+     2.582667808822716,
+     1.0
+    ]
+   }
+  },
+  "M_Shrub_mountain_snowberry_Foliage": {
+   "baseMap": "T_Twig_bare_brush_Albedo",
+   "bumpMap": "T_Twig_bare_brush_Normal",
+   "baseColor": [
+    0.5232226951032732,
+    0.519807469300437,
+    0.5091146227902771,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.1,
+   "translucency": 0.03,
+   "translucencyReach": 2.0,
+   "windBend": 0.64000005,
+   "directOcclusion": 0.2,
+   "indirectOcclusion": 0.4,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_DirectOcclusion": 0.2,
+    "_IndirectOcclusion": 0.4,
+    "_LeafF0": 0.03,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.04,
+    "_Smoothness": 0.1,
+    "_Translucency": 0.03,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.64000005
+   },
+   "colors": {
+    "_BaseColor": [
+     0.5232226951032732,
+     0.519807469300437,
+     0.5091146227902771,
+     1.0
+    ]
+   }
+  },
+  "M_Shrub_mountain_snowberry_Card": {
+   "baseMap": "T_Card_mountain_snowberry_Albedo",
+   "bumpMap": "T_Card_mountain_snowberry_Normal",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.15,
+   "translucency": 0.015,
+   "translucencyReach": 2.0,
+   "windBend": 0.64000005,
+   "directOcclusion": 0.0,
+   "indirectOcclusion": 0.0,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_LeafF0": 0.03,
+    "_LeafSheen": 0.04,
+    "_Smoothness": 0.15,
+    "_Translucency": 0.015,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.64000005
+   },
+   "colors": {
+    "_BaseColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "M_Shrub_scrub_oak_Wood": {
+   "baseMap": "bark_oak_maple_albedo",
+   "bumpMap": "bark_oak_maple_normal",
+   "baseColor": [
+    1.2293397811186146,
+    1.572168040073183,
+    1.9146844153942622,
+    1.0
+   ],
+   "cutoff": 0.0,
+   "alphaClip": 0.0,
+   "cull": 2.0,
+   "smoothness": 0.12,
+   "translucency": 0.0,
+   "translucencyReach": 2.0,
+   "windBend": 0.7,
+   "directOcclusion": 0.5,
+   "indirectOcclusion": 0.6,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 0.0,
+    "_BumpScale": 1.0,
+    "_Cull": 2.0,
+    "_Cutoff": 0.0,
+    "_DirectOcclusion": 0.5,
+    "_IndirectOcclusion": 0.6,
+    "_LeafF0": 0.028,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.08,
+    "_Smoothness": 0.12,
+    "_Translucency": 0.0,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.7
+   },
+   "colors": {
+    "_BaseColor": [
+     1.2293397811186146,
+     1.572168040073183,
+     1.9146844153942622,
+     1.0
+    ]
+   }
+  },
+  "M_Shrub_scrub_oak_Foliage": {
+   "baseMap": "T_Twig_dead_oak_Albedo",
+   "bumpMap": "T_Twig_dead_oak_Normal",
+   "baseColor": [
+    0.43859547801504223,
+    0.4426560310843674,
+    0.43963293705437045,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.12,
+   "translucency": 0.15,
+   "translucencyReach": 2.0,
+   "windBend": 0.7,
+   "directOcclusion": 0.35,
+   "indirectOcclusion": 0.6,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_DirectOcclusion": 0.35,
+    "_IndirectOcclusion": 0.6,
+    "_LeafF0": 0.03,
+    "_LeafNormalDetail": 0.5,
+    "_LeafSheen": 0.05,
+    "_Smoothness": 0.12,
+    "_Translucency": 0.15,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.7
+   },
+   "colors": {
+    "_BaseColor": [
+     0.43859547801504223,
+     0.4426560310843674,
+     0.43963293705437045,
+     1.0
+    ]
+   }
+  },
+  "M_Shrub_scrub_oak_Card": {
+   "baseMap": "T_Card_scrub_oak_Albedo",
+   "bumpMap": "T_Card_scrub_oak_Normal",
+   "baseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cutoff": 0.5,
+   "alphaClip": 1.0,
+   "cull": 0.0,
+   "smoothness": 0.15,
+   "translucency": 0.075,
+   "translucencyReach": 2.0,
+   "windBend": 0.7,
+   "directOcclusion": 0.0,
+   "indirectOcclusion": 0.0,
+   "leafNormalDetail": 0.5,
+   "bumpScale": 1.0,
+   "floats": {
+    "_AlphaClip": 1.0,
+    "_BumpScale": 1.0,
+    "_Cull": 0.0,
+    "_Cutoff": 0.5,
+    "_LeafF0": 0.03,
+    "_LeafSheen": 0.05,
+    "_Smoothness": 0.15,
+    "_Translucency": 0.075,
+    "_TranslucencyReach": 2.0,
+    "_WindBend": 0.7
+   },
+   "colors": {
+    "_BaseColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  }
+ }
+}

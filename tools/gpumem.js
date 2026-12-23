@@ -1,0 +1,14 @@
+// For tools/shot.mjs --pre: counts what the page holds on the GPU. __mem() → MB of textures and buffers alive (made and not destroyed), the peak, and the largest.
+(() => {   // label astc: also the simulated ones count as what a phone would hold; use 32: a transient attachment, no memory on a phone
+  const M = (globalThis.__M = { live: new Map(), tex: 0, buf: 0, peak: 0, made: 0, enc: 0, sub: 0, pipe: 0 });
+  const bpp = (f) => { if (/^(bc1|bc4|etc2-rgb8|eac-r11)/.test(f)) return 0.5; if (/^(bc|etc2|eac|astc-4x4)/.test(f)) return 1; if (/^astc/.test(f)) return 0.5; if (/depth32float-stencil8/.test(f)) return 5; if (/^(depth|stencil)/.test(f)) return /16/.test(f) ? 2 : /stencil8$/.test(f) && !/depth/.test(f) ? 1 : 4; if (/rg11b10|rgb9e5|rgb10/.test(f)) return 4; const n = /^rgba/.test(f) ? 4 : /^bgra/.test(f) ? 4 : /^rg/.test(f) ? 2 : 1, b = /32/.test(f) ? 4 : /16/.test(f) ? 2 : 1; return n * b; };
+  const D = GPUDevice.prototype, T = D.createTexture, B = D.createBuffer;
+  const add = (o, size, kind, name) => { M.live.set(o, { size, kind, name }); M[kind] += size; M.made++; M.peak = Math.max(M.peak, M.tex + M.buf); return o; };
+  const gone = (o) => { const r = M.live.get(o); if (r) { M.live.delete(o); M[r.kind] -= r.size; } };
+  D.createTexture = function (d) { const s = Array.isArray(d.size) ? { width: d.size[0], height: d.size[1] ?? 1, depthOrArrayLayers: d.size[2] ?? 1 } : d.size, w = s.width, h = s.height ?? 1, l = s.depthOrArrayLayers ?? 1; let n = 0; for (let i = 0; i < (d.mipLevelCount ?? 1); i++) n += Math.max(1, w >> i) * Math.max(1, h >> i) * (d.dimension === '3d' ? Math.max(1, l >> i) : l); return add(T.call(this, d), n * (d.label === 'astc' ? 1 : bpp(d.format)) * (d.usage & 32 ? 0 : 1) * (d.sampleCount ?? 1), 'tex', `${d.label ?? ''} ${w}x${h}x${l} ${d.format} m${d.mipLevelCount ?? 1} s${d.sampleCount ?? 1}`); };
+  D.createBuffer = function (d) { return add(B.call(this, d), d.size, 'buf', d.size > 3e5 ? `${d.label ?? ''} buffer ${(d.size / 2 ** 20).toFixed(2)} MB use ${d.usage}` : 'small buffers'); };
+  for (const C of [GPUTexture, GPUBuffer]) { const x = C.prototype.destroy; C.prototype.destroy = function () { gone(this); return x.call(this); }; }
+  const E = D.createCommandEncoder; D.createCommandEncoder = function (d) { M.enc++; return E.call(this, d); };
+  const mb = (x) => +(x / 2 ** 20).toFixed(1);
+  globalThis.__mem = (top = 0) => { const r = { tex: mb(M.tex), buf: mb(M.buf), peak: mb(M.peak), n: M.live.size, made: M.made, enc: M.enc, heap: mb(performance.memory?.usedJSHeapSize ?? 0) }; M.peak = M.tex + M.buf; M.enc = 0; if (top) { const g = new Map(); for (const v of M.live.values()) { const q = g.get(v.name) ?? [0, 0]; q[0] += v.size; q[1]++; g.set(v.name, q); } r.top = [...g].sort((a, b) => b[1][0] - a[1][0]).slice(0, top).map(([k, v]) => `${mb(v[0])} MB  ${v[1]}x ${k}`); } return r; };
+})();

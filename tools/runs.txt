@@ -1,0 +1,2 @@
+const G=__game,o=[],say=(n)=>o.push(n+' '+JSON.stringify(__mem(0)));say('ready');G.manual(true);G.game.barred=()=>null;
+for(let i=0;i<5;i++){const r=G.game.cmd({t:'start',tier:['day','midnight','redalert'][i%3]});await G.run(200);say(G.game.view.phase+' '+(G.game.view.raid?.tier??'')+' '+r.ok);G.game.cmd({t:'abandon'});await G.run(20);G.game.cmd({t:'continue'});await G.run(40)}say('after 5 runs '+G.game.view.phase);return o.join('\n')

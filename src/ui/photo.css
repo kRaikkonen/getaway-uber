@@ -1,0 +1,9 @@
+.photo { position: fixed; inset: 0; z-index: 40; display: none; touch-action: none; cursor: grab; color: #fff; font-family: Arial, "PingFang SC", "Microsoft YaHei UI", sans-serif; user-select: none; -webkit-user-select: none; }
+.photo.on { display: block; } .photo.on:active { cursor: grabbing; }
+.photo .tip { position: absolute; left: var(--sl); bottom: var(--sb); max-width: calc(100% - 310px); display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; font-weight: 600; line-height: 18px; padding: 6px 10px; background: rgba(5, 8, 13, .62); pointer-events: none; }
+.photo .tip b { color: var(--amber, #21c8ff); margin-right: 5px; }
+.photo .does { position: absolute; right: var(--sr); bottom: var(--sb); display: flex; gap: 8px; }
+.photo button { height: 44px; min-width: 72px; padding: 0 16px; border: 0; background: rgba(5, 8, 13, .72); color: #fff; font: inherit; font-size: 14px; font-weight: 700; box-shadow: inset 0 0 0 1PX rgba(255, 255, 255, .18); cursor: pointer; }
+.photo button.shoot { background: var(--amber, #21c8ff); color: #05080d; box-shadow: none; }
+.photo .said { position: absolute; left: 50%; top: calc(var(--st) + 10px); transform: translateX(-50%); padding: 6px 14px; background: rgba(5, 8, 13, .72); font-size: 13px; font-weight: 600; opacity: 0; transition: opacity .25s; pointer-events: none; } .photo .said.on { opacity: 1; }
+.photo.bare .tip, .photo.bare .does { display: none; }

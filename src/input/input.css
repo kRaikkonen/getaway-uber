@@ -1,0 +1,55 @@
+#touch { position: absolute; inset: 0; z-index: 20; pointer-events: none; display: none; color: #ece9e2; font: 600 11px/1 "PingFang SC", "Microsoft YaHei UI", sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+#touch.on { display: block; }
+#touch .i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: miter; }
+#touch .i .f { fill: currentColor; stroke: none; }
+#touch .steer-zone, #touch .pad-zone { position: absolute; display: none; pointer-events: auto; touch-action: none; }
+#touch.fingers .steer-zone, #touch.fingers .pad-zone { display: block; }
+#touch .steer-zone { left: 0; bottom: 0; width: 34%; height: 68%; }
+#touch .pad-zone { right: 0; bottom: 0; width: calc(var(--sr) + 246px); height: calc(var(--sb) + 240px); }
+
+.rocker { position: absolute; left: var(--sl); bottom: var(--sb); width: 196px; height: 88px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; box-sizing: border-box;
+  background: rgba(8, 9, 11, .42); border: 1PX solid rgba(255, 255, 255, .16); border-radius: 44px; }
+.rocker .i { width: 32px !important; height: 32px !important; opacity: .82; }
+.rocker.down { border-color: rgba(41, 204, 255, .75); }
+.rocker .needle { position: absolute; left: 50%; top: 22px; bottom: 22px; width: 3px; margin-left: -1.5px; font-size: 14px; background: #29ccff; }
+
+.pad { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; background: rgba(8, 9, 11, .42); border: 1PX solid rgba(255, 255, 255, .16); border-radius: 10px; white-space: nowrap; }
+.pad b { font-weight: 600; letter-spacing: .06em; opacity: .9; }
+.pad.down { background: rgba(41, 204, 255, .88); border-color: #a5eaff; color: #14100a; }
+.pad.empty { opacity: .45; }
+.pad.gas { right: var(--sr); bottom: var(--sb); width: 92px; height: 136px; }
+.pad.brake { right: calc(var(--sr) + 100px); bottom: var(--sb); width: 84px; height: 64px; }
+.pad.drift { right: calc(var(--sr) + 100px); bottom: calc(var(--sb) + 72px); width: 84px; height: 64px; }
+.pad.nitro, .pad.smoke, .pad.camera, .pad.engine { border-radius: 50%; }
+.pad.nitro { right: calc(var(--sr) + 14px); bottom: calc(var(--sb) + 146px); width: 64px; height: 64px; gap: 1px; border-color: transparent; }
+.pad.nitro .ring { position: absolute; inset: 0; transform: rotate(-90deg); fill: none; stroke: rgba(255, 255, 255, .16); stroke-width: 2.5; }
+.pad.nitro .ring .v { stroke: #29ccff; stroke-dasharray: 100; }
+.pad.smoke { right: calc(var(--sr) + 88px); bottom: calc(var(--sb) + 148px); width: 48px; height: 48px; }
+.pad.smoke b, .pad.camera b { display: none; }
+.pad.smoke em { position: absolute; right: -3px; top: -3px; min-width: 17px; height: 17px; line-height: 17px; text-align: center; border-radius: 9px; background: #ece9e2; color: #0b0c0e; font: 700 12px/17px "DIN Alternate", Bahnschrift, "Roboto Condensed", sans-serif; }
+.pad.engine { right: calc(var(--sr) + 146px); bottom: calc(var(--sb) + 146px); width: 48px; height: 48px; overflow: hidden; }
+.pad.engine b { display: none; }
+.pad.engine u { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #fff; transform: scaleX(0); transform-origin: 0 50%; }
+.pad.camera { right: calc(var(--sr) + 194px); bottom: calc(var(--sb) + 92px); width: 44px; height: 44px; }
+#touch.stalled .pad.engine { width: 92px; height: 92px; right: calc(var(--sr) + 140px); bottom: calc(var(--sb) + 144px); background: rgba(214, 32, 32, .92); border: 2px solid #fff; color: #fff; animation: crank .44s steps(2, jump-none) infinite; }
+#touch.stalled .pad.engine .i { width: 34px; height: 34px; }
+#touch.stalled .pad.engine b { display: block; font-size: 15px; opacity: 1; }
+#touch.stalled .pad.engine.down { background: #29ccff; animation: none; }
+#touch.stalled .pad.camera { visibility: hidden; }
+@keyframes crank { from { opacity: 1; } to { opacity: .62; } }
+
+#touch .ctx { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--sb) + 42px); display: flex; gap: 8px; }
+#touch.fingers .ctx { left: var(--sl); transform: none; bottom: calc(var(--sb) + 98px); }
+#touch .cx { display: none; align-items: center; gap: 8px; height: 46px; padding: 0 16px 0 12px; border: 1PX solid rgba(255, 255, 255, .3); border-radius: 4px; background: rgba(8, 9, 11, .82); color: #ece9e2; font: 600 13px/1 "PingFang SC", "Microsoft YaHei UI", sans-serif; white-space: nowrap; pointer-events: auto; touch-action: none; cursor: pointer; animation: cxin .2s ease-out; }
+#touch .cx.show { display: flex; }
+#touch .cx.gold { border-color: #e3b95b; color: #f6d487; background: rgba(26, 19, 6, .9); }
+#touch .cx:active { background: #29ccff; color: #14100a; }
+#touch .cx kbd { font: 700 12px/18px Bahnschrift, "DIN Alternate", sans-serif; min-width: 18px; text-align: center; border: 1PX solid currentColor; border-radius: 3px; opacity: .7; }
+#touch.fingers .cx kbd { display: none; }
+@keyframes cxin { from { opacity: 0; transform: translateY(8px); } }
+@media (orientation: portrait) {
+  #touch .steer-zone { width: 48%; height: 40%; }
+  .rocker { width: 164px; }
+  #touch .ctx, #touch.fingers .ctx { left: 50%; right: auto; transform: translateX(-50%); bottom: calc(var(--sb) + 342px); flex-direction: column; }
+}
+#touch .tips { display: none; position: absolute; left: var(--sl); bottom: calc(var(--sb) + 158px); padding: 10px 14px; background: rgba(5, 8, 13, .72); border-left: 2.5px solid #29ccff; pointer-events: none; } #touch.on .tips.on { display: block; animation: tipin .3s; } @keyframes tipin { from { opacity: 0; transform: translateX(-16px); } }

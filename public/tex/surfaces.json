@@ -1,0 +1,110 @@
+{
+ "terrain_grass_green": {
+  "tileSizeM": 2.0,
+  "meanAlbedoLinear": [
+   0.0743,
+   0.0842,
+   0.0582
+  ],
+  "meanSmoothness": 0.25,
+  "source": "Poly Haven",
+  "page": "https://polyhaven.com/a/leafy_grass",
+  "licence": "CC0 1.0 Universal (public domain dedication)"
+ },
+ "terrain_grass_dry": {
+  "tileSizeM": 2.0,
+  "meanAlbedoLinear": [
+   0.1757,
+   0.1291,
+   0.0926
+  ],
+  "meanSmoothness": 0.192,
+  "source": "Poly Haven",
+  "page": "https://polyhaven.com/a/withered_grass",
+  "licence": "CC0 1.0 Universal (public domain dedication)"
+ },
+ "terrain_scrub_soil": {
+  "tileSizeM": 3.0,
+  "meanAlbedoLinear": [
+   0.1239,
+   0.1051,
+   0.0846
+  ],
+  "meanSmoothness": 0.102,
+  "source": "Poly Haven",
+  "page": "https://polyhaven.com/a/floor_pebbles_01",
+  "licence": "CC0 1.0 Universal (public domain dedication)"
+ },
+ "terrain_forest_litter": {
+  "tileSizeM": 2.0,
+  "meanAlbedoLinear": [
+   0.1109,
+   0.0796,
+   0.0597
+  ],
+  "meanSmoothness": 0.115,
+  "source": "Poly Haven",
+  "page": "https://polyhaven.com/a/forrest_ground_03",
+  "licence": "CC0 1.0 Universal (public domain dedication)"
+ },
+ "terrain_dirt": {
+  "tileSizeM": 4.0,
+  "meanAlbedoLinear": [
+   0.2103,
+   0.1551,
+   0.1226
+  ],
+  "meanSmoothness": 0.188,
+  "source": "Poly Haven",
+  "page": "https://polyhaven.com/a/dry_ground_rocks",
+  "licence": "CC0 1.0 Universal (public domain dedication)"
+ },
+ "terrain_gravel": {
+  "tileSizeM": 2.48,
+  "meanAlbedoLinear": [
+   0.2418,
+   0.1852,
+   0.1512
+  ],
+  "meanSmoothness": 0.212,
+  "source": "Poly Haven",
+  "page": "https://polyhaven.com/a/gravelly_sand",
+  "licence": "CC0 1.0 Universal (public domain dedication)"
+ },
+ "terrain_rock": {
+  "tileSizeM": 1.5,
+  "meanAlbedoLinear": [
+   0.248,
+   0.1759,
+   0.1241
+  ],
+  "meanSmoothness": 0.3,
+  "source": "Poly Haven",
+  "page": "https://polyhaven.com/a/rock_05",
+  "licence": "CC0 1.0 Universal (public domain dedication)"
+ },
+ "terrain_paved": {
+  "tileSizeM": 4.04,
+  "meanAlbedoLinear": [
+   0.2433,
+   0.2275,
+   0.2154
+  ],
+  "meanSmoothness": 0.068,
+  "source": "Poly Haven",
+  "page": "https://polyhaven.com/a/asphalt_04",
+  "licence": "CC0 1.0 Universal (public domain dedication)"
+ },
+ "road_asphalt": {
+  "tileSizeM": 3.0,
+  "meanAlbedoLinear": [
+   0.1162,
+   0.1143,
+   0.102
+  ],
+  "meanSmoothness": 0.23,
+  "source": "Poly Haven",
+  "page": "https://polyhaven.com/a/asphalt_02",
+  "licence": "CC0 1.0 Universal (public domain dedication)"
+ }
+}

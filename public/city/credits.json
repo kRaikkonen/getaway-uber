@@ -1,0 +1,20 @@
+[
+ {
+  "what": "Lidar heights and ground (Salt Lake County, 2023)",
+  "who": "Utah Geospatial Resource Center (UGRC)",
+  "licence": "CC BY 4.0",
+  "text": "Lidar elevation data: Utah Geospatial Resource Center, CC BY 4.0"
+ },
+ {
+  "what": "Buildings, streets, trees, names, street furniture",
+  "who": "OpenStreetMap contributors",
+  "licence": "ODbL 1.0",
+  "text": "© OpenStreetMap contributors, ODbL"
+ },
+ {
+  "what": "Ground and roof colours",
+  "who": "USDA/USGS NAIP",
+  "licence": "public domain",
+  "text": "Aerial imagery: USGS / NAIP, public domain"
+ }
+]

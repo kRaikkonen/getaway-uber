@@ -1,0 +1,27 @@
+# secrets: never commit
+.env*
+!.env.example
+.invite_code
+play_google/
+.wrangler/
+# made again by npm / the build
+node_modules/
+dist/
+dist_next/
+dist_old/
+site/
+*.log
+__pycache__/
+*.pyc
+# pictures of checks, survey data and intermediate results (several GB; only needed to bake the city or models again)
+shots/
+ref/
+tools/.*/
+tools/city/.cache*/
+tools/landmarks/.cache*/
+# the unpacked twins of the .gz files, only used while baking
+public/city/ground.r16
+public/city/roofs.r16
+
+# an early trial with paths of one machine
+tools/blender/
