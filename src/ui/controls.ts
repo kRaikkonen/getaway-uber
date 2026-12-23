@@ -27,9 +27,9 @@ export function controlsPage(d: Device): string {
       : `<div class="touchrow"><div class="slide"><b>${icon('left')}${icon('right')}</b><p>${T('左手拇指左右滑动转向')}</p></div><dl class="keys2">${TOUCH.map(([i, t]) => `<div class="${i === 'nitro' ? 'hot' : ''}"><dt>${icon(i)}</dt><dd>${t}</dd></div>`).join('')}</dl></div><p class="fine">${T('拇指从油门滑到漂移或氮气，两个会一起按住。送油、拖车、破门的按钮用得上时自己出现。')}</p>`;
   return `<h1>${T('操作说明')}</h1><div class="seg">${tab('keys', T('键盘'))}${tab('pad', T('手柄'))}${tab('touch', T('触屏'))}</div>${body}`;
 }
-/** The first seconds of a run. */
+/** The few lines behind the tab in the corner. */
 export function startTips(d: Device): string {
-  const r: Row[] = d === 'pad' ? [['RT', T('踩油门')], ['LT', T('踩刹车、倒车')], ['A', T('手刹漂移')], ['B / RB', T('喷氮气')], ['LB', T('放烟雾')], ['☰', T('暂停和全部操作')]]
-    : [['W A S D', T('驾驶')], [T('空格'), T('手刹漂移')], ['Shift', T('喷氮气')], ['E', T('放烟雾')], ['Esc', T('暂停和全部操作')]];
+  const r: Row[] = d === 'pad' ? [['RT', T('踩油门')], ['LT', T('踩刹车、倒车')], ['A', T('手刹漂移')], ['B / RB', T('喷氮气')], ['LB', T('放烟雾')], ['Y', T('换视角，含车内')], ['☰', T('暂停和全部操作')]]
+    : [['W A S D', T('驾驶')], [T('空格'), T('手刹漂移')], ['Shift', T('喷氮气')], ['E', T('放烟雾')], ['C', T('换视角，含车内')], ['Esc', T('暂停和全部操作')]];
   return list(r);
 }

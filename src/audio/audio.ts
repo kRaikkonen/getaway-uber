@@ -121,7 +121,7 @@ export class Sound {
     if (pl.model !== this.model) this.setCar(pl.model);
     if (pl.gear !== this.gear) { if (pl.gear > 1 && this.gear > 0) this.shiftT = 0.13; this.gear = pl.gear; } this.shiftT -= dt;
     const alive = on && !s?.stalled && pl.rpm > 250;
-    this.engine?.port.postMessage({ type: 'input', on, pov: v.profile.settings.camera === 1 ? 'cockpit' : 'chase', input: { Rpm: Math.max(250, pl.rpm), Throttle: s && s.misfire > 0 ? 0 : clamp(pl.throttle, 0, 1), SpeedMs: sp, Gear: Math.max(0, pl.gear), Ignition: alive, Shifting: this.shiftT > 0 } });
+    this.engine?.port.postMessage({ type: 'input', on, pov: v.profile.settings.camera === 2 ? 'cockpit' : 'chase', input: { Rpm: Math.max(250, pl.rpm), Throttle: s && s.misfire > 0 ? 0 : clamp(pl.throttle, 0, 1), SpeedMs: sp, Gear: Math.max(0, pl.gear), Ignition: alive, Shifting: this.shiftT > 0 } });
     this.engG.gain.setTargetAtTime(on ? LEVEL.engine : 0, t, 0.06);
     // events that last
     if (pl.nitro && !this.nitro && on) this.play('nitro', { gain: 0.8 }); this.nitro = pl.nitro; this.scrape = Math.max(0, this.scrape - dt * 2.4);

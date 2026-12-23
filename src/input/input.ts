@@ -181,21 +181,20 @@ export class Input {
     text(q2(r, '.smoke em'), String(c.smokes)); cls(this.pads[1].el, 'empty', c.smokes < 1);
     text(q2(r, '.engine b'), c.stalled ? T('点火') : T('熄火')); bar(q2(r, '.engine u'), c.stalled ? c.crank : 0);
   }
-  private told: Device | '' = ''; private tipT = 0; private tipsLeft = 3;
-  /** The main keys, in the corner: a small tab that opens and folds (K, R3 or a click). The first few runs open it for a while; what the player chose stays. */
+  private told: Device | '' = '';
+  /** The main keys, in the corner: a small tab that opens and folds (K, R3 or a click). Folded until the player opens it; what they chose stays. */
   private tips(d: Device) {
     const n = q(this.root, '.tips'); cls(n, 'on', d !== 'touch'); if (d === 'touch') return;
     let own: string | null = null; try { own = localStorage.getItem('getaway.tipsOpen'); } catch { /* private mode */ }
     q(n, 'div').innerHTML = startTips(d); text(q(n, 'kbd'), d === 'pad' ? 'R3' : 'K');
-    const first = own === null && this.tipsLeft > 0; this.tipT = first ? 14 : 0; cls(n, 'open', first || own === '1');
+    cls(n, 'open', own === '1');
   }
   private foldTips() {
     const n = q(this.root, '.tips'), open = !n.classList.contains('open'); if (!n.classList.contains('on')) return;
-    this.tipT = 0; cls(n, 'open', open); try { localStorage.setItem('getaway.tipsOpen', open ? '1' : '0'); } catch { /* private mode */ }
+    cls(n, 'open', open); try { localStorage.setItem('getaway.tipsOpen', open ? '1' : '0'); } catch { /* private mode */ }
   }
-  start() { try { this.tipsLeft = 3 - (+localStorage.getItem('getaway.tips')! || 0); if (this.tipsLeft > 0 && !this.touch) localStorage.setItem('getaway.tips', String(4 - this.tipsLeft)); } catch { /* private mode */ } this.told = ''; }
+  start() { this.told = ''; }
   read(dt: number, playing: boolean): Controls {
-    if (playing && this.tipT > 0 && (this.tipT -= dt) <= 0) cls(q(this.root, '.tips'), 'open', false);
     const c = this.controls, k = this.keys;
     this.playing = playing;
     const dir = (k.has('KeyD') || k.has('ArrowRight') ? 1 : 0) - (k.has('KeyA') || k.has('ArrowLeft') ? 1 : 0);

@@ -173,4 +173,4 @@ Modelling (user, 12-23): "把当前的完成后可以不建了". After the 525 b
 - Cost against the release before (tools/ftime.sh, this PC, three to four spots each): phone size 4.3 ms both, desktop 5.2 ms both; phone memory peak 342 MB, as before. Compare released builds only: the live source on 5180 measured slower (about 6 ms). Not tested on a real iPhone.
 - Page.captureScreenshot hangs at (-700, 392) at the phone's size, old and new build alike; the game itself runs there (451 frames in 6 s). ftime.sh takes no picture any more. When a picture is not written the OLD file stays: look at the file time.
 - Still weak: brick stripes on some landmark piers (box side with stretched courses, there before), noisy siding, plain houses are simple blocks.
-- Controls panel: a tab "操作" that opens and folds (K, R3, click); the choice is kept in localStorage `getaway.tipsOpen`; not shown with touch controls.
+- Controls panel: a tab "操作", folded by default (user, 12-23), that opens and folds (K, R3, click); the choice is kept in localStorage `getaway.tipsOpen`; not shown with touch controls.
