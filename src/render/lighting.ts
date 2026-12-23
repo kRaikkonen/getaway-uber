@@ -5,11 +5,12 @@
 //   reflections of the sky where the reflected ray clears the roofs, of the lit street where it does not.
 import * as THREE from 'three/webgpu';
 import {
-  Fn, clamp, cameraPosition, dot, exp, float, fog, length, max, mix, normalWorld, normalize, pmremTexture, positionWorld, reflectVector, roughness, smoothstep, uniform, vec3, vec4,
+  Fn, If, clamp, cameraPosition, dot, exp, float, fog, length, max, mix, normalWorld, normalize, pmremTexture, positionWorld, reflectVector, roughness, smoothstep, uniform, vec3, vec4,
 } from 'three/tsl';
 import { LITE } from '../core/quality';
 import { U } from './kit';
 import { Fields } from './fields';
+import { CAVE, GLASS, SHADE, across } from './relief';
 import { SKY, Sky } from './sky';
 import { cubeTexture, positionWorldDirection } from 'three/tsl';
 
@@ -19,10 +20,10 @@ const SHADOW = 84;   // metres
 /** three asks an environment node twice: for the mirror (a direction and a roughness) and for the diffuse light (the normal). */
 class StreetEnvironment extends (THREE as any).Node {
   static get type() { return 'StreetEnvironment'; }
-  constructor(private radiance: (dir: any, rough: any) => any, private irradiance: () => any) { super('vec3'); }
+  constructor(private radiance: (dir: any, rough: any, panes: boolean) => any, private irradiance: () => any) { super('vec3'); }
   setup(builder: any) {
     const c = builder.context, dir = c.getUV ? c.getUV(this, builder) : reflectVector, rough = c.getTextureLevel ? c.getTextureLevel(this) : roughness;
-    return dir === normalWorld ? this.irradiance() : this.radiance(dir, rough);
+    return dir === normalWorld ? this.irradiance() : this.radiance(dir, rough, !!builder.material?.userData?.panes);
   }
 }
 
@@ -48,20 +49,22 @@ export class Lighting {
   attach(scene: THREE.Scene) {
     scene.add(this.sun, this.sun.target);
     const F = this.fields, p: any = positionWorld, above: any = max(p.y.sub(F.groundAt(p.xz)), 0);
-    (this.sun as any).colorNode = (U.sunColor as any).mul(F.sunlit(p, normalWorld));
+    (this.sun as any).colorNode = (U.sunColor as any).mul(F.sunlit(p, normalWorld)).mul(f(1).sub(SHADE));
     const vis = (n: any): any => F.skyVis(p.xz.add(n.xz.mul(2.5)), above);
-    (scene as any).environmentNode = new StreetEnvironment((dir: any, rough: any) => Fn(() => {
+    (scene as any).environmentNode = new StreetEnvironment((dir: any, rough: any, panes: boolean) => Fn(() => {
       const V: any = vis(normalWorld).toVar(), edge: any = f(1).sub(V).mul(0.95).toVar(), soft: any = rough.mul(0.5).add(0.12);
       const open: any = smoothstep(edge.sub(soft), edge.add(soft), dir.y);
       const street: any = (this.bounce as any).mul(V.mul(0.8).add(0.2)).add(F.flux(p, above).mul(0.022)).mul(f(1).sub(max(dir.y, 0).mul(0.5)));
-      const s: any = this.pmremAt(dir, rough);
-      return mix(street, s, open);
+      const s: any = this.pmremAt(dir, rough).toVar(), out: any = mix(street, s, open).toVar();
+      if (!panes) return out;
+      If((GLASS as any).greaterThan(0.02), () => { out.assign(mix(out, across(p, normalWorld, dir, above, V, s, street, this.pmremAt(v3(0, 1, 0), f(1))), GLASS)); });
+      return out.mul(f(1).sub(CAVE.mul(0.8)));
     })(), () => Fn(() => {
       const n: any = normalWorld, V: any = vis(n).toVar(), up: any = n.y.mul(0.5).add(0.5);
       const s: any = this.pmremAt(mix(n, v3(0, 1, 0), 0.25), f(1));
       // a wall sees half the opening an upward surface does and the lit street with the other half
       const open: any = mix(V.mul(0.85), V, up);
-      return s.mul(open).add((this.bounce as any).mul(f(1.15).sub(up)).mul(V.mul(0.75).add(0.25))).add(this.flash(n).mul(V)).add(F.irradiance(p, n, above).div(Math.PI));
+      return s.mul(open).add((this.bounce as any).mul(f(1.15).sub(up)).mul(V.mul(0.75).add(0.25))).add(this.flash(n).mul(V)).add(F.irradiance(p, n, above).div(Math.PI)).mul(f(1).sub(CAVE));
     })());
     (scene as any).fogNode = this.fog();
   }

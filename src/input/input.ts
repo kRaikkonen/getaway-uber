@@ -61,7 +61,8 @@ export class Input {
         <button class="cx" data-p="stash">${icon('safe')}<span></span><kbd>Q</kbd></button>
         <button class="cx" data-p="refuel">${icon('fuel')}<span></span><kbd>H</kbd></button>
         <button class="cx" data-p="tow">${icon('tow')}<span></span><kbd>T</kbd></button>
-      </div><div class="tips"></div></div>`);
+      </div><div class="tips"><button><b>${T('操作')}</b><kbd>K</kbd>${icon('next')}</button><div></div></div></div>`);
+    q(this.root, '.tips button').addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); this.foldTips(); });
     host.append(this.root);
     this.zone = q(this.root, '.steer-zone'); this.rocker = q(this.root, '.rocker'); this.needle = q(this.root, '.needle');
     for (const n of this.root.querySelectorAll<HTMLElement>('.pad')) { const id = n.dataset.pad as PadId; this.pads.push({ id, el: n, x: 0, y: 0, w: 0, h: 0, round: !['gas', 'brake', 'drift'].includes(id) }); }
@@ -154,6 +155,7 @@ export class Input {
       if (e.repeat) return;
       if (KEYS[e.code]) this.queued.add(KEYS[e.code]);
       if (e.code === 'KeyM') this.mute = true;
+      if (e.code === 'KeyK' && this.playing) this.foldTips();
       if (e.code === 'KeyF') this.queued.add(this.ctx.stalled ? 'crank' : 'engine');
       if ((e.code === 'KeyW' || e.code === 'ArrowUp') && this.ctx.stalled) this.queued.add('crank');
     });
@@ -180,11 +182,20 @@ export class Input {
     text(q2(r, '.engine b'), c.stalled ? T('点火') : T('熄火')); bar(q2(r, '.engine u'), c.stalled ? c.crank : 0);
   }
   private told: Device | '' = ''; private tipT = 0; private tipsLeft = 3;
-  /** A run begins: the first few times, and after a change of device, the main keys stand in the corner for a while. */
-  private tips(d: Device) { const n = q(this.root, '.tips'), on = d !== 'touch' && this.tipsLeft > 0; cls(n, 'on', on); if (on) { n.innerHTML = startTips(d); this.tipT = 14; } }
+  /** The main keys, in the corner: a small tab that opens and folds (K, R3 or a click). The first few runs open it for a while; what the player chose stays. */
+  private tips(d: Device) {
+    const n = q(this.root, '.tips'); cls(n, 'on', d !== 'touch'); if (d === 'touch') return;
+    let own: string | null = null; try { own = localStorage.getItem('getaway.tipsOpen'); } catch { /* private mode */ }
+    q(n, 'div').innerHTML = startTips(d); text(q(n, 'kbd'), d === 'pad' ? 'R3' : 'K');
+    const first = own === null && this.tipsLeft > 0; this.tipT = first ? 14 : 0; cls(n, 'open', first || own === '1');
+  }
+  private foldTips() {
+    const n = q(this.root, '.tips'), open = !n.classList.contains('open'); if (!n.classList.contains('on')) return;
+    this.tipT = 0; cls(n, 'open', open); try { localStorage.setItem('getaway.tipsOpen', open ? '1' : '0'); } catch { /* private mode */ }
+  }
   start() { try { this.tipsLeft = 3 - (+localStorage.getItem('getaway.tips')! || 0); if (this.tipsLeft > 0 && !this.touch) localStorage.setItem('getaway.tips', String(4 - this.tipsLeft)); } catch { /* private mode */ } this.told = ''; }
   read(dt: number, playing: boolean): Controls {
-    if (playing && this.tipT > 0 && (this.tipT -= dt) <= 0) cls(q(this.root, '.tips'), 'on', false);
+    if (playing && this.tipT > 0 && (this.tipT -= dt) <= 0) cls(q(this.root, '.tips'), 'open', false);
     const c = this.controls, k = this.keys;
     this.playing = playing;
     const dir = (k.has('KeyD') || k.has('ArrowRight') ? 1 : 0) - (k.has('KeyA') || k.has('ArrowLeft') ? 1 : 0);
@@ -204,6 +215,7 @@ export class Input {
       gas = Math.max(gas, p.buttons[7].value); brake = Math.max(brake, p.buttons[6].value);
       hand = Math.max(hand, p.buttons[0].pressed ? 1 : 0); nitro ||= p.buttons[5].pressed || p.buttons[1].pressed;
       for (const [b, name] of PADKEYS) { const on = !!p.buttons[b]?.pressed; if (on && !this.padWas[b]) { if (name === 'mute') this.mute = true; else this.queued.add(name); } this.padWas[b] = on; }
+      const r3 = !!p.buttons[11]?.pressed; if (r3 && !this.padWas[11] && playing) this.foldTips(); this.padWas[11] = r3;
       const x = p.buttons[2].pressed; if (x && !this.padWas[2]) this.queued.add(this.ctx.stalled ? 'crank' : 'engine'); this.padWas[2] = x;
       break;
     }

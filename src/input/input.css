@@ -52,4 +52,8 @@
   .rocker { width: 164px; }
   #touch .ctx, #touch.fingers .ctx { left: 50%; right: auto; transform: translateX(-50%); bottom: calc(var(--sb) + 342px); flex-direction: column; }
 }
-#touch .tips { display: none; position: absolute; left: var(--sl); bottom: calc(var(--sb) + 158px); padding: 10px 14px; background: rgba(5, 8, 13, .72); border-left: 2.5px solid #29ccff; pointer-events: none; } #touch.on .tips.on { display: block; animation: tipin .3s; } @keyframes tipin { from { opacity: 0; transform: translateX(-16px); } }
+#touch .tips { display: none; position: absolute; left: var(--sl); bottom: calc(var(--sb) + 158px); background: rgba(5, 8, 13, .72); border-left: 2.5px solid #29ccff; transform-origin: 0 100%; } #touch.on .tips.on { display: block; }
+#touch .tips button { display: flex; align-items: center; gap: 8px; width: 100%; height: 28px; padding: 0 10px 0 12px; border: 0; background: none; color: #ece9e2; font: inherit; font-size: 12px; pointer-events: auto; cursor: pointer; } #touch .tips button:hover { background: rgba(41, 204, 255, .16); }
+#touch .tips kbd { padding: 0 6px; font: 700 11px/17px Bahnschrift, "DIN Alternate", sans-serif; background: rgba(255, 255, 255, .15); color: #fff; } #touch .tips button .i { margin-left: auto; font-size: 13px; transform: rotate(-90deg); transition: transform .18s; } #touch .tips.open button .i { transform: rotate(90deg); }
+#touch .tips > div { display: none; padding: 2px 14px 10px 12px; } #touch .tips.open > div { display: block; animation: tipin .2s; } @keyframes tipin { from { opacity: 0; transform: translateY(8px); } }
+@media (max-height: 480PX) { #touch .tips { transform: scale(.72); } }

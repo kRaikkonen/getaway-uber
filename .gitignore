@@ -8,6 +8,7 @@ play_google/
 node_modules/
 dist/
 dist_next/
+dist_t/
 dist_old/
 site/
 *.log

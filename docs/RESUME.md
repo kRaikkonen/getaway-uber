@@ -163,5 +163,14 @@ Modelling (user, 12-23): "把当前的完成后可以不建了". After the 525 b
 - Day light (moods.ts): sun less orange, less haze and air, less bounce, more contrast.
 - Ground: sealed cracks fewer and lighter; `gGraze` lowers specularF90 on lawns, which glared white against a low sun.
 - Cost against the release before (tools/ftime.sh, this PC): about +1 ms at 1920x1080, +0.4 ms at the phone's size; phone memory peak 342 MB (was 341). Pictures of what a player sees: tools/drive.sh.
-- Still weak, needs the building material work the user postponed: walls are flat (no depth in windows and joints), plain houses are blocks, little reflection in glass.
+- Building materials: see the next section.
 - iPhone 15 (user, 12-23): Chrome ran well, Safari lost the GPU; after closing the apps in the background it ran ("iphone清了后台就没事了"): the phone's total memory. The loss screen says so.
+
+## Building materials, started at the user's word "开始做" (12-23)
+- src/render/relief.ts: SHADE (sun kept away by the wall's own relief), CAVE (sky light that does not reach a recess), GLASS (a pane mirroring the street), `across()` (the mirrored street: made-up houses, trees, hedge and road 26 m away, fixed in the world; it is NOT the real street opposite), `pane()` (glass reflectance through three's metal model). lighting.ts reads them; only materials with `userData.panes` carry the mirror code.
+- facade.ts (plain houses) and landmarks/material.ts: window depth with true sun shadow, frames, lintels and sills, tilted joints, roof coping, soot below the roof edge, control joints and panel tones on concrete and plaster, splash dirt at the foot, small wares on shop shelves.
+- REACH: full mirror to 90 m on the phone, 400 m on the desktop, faded out over the last third; the phone has one step of noise in the mirrored trees.
+- Cost against the release before (tools/ftime.sh, this PC, three to four spots each): phone size 4.3 ms both, desktop 5.2 ms both; phone memory peak 342 MB, as before. Compare released builds only: the live source on 5180 measured slower (about 6 ms). Not tested on a real iPhone.
+- Page.captureScreenshot hangs at (-700, 392) at the phone's size, old and new build alike; the game itself runs there (451 frames in 6 s). ftime.sh takes no picture any more. When a picture is not written the OLD file stays: look at the file time.
+- Still weak: brick stripes on some landmark piers (box side with stretched courses, there before), noisy siding, plain houses are simple blocks.
+- Controls panel: a tab "操作" that opens and folds (K, R3, click); the choice is kept in localStorage `getaway.tipsOpen`; not shown with touch controls.
