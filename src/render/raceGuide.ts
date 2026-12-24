@@ -23,7 +23,7 @@ export class RaceGuide {
       const q: any = varying(positionGeometry.xy, 'rgQ'), w: any = varying(P.w, 'rgW'), vd: any = varying(d, 'rgD');
       m.fragmentNode = Fn(() => {
         const x: any = q.x, core: any = exp(x.mul(x).mul(-26)), wide: any = exp(x.mul(x).mul(-5)).sub(0.0067).max(0), up: any = q.y.oneMinus(), run: any = sin((U.time as any).mul(2.2).sub(q.y.mul(26))).mul(0.14).add(0.9);
-        const col: any = mix(v3(...NEXT), v3(...AMBER), w); return vec4(mix(col, v3(1), core.mul(0.3)).mul(core.add(wide.mul(0.5))).mul(up.mul(up)).mul(smoothstep(0, 0.02, q.y)).mul(smoothstep(14, 60, vd)).mul(run).mul(mix(f(0.6), f(1), w)).mul(mix(f(3.4), f(0.7), U.night as any)), 1);
+        const col: any = mix(v3(...NEXT), v3(...AMBER), w); return vec4(mix(col, v3(1), core.mul(0.3)).mul(core.add(wide.mul(0.5))).mul(up.mul(up)).mul(smoothstep(0, 0.02, q.y)).mul(smoothstep(45, 170, vd)).mul(run).mul(mix(f(0.6), f(1), w)).mul(mix(f(2), f(0.6), U.night as any)), 1);
       })();
       const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.renderOrder = 21; this.root.add(mesh);
     }

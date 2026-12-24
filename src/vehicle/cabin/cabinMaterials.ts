@@ -74,7 +74,7 @@ const LOOKS: Record<string, Record<string, Look>> = {
     _color_c11_: { c: [0.36, 0.27, 0.185], r: 0.55, d: NAPPA, bump: 0.9, zones: [[-9, 9, -9, 0.3, -9, 9, CARPET, 0.018, 1]] },
     _0136_charcoal_: { c: grey(0.02), r: 0.56, d: NAPPA, bump: 0.8 },
     _0131_silver_: { c: grey(0.4), r: 0.36, m: 1, d: BRUSHED, bump: 0.5 },
-    _7: { c: null, r: 0.16, tint: [0.13, 0.135, 0.17] },
+    _7: { c: null, r: 0.16, tint: [0.066, 0.108, 0.15] },
     _0137_black_3: { c: grey(0.012), r: 0.4 }, _color_008_: { c: grey(0.03), r: 0.5 }, _black_: { c: grey(0.006), r: 0.4 },
   },
   // VB WRX: black soft-touch, carbon-look inlay, red stitching and pedals, suede seats

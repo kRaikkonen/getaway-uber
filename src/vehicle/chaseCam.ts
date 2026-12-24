@@ -4,6 +4,7 @@
 // Everything that lags does so relative to the car's place this very frame and by exact exponentials of time, the target taken as moving
 // evenly through the frame: the picture is the same at 30, 60 and 120 frames a second.
 // Lens figures are horizontal degrees at 16:9; chase lengths are for a 4 m car.
+import { MORE } from './more';
 import * as THREE from 'three/webgpu';
 import type { CityQuery, Ground, PlayerVehicle } from '../core/types';
 import { clamp, damp, lerp, smooth, wrap } from '../core/math';
@@ -11,8 +12,14 @@ import { clamp, damp, lerp, smooth, wrap } from '../core/math';
 export enum CamMode { Near = 0, Far = 1, Driver = 2, Bonnet = 3, Above = 4 }
 export const CAM_MODES = 5;
 /** Bonnet views: height and distance ahead of the car's origin. */
-const BONNET: Record<string, [number, number]> = { altima: [1.0576, 1.2405], bmw: [1.0248, 1.2334], s4: [1.0264, 1.176], mazda3: [1.0935, 1.2209], s3: [1.0765, 1.1661], wrx: [1.0739, 1.1815], a3rally: [1.0173, 1.1604] };
+const BONNET: Record<string, [number, number]> = { altima: [1.0576, 1.2405], bmw: [1.0248, 1.2334], s4: [1.0264, 1.176], mazda3: [1.0935, 1.2209], s3: [1.0765, 1.1661], wrx: [1.0739, 1.1815], m5: [1.135, 1.35], a7l: [1.06, 1.3], a3rally: [1.0173, 1.1604] };
 const KMH = 1 / 3.6, D2R = Math.PI / 180, V = THREE.Vector3;
+
+/** What CityData knows of the ways below the streets (city/below.ts); the made-up city of the tests has none of it. */
+type Below = { floor(x: number, z: number): number; ceiling(x: number, z: number): number };
+type Deep = CityQuery & { below?: Below | null; isBelow?: (x: number, y: number, z: number) => boolean; covered?: (x: number, y: number, z: number) => boolean };
+/** m the camera keeps from a roof and from the walls below a street */
+const ROOF = 0.35, SIDE = 0.45;
 
 interface SpeedFov { base: number; max: number }                 // from 40 to 220 km/h
 interface ChaseView { distance: number; height: number; lookHeight: number; lookAhead: number; heading: number; pullBack: number; fov: SpeedFov }
@@ -22,7 +29,7 @@ const DRIVER_FOV: SpeedFov = { base: 68, max: 80 }, BONNET_FOV: SpeedFov = { bas
 const P = {
   offset: 0.05, height: 0.08, towardsPath: 5, accel: 0.12, accelDistance: 0.06, maxBack: 0.45, maxIn: 0.55, spring: 4, bank: 0.12, maxBank: 2,
   shakeFrom: 110, shakeFull: 230, shakeMove: 0.012, shakeTurn: 0.18, shakeRate: 7,
-  pitch: 3, head: 0.004, headMax: 0.045, headSpring: 9, nod: 0.12, maxNod: 2, level: 0.25, inside: 0.6, fov: 0.3, dead: 0.3, lookOut: 10, lookBack: 7,
+  pitch: 3, head: 0.004, headMax: 0.045, headSpring: 9, nod: 0.12, maxNod: 2, /** share of the body's lean the picture does not take: in the car, over the bonnet */ level: 0.42, levelBonnet: 0.25, inside: 0.6, fov: 0.3, dead: 0.3, lookOut: 10, lookBack: 7,
 };
 const progress = (kmh: number) => smooth(40, 220, kmh);
 const vertical = (h: number) => (2 * Math.atan(Math.tan(0.5 * clamp(h, 1, 170) * D2R) * 9 / 16)) / D2R;
@@ -53,6 +60,7 @@ export class ChaseCam {
   private outside: CamMode = CamMode.Near; private fresh = true; private t = 0; private look = 0;
   private prev = new V(); private acc = new V(); private last = new V(); private heading = new Lag(); private y = new Lag(); private off = [new Lag(), new Lag(), new Lag()]; private extra = new Spring(); private head = [new Spring(), new Spring(), new Spring()];
   private bank = 0; private fov = 60; private clear = 1; private push = 0; private blow = 0; private dip = 0; private back = 0;
+  /** m the camera is held down by a roof, the highest it may be, s since the car had one */ private low = 0; private top = 1e9; private roofed = 9;
   private g: Ground = { y: 0, nx: 0, ny: 1, nz: 0, surface: 1 as any };
   private q = new THREE.Quaternion(); private qi = new THREE.Quaternion(); private e = new THREE.Euler(); private local = new V(); private fwd = new V(); private up = new V(); private at = new V(); private v = new V(); private w = new V(); private UP = new V(0, 1, 0);
   // from the helicopter
@@ -66,7 +74,9 @@ export class ChaseCam {
   get inside() { return this.shown === CamMode.Driver; }
 
   update(dt: number, p: PlayerVehicle, nitro: boolean): void {
-    const c = this.cam, want = this.mode === CamMode.Driver && !this.eye ? this.outside : this.mode; if (want !== CamMode.Driver) this.outside = want;
+    const c = this.cam, pick = this.mode === CamMode.Driver && !this.eye ? this.outside : this.mode; if (pick !== CamMode.Driver) this.outside = pick;
+    // a helicopter sees nothing of a car under a street: from behind until it has been out for a moment
+    this.roofed = (this.city as Deep).covered?.(p.pos.x, p.pos.y, p.pos.z) ? 0 : this.roofed + dt; const want = pick === CamMode.Above && this.roofed < 0.6 ? CamMode.Far : pick;
     if (want !== this.shown) { this.shown = want; this.fresh = true; }
     if (!Number.isFinite(p.pos.x + p.pos.y + p.pos.z + p.vel.x + p.vel.y + p.vel.z)) { this.fresh = true; return; }
     this.at.set(p.pos.x, p.pos.y, p.pos.z); if (this.at.distanceToSquared(this.last) > 2500) this.fresh = true; this.last.copy(this.at);
@@ -99,8 +109,8 @@ export class ChaseCam {
   }
 
   private bonnet(p: PlayerVehicle, kmh: number) {
-    const b = BONNET[p.model] ?? [1.06, 1.2]; this.at.set(0, b[0], -b[1]).applyQuaternion(this.q).add(this.last); if (this.look) this.fwd.applyAxisAngle(this.up, -this.look);
-    this.place(this.at, this.fwd, this.up, 0, 0); this.shake(kmh, P.inside);
+    const b = BONNET[p.model] ?? MORE[p.model]?.bonnet ?? [1.06, 1.2]; this.at.set(0, b[0], -b[1]).applyQuaternion(this.q).add(this.last); if (this.look) this.fwd.applyAxisAngle(this.up, -this.look);
+    this.place(this.at, this.fwd, this.up.lerp(this.UP, P.levelBonnet).normalize(), 0, 0); this.shake(kmh, P.inside);
   }
   /** At the driver's eye; the head gives way to the g forces and keeps itself a little level. */
   private driver(dt: number, p: PlayerVehicle, a: THREE.Vector3, kmh: number, snap: boolean) {
@@ -109,23 +119,33 @@ export class ChaseCam {
     this.place(this.at, this.fwd, this.up.lerp(this.UP, P.level).normalize(), P.pitch + clamp(-a.z * P.nod, -P.maxNod, P.maxNod), 0); this.shake(kmh, P.inside); void p;
   }
 
+  /** No room for the camera at a place, y high: down there the walls stand where the floor ends; over the rim of the ramp it is the street's walls again. */
+  private shut(B: Below, x: number, y: number, z: number, nx: number, nz: number) { const a = B.floor(x + nx, z + nz), b = B.floor(x - nx, z - nz); return (a !== a || b !== b) && (y < this.city.height(x, z) + 0.5 || this.city.blocked(x, z, 0.12)); }
+
   private chase(dt: number, p: PlayerVehicle, a: THREE.Vector3, kmh: number, v: ChaseView, snap: boolean) {
     const s = clamp(p.hl / 2, 0.5, 3), px = p.pos.x, pz = p.pos.z;
     // the nose's heading, swinging towards the path when moving ahead
     const hv = Math.hypot(p.vel.x, p.vel.z); let want = p.heading; if (hv > P.towardsPath && p.forwardSpeed > 0) want += 0.5 * clamp((hv - P.towardsPath) / P.towardsPath, 0, 1) * wrap(Math.atan2(p.vel.x, -p.vel.z) - p.heading);
-    const yaw = this.heading.turn(want, dt, v.heading, snap), y = clamp(this.y.to(p.pos.y, dt, P.height, snap), p.pos.y - 1.1, p.pos.y + 1.1);
+    const yaw = this.heading.turn(want, dt, (this.city as Deep).isBelow?.(px, p.pos.y - 0.4, pz) ? 0.2 : v.heading, snap), y = clamp(this.y.to(p.pos.y, dt, P.height, snap), p.pos.y - 1.1, p.pos.y + 1.1);
     const extra = this.extra.to(clamp(a.z * P.accelDistance, -P.maxIn, P.maxBack) + v.pullBack * progress(kmh) + 0.5 * this.push + 1.1 * this.back, P.spring, dt, snap);
     this.bank = snap ? clamp(-a.x * P.bank, -P.maxBank, P.maxBank) : lerp(this.bank, clamp(-a.x * P.bank, -P.maxBank, P.maxBank), 1 - Math.exp(-dt / P.accel));
     const hx = Math.sin(yaw), hz = -Math.cos(yaw), D = v.distance * s + extra, o = this.off, ox = o[0].to(-hx * D, dt, P.offset, snap), oy = o[1].to((v.height + 0.6 * this.back) * s, dt, P.offset, snap) - 0.2 * this.dip, oz = o[2].to(-hz * D, dt, P.offset, snap);
     // the stick turns the camera and what it looks at round the car
     const cl = Math.cos(this.look), sl = Math.sin(this.look), dx = ox * cl - oz * sl, dz = ox * sl + oz * cl, lx = hx * cl - hz * sl, lz = hx * sl + hz * cl;
     // walls: the longest free stretch from over the roof back to where the camera wants to be (blocked twice in a row: a wall, not a lamp post)
-    let free = 1; for (let i = 3; i <= 10; i++) { const t = i / 10, u = Math.min(1.04, t + 0.07); if (this.city.blocked(px + dx * t, pz + dz * t, 0.12) && this.city.blocked(px + dx * u, pz + dz * u, 0.12)) { free = Math.max(0.24, t - 0.13); break; } }
-    this.clear = snap ? free : damp(this.clear, free, free < this.clear ? 22 : 2.2, dt); const k = this.clear;
+    const deep = this.city as Deep, B = deep.isBelow?.(px, p.pos.y - 0.4, pz) ? deep.below : null, py = y + v.lookHeight * s; let free = 1;
+    if (B) {
+      const L = Math.max(0.5, Math.hypot(dx, dz)), nx = (-dz / L) * SIDE, nz = (dx / L) * SIDE, end = 1 + SIDE / L, no = (t: number) => this.shut(B, px + dx * t, y + oy, pz + dz * t, nx, nz);
+      for (let i = 2; i <= 10; i++) { let t = (i / 10) * end; if (!no(t)) continue; let a = t - 0.1 * end; for (let j = 0; j < 5; j++) { const h = (a + t) / 2; if (no(h)) t = h; else a = h; } free = Math.max(0.24, a - SIDE / L); break; }
+    } else for (let i = 3; i <= 10; i++) { const t = i / 10, u = Math.min(1.04, t + 0.07); if (this.city.blocked(px + dx * t, pz + dz * t, 0.12) && this.city.blocked(px + dx * u, pz + dz * u, 0.12)) { free = Math.max(0.24, t - 0.13); break; } }
+    this.clear = snap ? free : damp(this.clear, free, free < this.clear ? (B ? 60 : 22) : 2.2, dt); const k = this.clear;
     this.at.set(px + dx * k, y + oy + (1 - k) * 0.75, pz + dz * k);
     // the ground, at the camera and on the way to it
-    let floor = this.city.ground(this.at.x, this.at.z, this.at.y, this.g).y + 0.42; const mid = this.city.ground(px + dx * k * 0.6, pz + dz * k * 0.6, this.at.y, this.g).y + 0.35, py = y + v.lookHeight * s; floor = Math.max(floor, py + (mid - py) / 0.6); if (this.at.y < floor) this.at.y = floor;
-    this.w.set(px + lx * v.lookAhead * s, py - 0.1 * this.dip, pz + lz * v.lookAhead * s).sub(this.at).normalize(); this.place(this.at, this.v.copy(this.w), this.UP, 0, this.bank); this.shake(kmh, 1);
+    let floor = this.city.ground(this.at.x, this.at.z, p.pos.y, this.g).y + 0.42; const mid = this.city.ground(px + dx * k * 0.6, pz + dz * k * 0.6, p.pos.y, this.g).y + 0.35; floor = Math.max(floor, py + (mid - py) / 0.6); if (this.at.y < floor) this.at.y = floor;
+    // a roof: under it at the camera, and nowhere between the car and the eye; it comes down on the way in, before the edge is there, and rises slowly after it
+    let most = 1e9; this.top = 1e9; if (B) { for (let i = 3; i <= 10; i++) { const t = i / 10, r = B.ceiling(px + dx * k * t, pz + dz * k * t) - ROOF; if (r < 1e8) most = Math.min(most, py + (r - py) / t); if (i === 10 && r < 1e8) this.top = r; } }
+    const held = Math.max(0, this.at.y - most); this.low = snap ? held : Math.max(damp(this.low, held, held > this.low ? 14 : 3, dt), this.at.y - this.top); this.at.y -= this.low;
+    this.w.set(px + lx * v.lookAhead * s, py - 0.1 * this.dip, pz + lz * v.lookAhead * s).sub(this.at).normalize(); this.place(this.at, this.v.copy(this.w), this.UP, 0, this.bank); this.shake(kmh, 1); if (this.cam.position.y > this.top) this.cam.position.y = this.top;
   }
 
   /** From a helicopter: 70 degrees down, north turning slowly with the car, seeing further the way it goes. */

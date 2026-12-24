@@ -285,13 +285,21 @@ def encore(b):
     units(b, [(-664., 341., 6., 4., 1.8), (-612., 340., 4., 3., 1.6)], H - .3)
 
 # ================================================================ Avia, 330 East, with the corner restaurant
-pl('s6av', '#ddd3c4'); pl('s6avb', '#5d84a0', .5); mat('s6avl', hx('#5a4038', .5), .75, 'wood', 1.6, course=99., block=.25, joint=.05, js=.7, grime=.2); mat('s6tr', hx('#d42a34', .6), .55, 'none', 2., grime=.1)
+pl('s6av', '#ddd3c4'); pl('s6avb', '#5d84a0', .5); pl('s6avj', '#ddd3c4', .52, course=3.1, block=3.9, joint=.03, js=.55, grime=.5); mat('s6avk', dull(hx('#5d84a0', .5), .2), .55, 'none', 2.8, course=1.55, block=1.3, joint=.022, js=.5, grime=.25); mat('s6avf', dull(hx('#8f8a82', .5), .2), .88, 'concrete', 2.8, course=2.6, block=3.9, joint=.025, js=.5, grime=.6); mat('s6avl', hx('#5a4038', .5), .75, 'wood', 1.6, course=99., block=.25, joint=.05, js=.7, grime=.2); mat('s6tr', hx('#d42a34', .6), .55, 'none', 2., grime=.1)
 WA = dict(frame=(.45, .46, .45), glass=(.22, .30, .32), mirror=.24, lit=.4, cool=.15, blinds=.35)
 def avia(b):
     far = b.lod; H = 32.5; C = 22.3; f0 = 5.2; fh = 3.1; P = [(-1032.4, 426.), (-1030.4, 426.), (-1030.4, 418.), (-1003., 417.4), (-1003., 425.2), (-987., 425.2), (-987., 417.4), (-951., 418.), (-950.6, 474.), (-963.2, 476.), (-1001.7, 476.7), (-1001.6, 457.6), (-971., 457.6), (-969., 455.5), (-969., 435.), (-1011., 435.), (-1014.8, 435.), (-1014.9, 477.8), (-1032.4, 477.6)]
     b.top(P, H - .4, 'roofwhite'); b.top(rect(-1015., 435., -968., 477.), 9.4, 'tnroof')
     for q in b.walls(P):
-        x, z = q.p(q.L / 2, 0)[0], q.p(q.L / 2, 0)[2]; q.face(0, q.L, 9. if 434 < z < 475 and -1016 < x < -968 else -1., H, 0, 's6av' if q.n[1] > .8 and z > 470 or -1016 < x < -968 and z > 426 else 's6avb'); q.box(0, q.L, H, H + .5, -.3, 0, 's6avb') if not far else None
+        x, z = q.p(q.L / 2, 0)[0], q.p(q.L / 2, 0)[2]; court = 434 < z < 475 and -1016 < x < -968; back = q.n[1] > .8 and z > 470
+        # the backs, that no film shows: the front's stuff carried round without its openings - concrete at the foot, cream boards, blue ones above
+        if back or court: q.face(0, q.L, 9. if court else -1., C, 0, 's6avj'); q.face(0, q.L, C, H, 0, 's6avk')
+        else: q.face(0, q.L, -1., H, 0, 's6avb')
+        if back: q.box(0, q.L, -1., f0 - .4, 0, .12, 's6avf', always=True, bottom=False); q.box(0, q.L, f0 - .4, f0 - .2, 0, .2, 's6avb', always=True)
+        if back or court: q.box(0, q.L, C - .12, C + .12, 0, .1, 's6avb', always=True)
+        q.box(0, q.L, H, H + .5, -.3, .06 if back or court else 0, 's6avb') if not far else None
+    # the court stands on the car park: its closed south side between the two wings
+    G = rect(-1015., 474., -1001.5, 477.4); b.extrude(G, -1., f0 - .4, 's6avf', 'tnroof'); b.extrude(G, f0 - .4, 9.4, 's6avj', 'tnroof'); g = S(b, -1015., -1001.5, 477.4); g.box(0, g.L, 9.4, 10.4, -.25, 0, 's6avb', always=True)
     grid = lambda q, a, c, y0, n, st=WA, m='s6av', W=2.2, HH=2.0, p=3.9, d=.45: q.face(a, c, y0, y0 + n * fh, .02, m, Win(p, fh, W, HH, .55, 2, 1, d, **st), max(1, round((c - a) / p)), n)
     def cream(q, a, c, o, shop=True):
         """The cream frame of six rows of deep openings over the shop floor; its lowest rows partly closed by brown slats."""

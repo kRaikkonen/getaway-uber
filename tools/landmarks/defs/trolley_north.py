@@ -401,7 +401,7 @@ def burger(b):
     if not far: units(b, [(-380.8, 347.7, 2., 1.6, 1.5), (-383.3, 354.2, 1.6, 1.8, 1.), (-383., 360.7, 1.2, 1.2, 1.), (-386., 349., 1., 1., .8), (-382.5, 344.6, 1., 1., .8)], R)
 
 # ================================================================ Walgreens, 531 East 400 South
-mat('tnbrick', (.27, .098, .055), .88, 'brick', 2., course=.075, block=.24, joint=.010, js=-.35, grime=.35, alt=(.20, .068, .040), var=.25); mat('tncream', (.47, .43, .335), .85, 'plaster', 2.8, course=2.4, block=9999., joint=.02, js=.3, grime=.3); mat('tnawn', (.19, .33, .29), .5, 'metal', 2., course=0, metal=.1); mat('tnawl', (.33, .46, .42), .5, 'metal', 2., metal=.1); mat('tnsand', (.33, .27, .195), .85, 'plaster', 2.6, grime=.3); mat('tnscript', (.32, .014, .026), .45, 'none', 2.)
+mat('tnbrick', (.27, .098, .055), .88, 'brick', 2., course=.075, block=.24, joint=.010, js=-.35, grime=.35, alt=(.20, .068, .040), var=.25); mat('tncream', (.47, .43, .335), .85, 'plaster', 2.8, course=2.4, block=9999., joint=.02, js=.3, grime=.3); mat('tnawn', (.078, .122, .103), .5, 'metal', 2., course=0, metal=.1); mat('tnawl', (.11, .165, .14), .5, 'metal', 2., metal=.1); mat('tnsand', (.33, .27, .195), .85, 'plaster', 2.6, grime=.3); mat('tnscript', (.32, .014, .026), .45, 'none', 2.); mat('tnmort', (.016, .05, .22), .45, 'none', 2.); mat('tnpost', (.055, .06, .065), .6, 'none', 2.)
 def awning(w, u0, u1, y0, y1, d, m='tnawn', rib='tnawl', step=.42, front=.0, ends=True):
     """A sheet metal awning with standing seams."""
     w.quad([(u0, y0, d), (u1, y0, d), (u1, y1, 0), (u0, y1, 0)], (0, d, y1 - y0) if False else w.N(0, .8, .6), m)
@@ -437,7 +437,14 @@ def walgreens(b):
     t.box(.5, L - .5, 4.15, 7.0, 0, .05, 'tnsand'); wn(t, L / 2, 4.25, L - 1.15, 2.65, 4, 3, .06, 'tnframe', **{**SH, 'glass': (.42, .52, .54), 'mirror': .2}); 
     awning(t, -.4, L + .45, 2.95, 3.98, 1.35, ends=False); awning(q, -.35, 1.75, 2.95, 3.98, 1.35, ends=False); awning(v, .0, 2.5, 2.95, 3.98, 1.35, ends=False)
     t.face(.35, L - .35, 0, 2.95, .02, 'tnkfcb', Pat(L - .7, 2.95, .05, L - .75, .05, 2.2, .1, 0, 4, 1, **{**SH, 'fw': .09}), 1, 1); wn(q, .95, .75, .85, 2.0, 1, 1, .02, 'tnsand', **SH); lamp(q, 1.65)
-    if not far: t.poly([(L / 2 + .05, 5.55), (L / 2 + .65, 4.95), (L / 2 + .65, 5.55), (L / 2 + 1.0, 5.55), (L / 2 + 1.0, 6.75), (L / 2 - .35, 6.75), (L / 2 - .35, 5.55)], .075, 'tnscript'); t.text('W', L / 2 + .33, 5.75, .75, .075, .09, 'tnframe', 'Brush Script MT', 'normal')
+    if not far: 
+        # the blue mortar with a white blossom branch behind the big window, the house number and the dark posts: the user's photograph of 24 December
+        c = L / 2; t.poly([(c - .42, 4.6), (c + .42, 4.6), (c + .36, 4.8), (c + .5, 5.15), (c + .56, 5.8), (c + .72, 6.15), (c - .72, 6.15), (c - .56, 5.8), (c - .5, 5.15), (c - .36, 4.8)], .075, 'tnmort'); t.poly([(c - .78, 6.1), (c - .5, 6.1), (c - .62, 6.62), (c - .82, 6.7)], .075, 'tnmort')
+        for x, y in ((-.18, 4.95), (.02, 5.02), (.14, 5.2), (.2, 5.45), (.26, 5.7), (.34, 5.95)): t.poly(ell(c + x, y, .075, .075, 6), .085, 'tnframe')
+        for x, y in ((.42, 6.3), (.56, 6.45), (.62, 6.62)): t.poly(ell(c + x, y, .06, .06, 6), .085, 'tnscript')
+        t.text('531', c, 2.4, .24, .05, .06, 'tnframe', 'Arial', 'bold')
+        for o, k, n_ in ((t, 0, 5), (w, u(-487.2), 7)):
+            for i in range(n_): p = o.p(k + .3 + i * ((L - .6) / 4 if o is t else 2.75), 0, 2.0); y = G(p[0], p[2]) - 1311.2; b.lathe(p[0], p[2], [(.075, y - .1), (.075, y + 1.0), (.045, y + 1.08), (.005, y + 1.1)], 'tnpost', 8)
     # ---- west: cream over brick piers, a long awning; brick to the north
     w = b.side(X0, 309.6, X0 + 4, 341.2, 'w'); z = lambda v: v - 309.6; M = z(320.5); brick(w, 0, M, 6.2); w.face(M, w.L, 0, .85, 0, 'tnsand'); w.face(M, w.L, .85, 2.9, 0, 'tnbrick'); w.face(M, w.L, 2.9, 6.2, 0, 'tncream'); w.box(M, w.L, 6.2 - .3, 6.25, -.25, .1, 'tncream', always=True)
     awning(w, M, w.L + .1, 2.95, 3.98, 1.35, step=.5)
@@ -484,17 +491,17 @@ def healing(b):
     if not far: units(b, [(-540., 298., 1.4, 3., 1.1), (-534.2, 307.4, 2.6, 1.8, 1.6), (-537.3, 314., 2., 3., 1.), (-528., 305.2, 1.4, 1.4, 1.5), (-529., 317.2, 2., 1.5, 1.5), (-543., 319., 1., 1.4, 1.2), (-531., 315., 1.4, 1., .8)], 5.6)
 
 # ================================================================ Jimmy John's, 605 East 400 South
-mat('tnjgrey', (.30, .30, .31), .8, 'plaster', 2.8, grime=.25); mat('tnjdark', (.045, .045, .05), .8, 'plaster', 2.8, grime=.3); mat('tnjawn', (.018, .018, .02), .6, 'metal', 2.); mat('tnjred', (.42, .035, .03), .55, 'none', 2.); mat('tnjpale', (.55, .54, .50), .6, 'none', 2.)
+mat('tnjgrey', (.30, .30, .31), .8, 'plaster', 2.8, grime=.25); mat('tnjlt', (.40, .41, .42), .8, 'plaster', 2.8, grime=.2); mat('tnjdark', (.045, .045, .05), .8, 'plaster', 2.8, grime=.3); mat('tnjawn', (.018, .018, .02), .6, 'metal', 2.); mat('tnjred', (.42, .035, .03), .55, 'none', 2.); mat('tnjpale', (.55, .54, .50), .6, 'none', 2.)
 def jjmark(w, u, v, r, o):
     if w.s.lod: return
     w.disc(u, v, r, o, o + .1, 'tnunit', 20); w.poly(ell(u, v, r * .82, r * .82, 20), o + .11, 'tnfascia'); w.poly(ell(u, v, r * .62, r * .62, 16), o + .12, 'tnframe'); w.text('JJ', u, v - r * .3, r * .62, o + .12, o + .14, 'tnjred', 'Rockwell', 'bold')
 def jimmyjohns(b):
     far = b.lod; X0, X1, Z0, Z1 = -302.3, -291.2, 357.8, 369.0; H = 4.95; b.top(rect(X0, Z0, X1, Z1), 4.55, 'tnroof')
     for n in 'nesw':
-        w = b.side(X0, Z0, X1, Z1, n); L = w.L; front = n in 'sw'; w.face(0, L, 0, 1.0, 0, 'tnjgrey'); w.face(0, L, 1.0, 3.45, 0, 'tnjdark' if front else 'tnjgrey'); w.face(0, L, 3.45, H, 0, 'tnjgrey'); w.box(0, L, H, H + .07, -.25, .05, 'tnfascia', always=True)
+        w = b.side(X0, Z0, X1, Z1, n); L = w.L; front = n in 'sw'; w.face(0, L, 0, 1.0, 0, 'tnjgrey'); w.face(0, L, 1.0, 3.45, 0, 'tnjdark' if front else 'tnjgrey'); w.face(0, L, 3.45, H, 0, 'tnjlt'); w.box(0, L, H, H + .07, -.25, .05, 'tnfascia', always=True)
         if front: w.box(0, L, 3.4, 3.55, 0, .06, 'tnjdark')
     s = b.side(X0, Z0, X1, Z1, 's'); u = lambda x: x - X0
-    s.box(.4, 10.9, 3.55, 4.95, 0, .12, 'tnjgrey', always=True)
+    s.box(.4, 10.9, 3.55, 4.95, 0, .12, 'tnjlt', always=True)
     def awning_(w, a, c, d=1.35):
         w.quad([(a, 2.75, d), (c, 2.75, d), (c, 3.45, 0), (a, 3.45, 0)], w.N(0, .85, .5), 'tnjawn'); w.quad([(c, 2.75, d - .01), (a, 2.75, d - .01), (a, 3.4, 0), (c, 3.4, 0)], (0, -1, 0), 'tnjawn', ao=.6); w.box(a, c, 2.6, 2.77, d - .02, d + .02, 'tnjred', always=True)
         for k, e in ((a, -1), (c, 1)): w.s.tri([w.p(k, 2.75, 0), w.p(k, 2.75, d), w.p(k, 3.45, 0)], w.N(e, 0, 0), 'tnjawn')
@@ -514,7 +521,7 @@ def jimmyjohns(b):
             for i in range(int(L / .14)): t = i * .14 / L; x, z, y = p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, g[0] + (g[1] - g[0]) * t; b.quad([(x - .01, y + .12, z - .01), (x + .01, y + .12, z + .01), (x + .01, y + .95, z + .01), (x - .01, y + .95, z - .01)], (.7, 0, .7) if L < 6 and p[0] == q[0] else (0, 0, 1), 'tnfascia')
         for x in (-295.4, -291.4):
             z, y = 370.9, G(x, 370.9) - 1315.4; b.bar((x, y, z), (x, y + 2.55, z), .025, 'tnunit'); b.box(x, y, z, .55, .06, .55, 'tnfascia', 'tnfascia'); b.box(x, y + .7, z, .8, .05, .8, 'tnfascia', 'tnfascia')
-            for i in range(8): a0, a1 = i * math.pi / 4, (i + 1) * math.pi / 4; p, q = [(x + 1.25 * math.cos(a), y + 2.05, z + 1.25 * math.sin(a)) for a in (a0, a1)]; m = (a0 + a1) / 2; b.tri([p, q, (x, y + 2.6, z)], (.4 * math.cos(m), .9, .4 * math.sin(m)), 'tnjred' if i % 2 else 'tnframe'); b.tri([q, p, (x, y + 2.58, z)], (0, -1, 0), 'tnjred' if i % 2 else 'tnframe')
+            for i in range(8): a0, a1 = i * math.pi / 4, (i + 1) * math.pi / 4; p, q = [(x + 1.25 * math.cos(a), y + 2.05, z + 1.25 * math.sin(a)) for a in (a0, a1)]; m = (a0 + a1) / 2; b.tri([p, q, (x, y + 2.6, z)], (.4 * math.cos(m), .9, .4 * math.sin(m)), 'tnjawn'); b.tri([q, p, (x, y + 2.58, z)], (0, -1, 0), 'tnjawn'); b.quad([(p[0], y + 1.9, p[2]), (q[0], y + 1.9, q[2]), q, p], (math.cos(m), 0, math.sin(m)), 'tnjred')
     # the old ice cream cone, painted black, on its sign at the corner of 600 East
     x0, x1, z0, z1 = -306.4, -305.75, 364.0, 369.6; g = -.05
     b.extrude([(x0, 364.6), (x1, 364.6), (x1, 367.4), (x0, 367.4)], g, 3.3, 'tnjgrey')
@@ -668,6 +675,7 @@ def jiffy(b):
 
 # ================================================================ The shops behind the car park, 613 East 400 South
 mat('tnsal', (.42, .225, .145), .88, 'plaster', 2.6, grime=.25); mat('tnsalb', (.275, .130, .078), .88, 'brick', 2., course=.2, block=.4, joint=.010, js=.4, grime=.3); mat('tnsalc', (.52, .40, .29), .85, 'plaster', 2.6, grime=.25); mat('tnshopb', (.022, .024, .026), .6, 'metal', 2.); mat('tnzred', (.20, .016, .022), .5, 'none', 2.); mat('tngold', (.62, .42, .10), .5, 'none', 2.); mat('tnjgreen', (.012, .13, .075), .7, 'none', 2.); mat('tnadv', (.03, .30, .05), .5, 'none', 2.)
+mat('tnsplit', (.30, .182, .118), .95, 'brick', 1.6, course=.2, block=.4, joint=.016, js=.9, grime=.3, alt=(.24, .145, .095), var=.4); mat('tnpeach', (.41, .245, .17), .9, 'plaster', 3., grime=.25); mat('tnoval', (.42, .46, .42), .6, 'none', 2.)
 def shops613(b):
     far = b.lod; R = 6.3; zp = 295.3; F = 298.8; ZW = 302.9
     b.top([(-305.1, 268.7), (-282.3, 268.7), (-282.3, 273.4), (-249.3, 273.4), (-249.3, zp), (-282.3, zp), (-282.3, 300.), (-301.3, 300.), (-301.3, 274.), (-305.1, 274.)], R, 'tnroof'); b.top(rect(-305.1, 274., -301.3, ZW), 4.6, 'tnroof'); b.top(rect(-301.3, 300., -282.3, ZW), 5.6, 'tnroof'); b.top(rect(-282.3, zp, -249.3, F), 5.0, 'tnroof')
@@ -676,22 +684,27 @@ def shops613(b):
     # the plain sides and the high parapet of the main roof
     back(-305.1, 268.7, -282.3, 280., 'n', 0, 7.1); back(-282.3, 273.4, -249.3, 280., 'n', 0, 7.0); back(-290., 268.7, -282.3, 273.4, 'e', 0, 7.1); back(-260., 273.4, -249.3, zp, 'e', 0, 7.4); back(-305.1, 268.7, -290., 274., 'w', 0, 7.1); back(-301.3, 274., -290., 300., 'w', 4.6, 7.1); back(-301.3, 290., -282.3, 300., 's', 5.6, 7.1)
     # ---- west low part along 600 East: three arched-in bays not seen, plain brick base and plaster
-    w = b.side(-305.1, 274., -300., ZW, 'w'); w.face(0, w.L, 0, 3.9, 0, 'tnsalb'); w.face(0, w.L, 3.9, 6.2, 0, 'tnsal'); cap(w, 0, w.L, 6.2); w.box(0, w.L, 3.85, 4.05, 0, .07, 'tnsalc', always=True)
-    # ---- the south front of the west block, its parapet dipping between the ends
-    s = b.side(-305.1, 290., -282.3, ZW, 's'); u = lambda x: x + 305.1; A, C = u(-296.2), u(-290.9)
-    s.face(0, s.L, 0, 4.4, 0, 'tnsalb'); s.box(0, s.L, 4.4, 4.62, 0, .1, 'tnsalc', always=True)
-    for a, c in ((0, A), (C, s.L)):
-        n = 3 if far else 8; ed = [(a, 7.2), (a + 1.5, 7.2)] + [(a + 1.5 + 1.3 * i / n, 6.45 + .75 * (1 - math.sin(math.pi / 2 * i / n))) for i in range(1, n + 1)] + ([(c - .1 * i, 6.45) for i in (0,)] if a == 0 else [(c - 1.3 + 1.3 * i / n, 6.45 + .3 * i / n) for i in range(n + 1)])
-        s.poly([(a, 4.6), (c, 4.6)] + ed[::-1], 0, 'tnsal'); s.edge(ed[::-1], -.25, .1, 'tnsalc') if not far else None
-        for p, q in zip(ed, ed[1:]): s.quad([(p[0], p[1] - .2, .1), (q[0], q[1] - .2, .1), (q[0], q[1], .1), (p[0], p[1], .1)], s.N(0, 0, 1), 'tnsalc') if not far else None; s.quad([(p[0], p[1], .1), (q[0], q[1], .1), (q[0], q[1], -.25), (p[0], p[1], -.25)], s.N(0, 1, 0), 'tnsalc'); s.quad([(q[0], 5.6, -.25), (p[0], 5.6, -.25), (p[0], p[1], -.25), (q[0], q[1], -.25)], s.N(0, 0, -1), 'tnsal')
-    s.box(A, C, 0, 7.15, -.6, .8, 'tnsalb', always=True); s.box(A, C, 6.93, 7.15, -.6, .92, 'tnsalc', always=True); s.box(A, C, 4.4, 4.62, .8, .9, 'tnsalc')
-    if not far: s.disc((A + C) / 2, 5.75, .38, .8, .86, 'tnsalc', 16)
-    def shop(w, a, c, h, o=0., m=3, r=2): w.face(a, c, 0, h, o + .02, 'tnshopb', Pat(c - a, h, .06, c - a - .06, .06, h - .06, .1, 0, m, r, **{**SH, 'frame': (.05, .05, .052), 'glass': (.22, .27, .29)}), 1, 1)
-    for a, c, h, o in ((-303.7, -300.2, 2.75, 0), (-299.3, -296.7, 2.75, 0), (-295.5, -291.6, 3.5, .8), (-290.4, -287.7, 2.75, 0), (-286.4, -283.6, 2.75, 0)): shop(s, u(a), u(c), h, o)
-    s.box(u(-301.75), u(-299.35), 5.0, 6.35, 0, .16, 'tnzred', always=True); e = b.side(-290., 290., -282.3, ZW, 'e'); e.face(0, ZW - 298.8, 0, 6.45, 0, 'tnsalb')
+    w = b.side(-305.1, 274., -300., ZW, 'w'); w.face(0, w.L - 2.4, 0, 3.9, 0, 'tnsalb'); w.face(w.L - 2.4, w.L - .8, 3.1, 3.9, 0, 'tnsplit'); w.face(w.L - .8, w.L, 0, 3.9, 0, 'tnsplit'); w.face(0, w.L, 3.9, 6.2, 0, 'tnsal'); cap(w, 0, w.L, 6.2); w.box(0, w.L, 3.85, 4.05, 0, .07, 'tnsalc', always=True)
+    # ---- the south front of the west block, from the user's own photograph (24 December; an older year of the shops): an arcade of split-faced block, red shop windows behind it, plaster peaks above, the middle entrance in a tower
+    s = b.side(-305.1, 290., -282.3, ZW, 's'); u = lambda x: x + 305.1; A, C = u(-296.2), u(-290.9); D = 2.4; SP, PL = 'tnsplit', 'tnpeach'
+    def shop(w, a, c, h, o=0., m=3, r=2, red=False): w.face(a, c, 0, h, o + .02, 'tnshopb', Pat(c - a, h, .06, c - a - .06, .06, h - .06, .1, 0, m, r, **{**SH, 'frame': (.30, .018, .03) if red else (.05, .05, .052), 'glass': (.22, .27, .29)}), 1, 1)
+    s.face(0, s.L, 0, 3.1, -D, 'tnsalb'); b.quad([s.p(0, 3.1, -D), s.p(s.L, 3.1, -D), s.p(s.L, 3.1, 0), s.p(0, 3.1, 0)], (0, -1, 0), PL)
+    for a, c, k in ((0, A, 1), (C, s.L, 0)):
+        s.box(a, c, 3.1, 4.4, -.7, 0, SP, 0, always=True); s.box(a, c, 4.4, 4.62, 0, .1, 'tnsalc', always=True)
+        for m in ((0, .95), (4.3, 5.2)) if k else ((18.1, 18.9), (s.L - .95, s.L)): s.box(*m, 0, 3.1, -.8, 0, SP, 0, bottom=False, always=True); s.box(m[0] - .08, m[1] + .08, 0, .25, -.88, .08, 'tnsalc')
+        ed = [(0, 7.2), (2., 7.2), (3.1, 6.3), (4.3, 6.65), (5.5, 6.3), (6.9, 6.85), (8.2, 5.9), (A, 6.25)] if k else [(C, 6.6), (C + 1.5, 6.6), (C + 2.7, 6.), (C + 3.5, 6.4), (C + 4.6, 5.9), (C + 5.9, 6.5), (C + 7.5, 6.05), (s.L, 6.2)]
+        s.poly([(a, 4.6), (c, 4.6)] + ed[::-1], 0, PL)
+        for p, q in zip(ed, ed[1:]):
+            s.quad([(p[0], p[1], .1), (q[0], q[1], .1), (q[0], q[1], -.25), (p[0], p[1], -.25)], s.N(0, 1, 0), 'tnsalc'); s.quad([(q[0], 5.6, -.25), (p[0], 5.6, -.25), (p[0], p[1], -.25), (q[0], q[1], -.25)], s.N(0, 0, -1), PL)
+            if not far: s.quad([(p[0], p[1] - .1, .1), (q[0], q[1] - .1, .1), (q[0], q[1], .1), (p[0], p[1], .1)], s.N(0, 0, 1), 'tnsalc')
+    for a, c in ((A, A + .85), (C - .85, C)): s.box(a, c, 0, 7.15, -D, .8, SP, always=True); far or s.box(a - .06, c + .06, 0, .3, .8, .88, 'tnsalc')
+    s.box(A + .85, C - .85, 3.9, 7.15, -.6, .8, SP, always=True); s.box(A, C, 6.93, 7.15, -.6, .92, 'tnsalc', always=True); b.quad([s.p(A, 3.9, -D), s.p(C, 3.9, -D), s.p(C, 3.9, .8), s.p(A, 3.9, .8)], (0, -1, 0), PL); s.face(A + .85, C - .85, 0, 3.9, -1.5, 'tnsalb')
+    for a, c, h, o, m, r in ((1.3, 3.2, 2.7, -D, 2, 2), (3.4, 4.2, 2.5, -D, 1, 2), (5.4, 8.6, 2.6, -D, 4, 2), (A + .95, C - .95, 3.75, -1.5, 5, 4), (C + .2, C + 2.6, 2.6, -D, 3, 2), (C + 3.1, C + 4., 2.5, -D, 1, 2), (19.3, 21.4, 2.6, -D, 3, 2)): shop(s, a, c, h, o, m, r, True)
+    e = b.side(-290., 290., -282.3, ZW, 'e'); e.face(0, .8, 0, 6.45, 0, SP); e.face(.8, D, 3.1, 6.45, 0, SP); e.face(D, ZW - 298.8, 0, 6.45, 0, 'tnsalb')
     if not far:
-        s.text('CAFE', u(-300.55), 6.0, .16, .16, .18, 'tnframe', 'Arial', 'bold'); s.text('ZUPAS', u(-300.55), 5.45, .46, .16, .2, 'tnframe', 'Rockwell', 'bold'); s.text('SOUP SALAD', u(-300.55), 5.15, .16, .16, .18, 'tnframe', 'Arial', 'bold')
-        s.text('Sport', u(-286.4), 5.0, .55, .02, .16, 'tnkfcr', 'Arial', 'bold'); s.text('Clips', u(-284.5), 5.0, .55, .02, .16, 'tnframe', 'Arial', 'bold'); s.box(u(-286.6), u(-284.0), 4.78, 4.95, .02, .12, 'tnbkblue')
+        s.words([('Zupas', 5.0, 1.1, 'tnzred', 'Brush Script MT', 'normal')], 4.6, 0, 0, .16, 2.9); s.poly([(4.9 + .85 * math.cos(k * math.pi / 10), 6.2 + .2 * math.sin(k * math.pi / 10)) for k in range(20)], .12, 'tngold'); s.text('CAFE', 4.9, 6.1, .2, .12, .14, 'tnblk', 'Arial', 'bold'); s.box(6.3, 8.0, 5.05, 5.7, 0, .1, 'tnsalc'); s.text('SOUPS SALADS', 7.15, 5.42, .15, .1, .12, 'tnzred', 'Arial', 'bold'); s.text('SANDWICHES', 7.15, 5.16, .15, .1, .12, 'tnzred', 'Arial', 'bold')
+        M = (A + C) / 2; ov = lambda r: [(M + 1.6 * r * math.cos(k * math.pi / 14), 5.45 + .68 * r * math.sin(k * math.pi / 14)) for k in range(28)]; s.poly(ov(1.), .9, 'tnoval'); s.edge(ov(1.), .8, .9, 'tnsalc'); s.words([('TONYBURGERS', 5.3, .5, 'tnzred', 'Arial', 'black')], M, 0, .9, 1., 3.9); s.text('AND SALADS', M, 4.95, .18, .9, .92, 'tnblk', 'Arial', 'bold')
+        s.words([('Sport', 5.05, .62, 'tnzred', 'Arial', 'black'), ('Clips', 5.05, .62, 'tnframe', 'Arial', 'black')], 19.4, .06, 0, .16, 4.4); s.box(18.4, 20.4, 4.72, 4.97, 0, .12, 'tnframe'); s.text('HAIRCUTS', 19.4, 4.77, .16, .12, .13, 'tnblk', 'Arial', 'bold')
     # ---- the front of the east block: low shops with awnings between two towers
     f = b.side(-282.3, 290., -255.2, F, 's'); v = lambda x: x + 282.3; f.face(0, f.L, 0, 4.3, 0, 'tnsalb'); f.face(0, f.L, 4.3, 5.6, 0, 'tnsal' if False else 'tnsalb'); cap(f, 0, f.L, 5.6); f.box(0, f.L, 4.3, 4.45, 0, .06, 'tnsalc'); p = b.side(-282.3, 285., -249.3, zp, 's'); p.face(0, p.L, 5.0, 7.3, 0, 'tnsalb'); cap(p, 0, p.L, 7.3); b.side(-260., zp, -255.2, F, 'e').face(0, F - zp, 0, 5.6, 0, 'tnsalb')
     for a, c in ((-280.1, -274.2), (-263.4, -257.2)):

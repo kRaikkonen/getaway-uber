@@ -46,6 +46,7 @@ const I = {
   clock: '<circle cx="12" cy="12" r="8.700"/><path d="M12 7v5.300l3.500 2.200"/>',
   cash: '<path d="M2.500 6.500h19v11h-19z"/><circle cx="12" cy="12" r="2.800"/><path d="M6 12h.01M18 12h.01"/>',
   scrap: '<path d="M4 20h16M6 20v-5l5-2 7 2.500V20M8 9l8-4M14 3l4 1.500-1.500 4"/>',
+  grid: '<rect x="4" y="4" width="6.500" height="6.500"/><rect x="13.500" y="4" width="6.500" height="6.500"/><rect x="4" y="13.500" width="6.500" height="6.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500"/>',
   sliders: '<path d="M4 7h9M17.500 7H20M4 17h3M11.500 17H20"/><circle cx="15.200" cy="7" r="2.200"/><circle cx="9.200" cy="17" r="2.200"/>',
   turbo: '<circle cx="11" cy="13" r="7"/><circle cx="11" cy="13" r="2.200"/><path d="M11 6h10v5M11 10.800V8M13 14l2.400 1.400M9 14l-2.400 1.400"/>',
   tire: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.300"/><path d="M12 7.700V3M16.100 13.300l4.400 1.500M7.900 13.300l-4.400 1.500M14.500 15.500l2.700 3.800M9.500 15.500l-2.700 3.800"/>',

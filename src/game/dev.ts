@@ -1,6 +1,7 @@
 // dev/game.html: the rules seen from above, the bot at the wheel (or you: WASD, Space, Shift, E smoke, F engine, G impound).
 //   ?city=mock|real &tier=day|midnight|redalert &seed=1 &car=wrx &lv=2 &race=4 &human &zoom=2.2 &plan={"steal":true}
 //   window.go(seconds) runs ahead without drawing; window.zoom = px per metre; window.trails = seconds of track shown.
+import { BOSSES } from './data.ts';
 import type { CarModel, CityQuery, TierId } from '../core/types.ts';
 import { Bot, MemoryStore, controls } from './bot.ts';
 import { FakePlayer } from './fakePlayer.ts';
@@ -15,7 +16,7 @@ const own = g.garage.add((q.get('car') ?? 'wrx') as CarModel), lv = +(q.get('lv'
 const bot = new Bot(g, p, JSON.parse(q.get('plan') ?? '{}'), +(q.get('skill') ?? 0.75)), human = q.has('human'), ctl = controls(), keys = new Set<string>(), log: string[] = [];
 const say = (t: string) => { log.unshift(`${(g.view.raid?.time ?? g.view.race?.time ?? 0).toFixed(0).padStart(4)}s ${t}`); log.length = Math.min(log.length, 16); };
 g.events.on('alert', (e) => say(e.text)); g.events.on('banner', (e) => say(`【${e.title}】${e.sub}`)); g.events.on('pursuit', (e) => say(e.state)); g.events.on('crash', (e) => { if (e.player && e.force > 4) say(`crash ${e.force.toFixed(0)}`); }); g.events.on('nearMiss', () => say('near miss'));
-const start = () => { const n = +(q.get('race') ?? 0); if (n) P.bosses = 4 - n; const r = g.cmd(n ? { t: 'race', boss: n } : { t: 'start', tier: (q.get('tier') ?? 'day') as TierId }); if (!r.ok) say(r.why); }; start();
+const start = () => { const n = +(q.get('race') ?? 0); if (n) P.beaten = BOSSES.filter((b) => b.n > n).map((b) => b.livery); const r = g.cmd(n ? { t: 'race', boss: n } : { t: 'start', tier: (q.get('tier') ?? 'day') as TierId }); if (!r.ok) say(r.why); }; start();
 onkeydown = (e) => { if (!keys.has(e.code)) { if (e.code === 'KeyE') ctl.press.smoke = true; if (e.code === 'KeyF') ctl.press.engine = true; if (e.code === 'KeyG') ctl.press.impound = true; if (e.code === 'KeyH') ctl.press.refuel = true; if (e.code === 'Enter' && g.view.phase === 'result') { g.cmd({ t: 'continue' }); start(); } } keys.add(e.code); }; onkeyup = (e) => keys.delete(e.code);
 const trail = new Map<number, number[]>(); let n = 0; W.zoom = +(q.get('zoom') ?? 2.2); W.trails = +(q.get('trails') ?? 6); W.game = g; W.auto = !q.has('still');
 function step(dt: number) {

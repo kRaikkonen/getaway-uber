@@ -160,7 +160,7 @@ export class Fx {
   private due(a: Float32Array, i: number, rate: number, dt: number) { a[i] += rate * dt; const n = Math.min(4, Math.floor(a[i])); a[i] = Math.min(1, a[i] - n); return n; }
 
   private car(dt: number, c: CarBody & Partial<PlayerVehicle>, own: boolean) {
-    const R = this.rng, a = this.accOf(c.id), info = this.info?.[c.role === 'suv' ? 'suv' : c.model], fx = Math.sin(c.heading), fz = -Math.cos(c.heading), rx = -fz, rz = fx, sp = Math.hypot(c.vel.x, c.vel.z), P = c as any, detail = own && P.wheelSlip, wet = U.wet.value as number, far = own ? 1 : 0.55, hz = info ? Math.abs(info.pivots[0][2]) : 1.33, hx = info ? Math.abs(info.pivots[0][0]) : 0.77, airborne = !!c.airborne, k = by(0.62, 1);
+    const R = this.rng, a = this.accOf(c.id), info = this.info?.[c.model], fx = Math.sin(c.heading), fz = -Math.cos(c.heading), rx = -fz, rz = fx, sp = Math.hypot(c.vel.x, c.vel.z), P = c as any, detail = own && P.wheelSlip, wet = U.wet.value as number, far = own ? 1 : 0.55, hz = info ? Math.abs(info.pivots[0][2]) : 1.33, hx = info ? Math.abs(info.pivots[0][0]) : 0.77, airborne = !!c.airborne, k = by(0.62, 1);
     const snow = U.snow.value as number, water = wet * (0.4 + 0.6 * (U.water.value as number)) * (1 - smooth(0.05, 0.3, snow)), white = smooth(0.12, 0.6, snow), ux = sp > 0.5 ? c.vel.x / sp : fx, uz = sp > 0.5 ? c.vel.z / sp : fz, eye = Math.hypot(c.pos.x - this.cam.x, c.pos.z - this.cam.z);
     let road: ReturnType<Puddles['road']> = null; if (water > 0.05 && sp > 3 && eye < 60) { let e = this.roadAt.get(c.id); if (!e) this.roadAt.set(c.id, (e = { r: null, t: 0 })); if ((e.t -= dt) <= 0) { e.t = own ? 0.1 : 0.3; e.r = this.puddles.road(c.pos.x, c.pos.z); } road = e.r; }
     // ---- each tyre: smoke, dust, spray, marks
@@ -226,7 +226,7 @@ export class Fx {
 
   private jets(dt: number, player: PlayerVehicle, cars: CarBody[]) {
     let n = 0; const A = this.jA, B = this.jB, put = (c: CarBody, on: number, kind: number) => {
-      const info = this.info?.[c.role === 'suv' ? 'suv' : c.model]; if (!info || on < 0.02) return; const fx = Math.sin(c.heading), fz = -Math.cos(c.heading), rx = -fz, rz = fx, sy = Math.sin(c.pitch); let mx = 0, my = 0, mz = 0, m = 0;
+      const info = this.info?.[c.model]; if (!info || on < 0.02) return; const fx = Math.sin(c.heading), fz = -Math.cos(c.heading), rx = -fz, rz = fx, sy = Math.sin(c.pitch); let mx = 0, my = 0, mz = 0, m = 0;
       for (const t of info.tips) { if (n >= JETS) break; const x = c.pos.x + rx * t[0] - fx * t[2], y = c.pos.y + t[1] - sy * t[2], z = c.pos.z + rz * t[0] - fz * t[2], L = kind ? 0.5 + 0.35 * on : (0.55 + 0.4 * on) * (0.86 + 0.14 * Math.sin(this.t * 71 + t[0] * 9)), o = n * 4; A[o] = x; A[o + 1] = y; A[o + 2] = z; A[o + 3] = on; B[o] = -fx * L; B[o + 1] = (-sy - 0.05) * L; B[o + 2] = -fz * L; B[o + 3] = kind; n++; mx += x; my += y; mz += z; m++; }
       if (m) { const q = on * (kind ? 1.6 : 1); mx /= m; my /= m; mz /= m; if (kind) { glow(mx, my, mz, 5 * q, 2.4 * q, 0.7 * q, 1.4); light(mx, my + 0.3, mz, 2.2 * q, 1 * q, 0.3 * q, 11); } else { light(mx - fx * 0.7, my + 0.25, mz - fz * 0.7, 0.18 * q, 0.42 * q, 1.35 * q, 10); } }
     };

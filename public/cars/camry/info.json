@@ -1,0 +1,62 @@
+{
+ "id": "camry",
+ "name": "2025 Toyota Camry",
+ "file": "Toyota_Camry_2025.glb",
+ "scale": 99.823244,
+ "length": 4.909,
+ "wheelbase": 2.815,
+ "pivots": {
+  "FL": [
+   -0.7885,
+   0.3349,
+   -1.4075
+  ],
+  "FR": [
+   0.7885,
+   0.3349,
+   -1.4075
+  ],
+  "RL": [
+   -0.7884,
+   0.3349,
+   1.4075
+  ],
+  "RR": [
+   0.7884,
+   0.3349,
+   1.4075
+  ]
+ },
+ "radius": {
+  "F": 0.3349,
+  "R": 0.3349
+ },
+ "tyre_width": {
+  "F": 0.246,
+  "R": 0.246
+ },
+ "box": [
+  [
+   -1.0453,
+   0.1603,
+   -2.4087
+  ],
+  [
+   1.0452,
+   1.4416,
+   2.5006
+  ]
+ ],
+ "drive": "right",
+ "cabin": [
+  -1.54,
+  2.15
+ ],
+ "title": "2025 Toyota Camry (XV80) Hybrid",
+ "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2025-toyota-camry-xv80-hybrid-53f8cbf2483940fba956f4e740a3a4ae",
+ "warnings": [
+  "guessed: Bolt -> black (0.11 m2)"
+ ]
+}

@@ -1,0 +1,258 @@
+{
+"_": "id: [file in Downloads/cars, real length in metres, name]",
+"explorerpd": [
+"Ford_Explorer_Police",
+5.006,
+"Ford Explorer Police"
+],
+"chargerpd": [
+"Dodge_Charger_SRT_Police",
+5.1,
+"Dodge Charger SRT Police"
+],
+"crownvic": [
+"Ford_Crown_Victoria",
+5.385,
+"Ford Crown Victoria"
+],
+"tahoepd": [
+"Chevrolet_Tahoe_Z71_2021",
+5.352,
+"2021 Chevrolet Tahoe (unmarked police)"
+],
+"m3e30": [
+"BMW_M3_E30",
+4.346,
+"BMW M3 (E30)"
+],
+"m3e46": [
+"BMW_M3_E46",
+4.492,
+"BMW M3 (E46)"
+],
+"m3g80": [
+"BMW_M3_G80_2025",
+4.794,
+"2025 BMW M3 (G80)"
+],
+"m2g87": [
+"BMW_M2_G87",
+4.58,
+"BMW M2 (G87)"
+],
+"x5": [
+"BMW_X5_2024",
+4.935,
+"2024 BMW X5"
+],
+"rs4b7": [
+"Audi_RS4_B7_2006",
+4.589,
+"2006 Audi RS4 (B7)"
+],
+"rs7": [
+"Audi_RS7_C8_2020",
+5.009,
+"2020 Audi RS7"
+],
+"rs3": [
+"Audi_RS3_8Y_Sedan_2023",
+4.542,
+"2023 Audi RS3"
+],
+"ttrs": [
+"Audi_TT_RS_2020",
+4.201,
+"2020 Audi TT RS"
+],
+"r8": [
+"Audi_R8_V10_2023",
+4.429,
+"2023 Audi R8 V10"
+],
+"c63s": [
+"Mercedes_C63S_Coupe_2019",
+4.75,
+"2019 Mercedes-AMG C 63 S"
+],
+"gtr_pro": [
+"Mercedes_AMG_GT_R_Pro_2020",
+4.551,
+"2020 Mercedes-AMG GT R Pro"
+],
+"sl63": [
+"Mercedes_SL63_2022",
+4.705,
+"2022 Mercedes-AMG SL 63"
+],
+"g63": [
+"Mercedes_G63_2020",
+4.873,
+"2020 Mercedes-AMG G 63"
+],
+"s580": [
+"Mercedes_Maybach_S580_W223",
+5.469,
+"Mercedes-Maybach S 580"
+],
+"supra4": [
+"Toyota_Supra_MK4_A80_1994",
+4.514,
+"1994 Toyota Supra (A80)"
+],
+"supra5": [
+"Toyota_GR_Supra_A90",
+4.379,
+"Toyota GR Supra (A90)"
+],
+"gr86": [
+"Toyota_GR86_2022",
+4.265,
+"2022 Toyota GR86"
+],
+"gryaris": [
+"Toyota_GR_Yaris_2021",
+3.995,
+"2021 Toyota GR Yaris"
+],
+"camry": [
+"Toyota_Camry_2025",
+4.915,
+"2025 Toyota Camry"
+],
+"ek9": [
+"Honda_Civic_TypeR_EK9",
+4.185,
+"Honda Civic Type R (EK9)"
+],
+"s2000": [
+"Honda_S2000_2001",
+4.135,
+"2001 Honda S2000"
+],
+"nsxr": [
+"Honda_NSXR_NA1_1992",
+4.43,
+"1992 Honda NSX-R"
+],
+"r34": [
+"Nissan_Skyline_GTR_R34_VSpecII_Nur_2002",
+4.6,
+"2002 Nissan Skyline GT-R (R34)"
+],
+"r35": [
+"Nissan_GTR_R35_BlackEdition_2013",
+4.67,
+"2013 Nissan GT-R (R35)"
+],
+"z34": [
+"Nissan_Z_RZ34_2023",
+4.38,
+"2023 Nissan Z"
+],
+"m3e92": [
+"BMW_M3_E92_2010",
+4.615,
+"2010 BMW M3 (E92)"
+],
+"m5e39": [
+"BMW_M5_E39_2003",
+4.784,
+"2003 BMW M5 (E39)"
+],
+"rs4b9": [
+"Audi_RS4_Avant_2020",
+4.781,
+"2020 Audi RS4 Avant"
+],
+"q5": [
+"Audi_Q5_2023",
+4.682,
+"2023 Audi Q5"
+],
+"e320": [
+"Mercedes_E320_W210_2002",
+4.818,
+"2002 Mercedes-Benz E 320"
+],
+"rav4": [
+"Toyota_RAV4_2023",
+4.6,
+"2023 Toyota RAV4"
+],
+"m4f82": [
+"BMW_M4_F82",
+4.671,
+"BMW M4 (F82)"
+],
+"m3g81": [
+"BMW_M3_Touring_G81",
+4.794,
+"BMW M3 Touring (G81)"
+],
+"i8": [
+"BMW_i8_2015",
+4.689,
+"2015 BMW i8"
+],
+"e36": [
+"BMW_3_Series_E36",
+4.433,
+"BMW 3 Series (E36)"
+],
+"rs5": [
+"Audi_RS5_Sportback_2021",
+4.783,
+"2021 Audi RS5 Sportback"
+],
+"rs5b10": [
+"Audi_RS5_B10_2027",
+4.896,
+"2027 Audi RS5"
+],
+"rsq8": [
+"Audi_RSQ8_2023",
+5.012,
+"2023 Audi RS Q8"
+],
+"gle63": [
+"Mercedes_GLE63_Coupe_2022",
+4.964,
+"2022 Mercedes-AMG GLE 63 Coupe"
+],
+"cls53": [
+"Mercedes_CLS53_2022",
+4.996,
+"2022 Mercedes-AMG CLS 53"
+],
+"chaser": [
+"Toyota_Chaser_JZX100_TourerV",
+4.715,
+"Toyota Chaser Tourer V (JZX100)"
+],
+"prius": [
+"Toyota_Prius_2020",
+4.575,
+"2020 Toyota Prius"
+],
+"accord": [
+"Honda_Accord_2021",
+4.906,
+"2021 Honda Accord"
+],
+"dc2": [
+"Honda_Integra_TypeR_DC2_1998",
+4.38,
+"1998 Honda Integra Type R (DC2)"
+],
+"r32": [
+"Nissan_Skyline_GTR_R32_1989",
+4.545,
+"1989 Nissan Skyline GT-R (R32)"
+],
+"s13": [
+"Nissan_Silvia_S13_Ks_1990",
+4.47,
+"1990 Nissan Silvia K's (S13)"
+]
+}

@@ -1,0 +1,63 @@
+{
+ "id": "m4f82",
+ "name": "BMW M4 (F82)",
+ "file": "BMW_M4_F82.glb",
+ "scale": 0.993568,
+ "length": 4.671,
+ "wheelbase": 2.793,
+ "pivots": {
+  "FL": [
+   -0.7491,
+   0.3611,
+   -1.3965
+  ],
+  "FR": [
+   0.7491,
+   0.3611,
+   -1.3965
+  ],
+  "RL": [
+   -0.7491,
+   0.3611,
+   1.3965
+  ],
+  "RR": [
+   0.7491,
+   0.3611,
+   1.3965
+  ]
+ },
+ "radius": {
+  "F": 0.3611,
+  "R": 0.3611
+ },
+ "tyre_width": {
+  "F": 0.308,
+  "R": 0.308
+ },
+ "box": [
+  [
+   -1.0081,
+   0.1349,
+   -2.2301
+  ],
+  [
+   1.0107,
+   1.4186,
+   2.4409
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.26,
+  2.04
+ ],
+ "title": "BMW M4 f82",
+ "author": "Black Snow (https://sketchfab.com/BlackSnow02)",
+ "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "source": "https://sketchfab.com/3d-models/bmw-m4-f82-8e87379f40fd40dcac0a751e22c1a188",
+ "warnings": [
+  "no material is called paint: took ARm4_main (12.2 m2 seen)",
+  "guessed: etkc -> black (1.12 m2), ARm4_alcnt -> black (0.13 m2)"
+ ]
+}

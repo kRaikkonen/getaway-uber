@@ -1,0 +1,60 @@
+{
+ "id": "rs5b10",
+ "name": "2027 Audi RS5",
+ "file": "Audi_RS5_B10_2027.glb",
+ "scale": 1.013714,
+ "length": 4.896,
+ "wheelbase": 2.9365,
+ "pivots": {
+  "FL": [
+   -0.8425,
+   0.3704,
+   -1.4683
+  ],
+  "FR": [
+   0.8425,
+   0.3704,
+   -1.4683
+  ],
+  "RL": [
+   -0.8425,
+   0.3704,
+   1.4683
+  ],
+  "RR": [
+   0.8425,
+   0.3704,
+   1.4683
+  ]
+ },
+ "radius": {
+  "F": 0.3704,
+  "R": 0.3704
+ },
+ "tyre_width": {
+  "F": 0.276,
+  "R": 0.276
+ },
+ "box": [
+  [
+   -1.0549,
+   0.1781,
+   -2.3615
+  ],
+  [
+   1.0559,
+   1.4887,
+   2.5345
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.55,
+  2.19
+ ],
+ "title": "2027 Audi RS5",
+ "author": "BMW'S Lost Proxy (https://sketchfab.com/Bmws_Lost_Proxy)",
+ "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2027-audi-rs5-b45ff2e2a6cf496f8bf71757d1fa93f8",
+ "warnings": []
+}

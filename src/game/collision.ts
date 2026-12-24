@@ -1,5 +1,6 @@
 // All cars against the city and against each other: oriented boxes in plan, impulses with restitution and friction at the contact.
 import type { CarBody, CityQuery, Contact } from '../core/types.ts';
+import { ArcadeCar } from './ai/arcadeCar.ts';
 
 /** force: closing speed along the normal, m/s. n points from b (or the wall) towards a. */
 export type HitFn = (a: CarBody, b: CarBody | null, force: number, nx: number, nz: number, x: number, z: number) => void;
@@ -9,7 +10,8 @@ export const WALL = { e: 0.12, mu: 0.28 }, CARS = { e: 0.22, mu: 0.42 };
 
 /** One body against the city, and the edge of the map. */
 export function collideCity(c: CarBody, city: CityQuery, hit: HitFn) {
-  const n = city.collide(c.pos.x, c.pos.z, c.heading, c.hl, c.hw, contacts); let px = 0, pz = 0;
+  const q = city as CityQuery & { forPlayer?: boolean; underground?: boolean; isBelow?: (x: number, y: number, z: number) => boolean }; q.forPlayer = !(c instanceof ArcadeCar); if (q.isBelow) q.underground = q.isBelow(c.pos.x, c.pos.y - 0.4, c.pos.z);      // some solids are only for the car a person drives, not for those the game drives (cityQuery.ts)
+  const n = city.collide(c.pos.x, c.pos.z, c.heading, c.hl, c.hw, contacts); q.forPlayer = q.underground = false; let px = 0, pz = 0;
   for (let i = 0; i < n; i++) {
     const q = contacts[i], d = q.depth - (px * q.nx + pz * q.nz); if (d <= 0) continue;
     const step = Math.min(d, 1.2) + 0.005; px += q.nx * step; pz += q.nz * step; c.push(q.nx * step, q.nz * step); bounce(c, q.nx, q.nz, q.x - c.pos.x, q.z - c.pos.z, q.x, q.z, hit);

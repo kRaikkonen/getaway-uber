@@ -1,0 +1,63 @@
+{
+ "id": "dc2",
+ "name": "1998 Honda Integra Type R (DC2)",
+ "file": "Honda_Integra_TypeR_DC2_1998.glb",
+ "scale": 99.90607,
+ "length": 4.374,
+ "wheelbase": 2.5673,
+ "pivots": {
+  "FL": [
+   -0.7187,
+   0.319,
+   -1.2836
+  ],
+  "FR": [
+   0.7187,
+   0.319,
+   -1.2836
+  ],
+  "RL": [
+   -0.7187,
+   0.319,
+   1.2836
+  ],
+  "RR": [
+   0.7187,
+   0.319,
+   1.2836
+  ]
+ },
+ "radius": {
+  "F": 0.319,
+  "R": 0.319
+ },
+ "tyre_width": {
+  "F": 0.247,
+  "R": 0.247
+ },
+ "box": [
+  [
+   -0.95,
+   0.1328,
+   -2.1937
+  ],
+  [
+   0.9496,
+   1.3336,
+   2.1801
+  ]
+ ],
+ "drive": "right",
+ "cabin": [
+  -1.32,
+  1.84
+ ],
+ "title": "1998 Honda Integra Type R DC2",
+ "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/1998-honda-integra-type-r-dc2-db88d2cc21654a4eb73ec9f0c2a7e113",
+ "warnings": [
+  "no material is called paint: took Integraphong3SG1 (11.8 m2 seen)",
+  "guessed: Integraphong5SG1 -> black (1.57 m2), Integraphong13SG1 -> glossy (0.97 m2), Integraphong4SG1 -> trim (0.81 m2), Integraphong9SG1 -> black (0.70 m2), Integraphong21SG1 -> trim (0.65 m2), Integraphong11SG1 -> badge (0.25 m2), Integraphong2SG1 -> trim (0.10 m2), Integraphong1SG1 -> badge (0.04 m2)"
+ ]
+}

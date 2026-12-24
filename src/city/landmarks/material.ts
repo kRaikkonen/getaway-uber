@@ -4,7 +4,7 @@ import * as THREE from 'three/webgpu';
 import { Fn, If, abs, attribute, cameraPosition, clamp, cross, dFdx, dFdy, dot, exp, float, floor, fract, int, ivec2, length, max, min, mix, normalize, positionWorld, select, smoothstep, sqrt, step, texture, textureLoad, transformNormalToView, uint, varying, vec2, vec3 } from 'three/tsl';
 import { LITE } from '../../core/quality';
 import { U } from '../../render/kit';
-import { CAVE, GLASS, SHADE, lean, pane as glassOf, sunSlope } from '../../render/relief';
+import { CAVE, DEN_AT, GLASS, SHADE, indoors, lean, pane as glassOf, sunSlope } from '../../render/relief';
 import type { Tiles } from '../textures';
 import { flat, hash2, hash22, joint, px1 } from '../tsl';
 
@@ -98,10 +98,13 @@ export function landmarkMaterial(T: Tiles, mats: number[][], pats: number[][], a
       col.assign(mix(col, P7.xyz, cap)); rough.assign(mix(rough, f(0.4), cap)); metal.assign(mix(metal, f(0.3), cap)); glow.mulAssign(f(1).sub(cap)); nt.assign(mix(nt, v3(0, 0, 1), cap));
     });
     col.mulAssign(ex.x);
+    const on: any = max(night, indoors(positionWorld).mul(DEN_AT.w)).toVar();   // below the streets lamps burn all day
+    // letters and lamps that shine at night are dull glass and paint by day
+    col.assign(mix(col, mix(v3(dot(col, v3(0.3, 0.6, 0.1))), col, 0.6).mul(0.42), step(1.5, M4.x).mul(f(1).sub(min(on, 1)))));
     // floodlights on the stone, worked out per vertex by the workshop; lamps and clock faces themselves glow
-    glow.addAssign(col.mul(fl).mul(ex.y).mul(night)); glow.addAssign(sel(M4.x.greaterThan(0.5), M0.xyz.mul(night).mul(mix(f(0.9), f(5), plain)), v3(0)));
+    glow.addAssign(col.mul(fl).mul(ex.y).mul(on)); glow.addAssign(sel(M4.x.greaterThan(0.5), M0.xyz.mul(on).mul(mix(f(0.9), f(5), plain)), v3(0)));
     const n3: any = Tn.mul(nt.x).add(v3(0, 1, 0).mul(nt.y)).add(N.mul(nt.z)); OUT.nor.assign(normalize(sel(abs(N.y).greaterThan(0.75), N.add(v3(nt.x, 0, nt.y.negate()).mul(0.5)), n3)));
-    const lie: any = (U.wet as any).mul(step(0.6, N.y)); col.mulAssign(mix(f(1), f(0.6), lie)); rough.assign(mix(rough, f(0.35), lie));
+    const lie: any = (U.wet as any).mul(step(0.6, N.y)).mul(f(1).sub(indoors(positionWorld))); col.mulAssign(mix(f(1), f(0.6), lie)); rough.assign(mix(rough, f(0.35), lie));
     OUT.rough.assign(clamp(rough, 0.04, 1)); OUT.metal.assign(clamp(metal, 0, 1)); OUT.glow.assign(glow); SHADE.assign(clamp(sh, 0, 1).mul(step(abs(N.y), 0.5))); CAVE.assign(clamp(cave, 0, 0.9)); GLASS.assign(gls.mul(step(abs(N.y), 0.5)).mul(smoothstep(REACH, REACH * 0.65, dist))); return max(col, v3(0));
   })();
   m.userData.panes = true; m.roughnessNode = OUT.rough; m.metalnessNode = OUT.metal; m.emissiveNode = OUT.glow; m.normalNode = transformNormalToView(OUT.nor); return m;

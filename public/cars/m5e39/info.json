@@ -1,0 +1,60 @@
+{
+ "id": "m5e39",
+ "name": "2003 BMW M5 (E39)",
+ "file": "BMW_M5_E39_2003.glb",
+ "scale": 1.002842,
+ "length": 4.784,
+ "wheelbase": 2.8382,
+ "pivots": {
+  "FL": [
+   -0.7759,
+   0.3259,
+   -1.4191
+  ],
+  "FR": [
+   0.7759,
+   0.3259,
+   -1.4191
+  ],
+  "RL": [
+   -0.7691,
+   0.3259,
+   1.4191
+  ],
+  "RR": [
+   0.7691,
+   0.3259,
+   1.4191
+  ]
+ },
+ "radius": {
+  "F": 0.3259,
+  "R": 0.3259
+ },
+ "tyre_width": {
+  "F": 0.228,
+  "R": 0.228
+ },
+ "box": [
+  [
+   -1.0055,
+   0.0783,
+   -2.2711
+  ],
+  [
+   0.9994,
+   1.3814,
+   2.5129
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.49,
+  2.08
+ ],
+ "title": "2003 BMW M5 E39",
+ "author": "OUTPISTON (https://sketchfab.com/outpiston)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2003-bmw-m5-e39-87a1187aa393464892810a314de62954",
+ "warnings": []
+}

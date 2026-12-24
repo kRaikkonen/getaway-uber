@@ -1,0 +1,60 @@
+{
+ "id": "rs4b7",
+ "name": "2006 Audi RS4 (B7)",
+ "file": "Audi_RS4_B7_2006.glb",
+ "scale": 0.999981,
+ "length": 4.589,
+ "wheelbase": 2.6479,
+ "pivots": {
+  "FL": [
+   -0.7606,
+   0.3302,
+   -1.3239
+  ],
+  "FR": [
+   0.7606,
+   0.3302,
+   -1.3239
+  ],
+  "RL": [
+   -0.7606,
+   0.3302,
+   1.3239
+  ],
+  "RR": [
+   0.7606,
+   0.3302,
+   1.3239
+  ]
+ },
+ "radius": {
+  "F": 0.3302,
+  "R": 0.3302
+ },
+ "tyre_width": {
+  "F": 0.263,
+  "R": 0.263
+ },
+ "box": [
+  [
+   -0.9746,
+   0.1135,
+   -2.2736
+  ],
+  [
+   0.9746,
+   1.4186,
+   2.3154
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.58,
+  1.93
+ ],
+ "title": "2006 Audi RS4",
+ "author": "OUTPISTON (https://sketchfab.com/outpiston)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2006-audi-rs4-336c9c8858aa4557935c663046fce36b",
+ "warnings": []
+}

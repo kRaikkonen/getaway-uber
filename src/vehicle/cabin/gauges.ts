@@ -11,6 +11,7 @@ import * as THREE from 'three/webgpu';
 import { float, floor, length, max, select, smoothstep, step, texture, uniform, uv, vec2, vec3, vec4 } from 'three/tsl';
 import type { LoadedCar } from './carModel';
 import type { CarVisual } from './carVisual';
+import { MORE } from '../more';
 import { LITE } from '../../core/quality';
 
 type Kind = 'speed' | 'rpm' | 'fuel' | 'temp';
@@ -36,8 +37,24 @@ const PANELS: Record<string, Panel> = {
   Altima: { at: [-0.37, 0.934, 0.62], size: [0.226, 0.074], slope: 0.3,
     style: { rim: '#101112', face: '#1a1b1c', ink: '#f1ece2', needle: '#f0562a', red: '#e23a20', ring: 0x8d9094, ringRough: 0.35, hub: 0.17, tick: 1, glow: 0.35 },
     dials: [{ k: 'rpm', x: -0.074, y: -0.002, r: 0.031 }, { k: 'speed', x: 0, y: 0, r: 0.0365 }, { k: 'fuel', x: 0.074, y: -0.002, r: 0.031, a0: 210, a1: -30 }] },
+  // C8: the screen that fills the hood: two flat dials, thin rings, the display between them
+  A7L: { at: [-0.37, 0.908, 0.6434], size: [0.28, 0.104], slope: 0.348,
+    style: { rim: '#050506', face: '#07080a', ink: '#f2f5f8', needle: '#e5322a', red: '#e5322a', ring: 0x5c6167, ringRough: 0.3, hub: 0.14, tick: 0.8, glow: 0.62 },
+    dials: [{ k: 'rpm', x: -0.079, y: 0.002, r: 0.0425, sub: 'temp' }, { k: 'speed', x: 0.079, y: 0.002, r: 0.0425, sub: 'fuel' }],
+    lcd: { x: 0, y: 0.004, w: 0.056, h: 0.05, ink: '#eef4fa', unit: true } },
   A3SP3: { at: [-0.341, 0.8901, 0.5448], size: [0.15, 0.0888], slope: 0.121 },
 };
+/** Instruments of the imported cars, written down short: the place, how many dials and one of these looks. */
+const LOOKS: Record<string, Style> = {
+  classic: { rim: '#121314', face: '#17181a', ink: '#f0ede4', needle: '#f0562a', red: '#e23a20', ring: 0x777b80, ringRough: 0.35, hub: 0.17, tick: 1, glow: 0.32 },
+  modern: { rim: '#0a0a0b', face: '#101214', ink: '#f0f2f4', needle: '#e8301f', red: '#e3281c', ring: 0xa4a9af, ringRough: 0.28, hub: 0.15, tick: 0.9, glow: 0.4 },
+  screen: { rim: '#050506', face: '#07080a', ink: '#f2f5f8', needle: '#e5322a', red: '#e5322a', ring: 0x4c5157, ringRough: 0.3, hub: 0.12, tick: 0.8, glow: 0.62 },
+};
+function panelOf(j: any): Panel | undefined {
+  if (!j) return undefined; const [w, h] = j.size as [number, number], r = Math.min(h * 0.47, w * (j.dials === 3 ? 0.155 : 0.21)), x = j.dials === 3 ? w * 0.33 : w * 0.28;
+  const dials: Dial[] = j.dials === 3 ? [{ k: 'rpm', x: -x, y: 0, r }, { k: 'speed', x: 0, y: 0, r: r * 1.12 }, { k: 'fuel', x, y: 0, r, a0: 210, a1: -30 }] : [{ k: 'rpm', x: -x, y: 0, r, sub: 'temp' }, { k: 'speed', x, y: 0, r, sub: 'fuel' }];
+  return { at: j.at, size: [w, h], slope: j.slope ?? 0.3, style: LOOKS[j.look ?? 'modern'], dials, ...(j.dials !== 3 && w * 0.5 - r * 2 > 0.02 ? { lcd: { x: 0, y: 0, w: Math.min(0.056, 2 * (x - r) - 0.006), h: r * 1.1, ink: '#eef4fa', unit: true } } : {}) };
+}
 /** The instruments' brightness: by day they keep up with the sun, at night the dimmer is turned down. */
 export const dimmer = uniform(1);
 const FONT = '"DIN Alternate", Bahnschrift, "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif';
@@ -83,7 +100,7 @@ export class Gauges {
       this.buildS4Displays();
       return;
     }
-    const p = PANELS[loaded.name];
+    const p = PANELS[loaded.name] ?? panelOf(MORE[loaded.name]?.panel);
     if (!p) return;
     const up = new THREE.Vector3(0, 1, -p.slope).normalize(), out = new THREE.Vector3(1, 0, 0).cross(up);
     this.root.matrixAutoUpdate = false;

@@ -2,9 +2,10 @@
 // lamp, white in a headlight, red and blue beside a police car (the same light maps as the street, read in the vertex shader).
 import { dryCabin } from '../vehicle/cabin/cabinLight';
 import * as THREE from 'three/webgpu';
-import { attribute, cameraPosition, cameraProjectionMatrix, cameraViewMatrix, cross, dot, exp, float, floor, fract, hash, length, max, min, mix, normalize, positionGeometry, sin, smoothstep, uniform, uv, varying, vec2, vec3, vec4 } from 'three/tsl';
+import { attribute, cameraPosition, cameraProjectionMatrix, cameraViewMatrix, cross, dot, exp, float, floor, fract, hash, length, max, min, mix, normalize, positionGeometry, sin, smoothstep, step, uniform, uv, varying, vec2, vec3, vec4 } from 'three/tsl';
 import { by } from '../core/quality';
 import { U } from './kit';
+import { indoors } from './relief';
 import type { Lighting } from './lighting';
 import { SKY } from './sky';
 
@@ -25,7 +26,7 @@ export class Rain {
     const p: any = at.add(streak.mul((positionGeometry as any).y)).add(side.mul((positionGeometry as any).x.mul(wide)));
     const m = new THREE.NodeMaterial(); m.transparent = true; m.depthWrite = false; m.fog = false; m.side = THREE.DoubleSide; m.blending = THREE.CustomBlending; m.blendSrc = THREE.SrcAlphaFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor; m.blendSrcAlpha = THREE.ZeroFactor; m.blendDstAlpha = THREE.OneFactor;
     m.vertexNode = (cameraProjectionMatrix as any).mul((cameraViewMatrix as any).mul(v4(p, 1)));
-    const lit: any = varying(L.floating(at).mul(1.5).add(SKY.haze)), a: any = varying(smoothstep(0.5, 1.6, dist).mul(smoothstep(14, 8, dist)).mul(f(0.0035).div(wide).mul(0.55).add(0.25)).mul(U.rain).mul(dryCabin(at).oneMinus()));
+    const lit: any = varying(L.floating(at).mul(1.5).add(SKY.haze)), a: any = varying(smoothstep(0.5, 1.6, dist).mul(smoothstep(14, 8, dist)).mul(f(0.0035).div(wide).mul(0.55).add(0.25)).mul(U.rain).mul(step(indoors(at), 0.05)).mul(dryCabin(at).oneMinus()));
     const u: any = uv(); m.fragmentNode = v4(lit, a.mul(smoothstep(0, 0.35, u.y).mul(smoothstep(1, 0.7, u.y))).mul(f(1).sub(u.x.sub(0.5).abs().mul(2).pow(2))).mul(0.42));
     this.streaks = new THREE.Mesh(quad(by(2600, 7000)), m);
     // ---- splashes: a crown of water for a tenth of a second where a drop lands
@@ -36,7 +37,7 @@ export class Rain {
     const right: any = v3((cameraViewMatrix as any).element(0).x, (cameraViewMatrix as any).element(1).x, (cameraViewMatrix as any).element(2).x);
     const s = new THREE.NodeMaterial(); s.transparent = true; s.depthWrite = false; s.fog = false; s.side = THREE.DoubleSide; s.blending = m.blending; s.blendSrc = m.blendSrc; s.blendDst = m.blendDst; s.blendSrcAlpha = m.blendSrcAlpha; s.blendDstAlpha = m.blendDstAlpha;
     s.vertexNode = (cameraProjectionMatrix as any).mul((cameraViewMatrix as any).mul(v4(sp.add(right.mul((positionGeometry as any).x.mul(size))).add(v3(0, (positionGeometry as any).y.mul(size).mul(1.5), 0)), 1)));
-    const sl: any = varying(L.floating(sp.add(v3(0, 0.3, 0))).mul(1.6).add(SKY.haze)), sa: any = varying(age.oneMinus().mul(smoothstep(14, 5, sd)).mul(U.rain)), su: any = u.sub(v2(0.5, 0)), rnd: any = varying(S.z.mul(50));
+    const sl: any = varying(L.floating(sp.add(v3(0, 0.3, 0))).mul(1.6).add(SKY.haze)), sa: any = varying(age.oneMinus().mul(smoothstep(14, 5, sd)).mul(U.rain).mul(step(indoors(sp), 0.05))), su: any = u.sub(v2(0.5, 0)), rnd: any = varying(S.z.mul(50));
     // a few beads thrown up in a fan, the lowest thickest; no outline
     const fan: any = smoothstep(0.35, 1, sin(su.x.mul(31).add(rnd)).mul(0.5).add(0.5)).mul(smoothstep(0.5, 0.05, su.x.abs().add(u.y.mul(0.25)))).mul(smoothstep(1, 0.1, u.y.add(sin(su.x.mul(57).add(rnd)).mul(0.25))));
     const foot: any = smoothstep(0.42, 0, length(v2(su.x, u.y.mul(1.6))));

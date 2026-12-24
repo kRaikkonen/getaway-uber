@@ -1,0 +1,60 @@
+{
+ "id": "e36",
+ "name": "BMW 3 Series (E36)",
+ "file": "BMW_3_Series_E36.glb",
+ "scale": 1.047378,
+ "length": 4.433,
+ "wheelbase": 2.7199,
+ "pivots": {
+  "FL": [
+   -0.7542,
+   0.3034,
+   -1.36
+  ],
+  "FR": [
+   0.7542,
+   0.3034,
+   -1.36
+  ],
+  "RL": [
+   -0.7624,
+   0.3034,
+   1.36
+  ],
+  "RR": [
+   0.7624,
+   0.3034,
+   1.36
+  ]
+ },
+ "radius": {
+  "F": 0.3034,
+  "R": 0.3034
+ },
+ "tyre_width": {
+  "F": 0.258,
+  "R": 0.261
+ },
+ "box": [
+  [
+   -0.9378,
+   0.0276,
+   -2.1096
+  ],
+  [
+   0.9426,
+   1.289,
+   2.3234
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.32,
+  1.96
+ ],
+ "title": "BMW 3-Series e36 [Street]",
+ "author": "Black Snow (https://sketchfab.com/BlackSnow02)",
+ "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "source": "https://sketchfab.com/3d-models/bmw-3-series-e36-street-13d0a12ecda04317b96ce1e618300412",
+ "warnings": []
+}

@@ -8,16 +8,20 @@ import type { Bus } from '../core/events.ts';
 import { clamp, damp } from '../core/math.ts';
 import { Surface, type CarBody, type CarModel, type CityQuery, type GameEvents, type GameView, type Ground, type V3 } from '../core/types.ts';
 import { P, P_SIZE, SIRENS, SIREN_N } from './bed.ts';
+import { MORE } from '../vehicle/more.ts';
 import type { Mood } from './music.ts';
 import { SR, type SoundName } from './oneshots.ts';
 
 /** The 328i has no simulation of its own: the 330i's straight six (N53, the same E90) stands in. */
-export const ENGINE_KEYS: Record<CarModel, string> = { altima: 'altima35', bmw: '330i', s4: 's4b6', mazda3: 'mazda3sky25', s3: 's3ea888', wrx: 'impreza24', a3rally: 'a3sp3' };
+export const ENGINE_KEYS: Record<CarModel, string> = { altima: 'altima35', bmw: '330i', s4: 's4b6', mazda3: 'mazda3sky25', s3: 's3ea888', wrx: 'impreza24', m5: 'bmwv8', a7l: 'rs5', a3rally: 'a3sp3', ...Object.fromEntries(Object.entries(MORE).map(([k, m]) => [k, m.engine])) };
 /** Levels of the groups before the limiter. */
 export const LEVEL = { engine: 0.62, bed: 0.8, sfx: 0.85, music: 0.62, master: 0.9 };
 type EngineData = { preset: unknown; tables: unknown; voicing: unknown; torque: unknown };
 let lib: Promise<Record<string, EngineData>> | null = null;
-/** The seven engines, taken out of the rally game's library of 124 (public/enginesim) into engines.json. */
+const more = new Map<string, Promise<EngineData>>();
+/** One engine's sound: the first ones come together, those of the imported cars each on its own. */
+const engineOf = (k: string): Promise<EngineData> => engineLib().then((l) => { if (l[k]) return l[k]; let p = more.get(k); if (!p) { p = fetch(`/vehicle/engines/${k}.json`).then((r) => { if (!r.ok) throw new Error(r.statusText); return r.json(); }); p.catch(() => more.delete(k)); more.set(k, p); } return p; });
+/** The eight engines, taken out of the rally game's library of 124 (public/enginesim) into engines.json. */
 export const engineLib = () => (lib ??= fetch(enginesUrl).then((r) => r.json()));
 
 interface Play { gain?: number; rate?: number; pan?: number; at?: number; far?: number }
@@ -59,7 +63,7 @@ export class Sound {
     void node('music', musicUrl, this.musLp).then((n) => { this.music = n; this.moodKey = ''; }).then(() => node('bed', bedUrl, this.bedG)).then((n) => { this.bed = n; }).then(() => node('engine-sim', engineUrl, this.engG)).then((n) => { this.engine = n; n.port.onmessage = (e) => { if (e.data !== 'ready') console.error('[engine]', e.data); }; this.sendCar(); }).catch((e) => console.error('[audio]', e));
   }
   setCar(m: CarModel) { this.model = m; this.sendCar(); }
-  private sendCar() { const m = this.model; if (!this.engine || this.sent === m) return; this.sent = m; void engineLib().then((l) => { if (this.model === m) this.engine!.port.postMessage({ type: 'init', ...l[ENGINE_KEYS[m]] }); }); }
+  private sendCar() { const m = this.model; if (!this.engine || this.sent === m) return; this.sent = m; void engineOf(ENGINE_KEYS[m]).then((d) => { if (this.model === m) this.engine!.port.postMessage({ type: 'init', ...d }); }, () => { this.sent = ''; }); }
   setMuted(b: boolean) {
     if (b === this.muted) return; this.muted = b; const c = this.ctx; if (!c) return;
     this.master.gain.setTargetAtTime(b ? 0 : LEVEL.master, c.currentTime, 0.04);

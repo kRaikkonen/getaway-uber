@@ -1,0 +1,62 @@
+{
+ "id": "z34",
+ "name": "2023 Nissan Z",
+ "file": "Nissan_Z_RZ34_2023.glb",
+ "scale": 99.961203,
+ "length": 4.38,
+ "wheelbase": 2.549,
+ "pivots": {
+  "FL": [
+   -0.7701,
+   0.3477,
+   -1.2745
+  ],
+  "FR": [
+   0.7701,
+   0.3477,
+   -1.2745
+  ],
+  "RL": [
+   -0.7701,
+   0.3477,
+   1.2745
+  ],
+  "RR": [
+   0.7701,
+   0.3477,
+   1.2745
+  ]
+ },
+ "radius": {
+  "F": 0.3477,
+  "R": 0.3477
+ },
+ "tyre_width": {
+  "F": 0.267,
+  "R": 0.292
+ },
+ "box": [
+  [
+   -1.0174,
+   0.0762,
+   -2.2203
+  ],
+  [
+   1.0174,
+   1.3076,
+   2.1597
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.21,
+  1.73
+ ],
+ "title": "2023 Nissan Z",
+ "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2023-nissan-z-f8959b9b44bb46908a506ac4218f4489",
+ "warnings": [
+  "guessed: ZNissan_ZTNR0_2023Coloured_Material1 -> trim (5.69 m2)"
+ ]
+}

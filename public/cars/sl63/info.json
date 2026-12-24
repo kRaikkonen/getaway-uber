@@ -1,0 +1,63 @@
+{
+ "id": "sl63",
+ "name": "2022 Mercedes-AMG SL 63",
+ "file": "Mercedes_SL63_2022.glb",
+ "scale": 99.735032,
+ "length": 4.705,
+ "wheelbase": 2.6937,
+ "pivots": {
+  "FL": [
+   -0.8036,
+   0.3772,
+   -1.3468
+  ],
+  "FR": [
+   0.8036,
+   0.3772,
+   -1.3468
+  ],
+  "RL": [
+   -0.7987,
+   0.3722,
+   1.3468
+  ],
+  "RR": [
+   0.7987,
+   0.3722,
+   1.3468
+  ]
+ },
+ "radius": {
+  "F": 0.3772,
+  "R": 0.3722
+ },
+ "tyre_width": {
+  "F": 0.267,
+  "R": 0.303
+ },
+ "box": [
+  [
+   -1.057,
+   0.1427,
+   -2.3147
+  ],
+  [
+   1.0561,
+   1.395,
+   2.3906
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.14,
+  1.7
+ ],
+ "title": "2022 Mercedes-Benz SL 63 AMG",
+ "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2022-mercedes-benz-sl-63-amg-45b5d5fb971140ffaeba4302629975d5",
+ "warnings": [
+  "no material is called paint: took SL63MI_1238030001_002 (11.1 m2 seen)",
+  "guessed: SL63MI_Exhaust1 -> trim (4.92 m2)"
+ ]
+}

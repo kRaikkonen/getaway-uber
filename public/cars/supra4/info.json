@@ -1,0 +1,63 @@
+{
+ "id": "supra4",
+ "name": "1994 Toyota Supra (A80)",
+ "file": "Toyota_Supra_MK4_A80_1994.glb",
+ "scale": 1.000244,
+ "length": 4.514,
+ "wheelbase": 2.5402,
+ "pivots": {
+  "FL": [
+   -0.745,
+   0.334,
+   -1.2701
+  ],
+  "FR": [
+   0.745,
+   0.334,
+   -1.2701
+  ],
+  "RL": [
+   -0.745,
+   0.334,
+   1.2701
+  ],
+  "RR": [
+   0.745,
+   0.334,
+   1.2701
+  ]
+ },
+ "radius": {
+  "F": 0.334,
+  "R": 0.334
+ },
+ "tyre_width": {
+  "F": 0.307,
+  "R": 0.307
+ },
+ "box": [
+  [
+   -0.979,
+   0.1566,
+   -2.2266
+  ],
+  [
+   0.979,
+   1.273,
+   2.2874
+  ]
+ ],
+ "drive": "right",
+ "cabin": [
+  -1.19,
+  1.91
+ ],
+ "title": "Toyota Supra MK IV (1994)",
+ "author": "Martin Trafas (https://sketchfab.com/Bexxie)",
+ "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "source": "https://sketchfab.com/3d-models/toyota-supra-mk-iv-1994-eb9bb1eb41db431cb078088ae1ce45f8",
+ "warnings": [
+  "guessed: TOYOTA_SUPRA_SHADOW.002 -> black (2.16 m2), TOYOTA_SUPRA_TEXTURES.002 -> trim (1.41 m2)",
+  "nothing became disc"
+ ]
+}

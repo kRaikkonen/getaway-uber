@@ -1,6 +1,9 @@
 # atlas.py job.json : packs the textures a car uses into one webp and writes small raw RGBA copies for the bake's own sampling.
 import sys, json, os; import numpy as np; from PIL import Image
 job = json.load(open(sys.argv[1])); G = 6
+for t in job['textures']:
+    if t.get('max'):
+        w, h = Image.open(t['file']).size; k = min(1, t['max'] / max(w, h)); t['w'], t['h'] = max(8, round(w * k)), max(8, round(h * k))
 items = sorted(job['textures'], key=lambda t: -t['h'])
 def fits(S):
     x = 40; y = row = 0
@@ -26,7 +29,7 @@ for t in items:
     if x + W > S: x = 0; y += max(row, 40); row = 0
     p = np.pad(np.array(im), ((G, G), (G, G), (0, 0)), mode='edge'); atlas.paste(Image.fromarray(p), (x, y)); rects[t['key']] = [x + G, y + G, t['w'], t['h']]; x += W; row = max(row, H)
 used = y + row; h = S
-while h // 2 >= used: h //= 2
+while h // 2 >= max(used, 64): h //= 2
 atlas.crop((0, 0, S, h)).save(job['out'] + '.new', 'WEBP', quality=job.get('quality', 82), method=6, exact=False); os.replace(job['out'] + '.new', job['out'])
 if job.get('paint'):
     im = Image.open(job['paint']['file']).convert('RGB'); im.resize((job['paint']['size'],) * 2, Image.LANCZOS).save(job['paint']['out'] + '.new', 'WEBP', quality=84, method=6); os.replace(job['paint']['out'] + '.new', job['paint']['out'])

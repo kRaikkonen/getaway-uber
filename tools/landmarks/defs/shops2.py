@@ -209,7 +209,8 @@ def market(b):
         if n == (0, -1) and L > 40:                                          # 500 South
             q = L / 6; hs = [up((k + .5) * q + s * 1.95) for k in range(6) for s in (-1, 1)] + [Hole(5.5 * q, 22.5, 5.7, 2.5, 0, .25, shop(5.7, 2.5, 5, 1, lit=.8), K, trim=(.25, .05))] + [Hole((k + .5) * q, 21.7, 6., 3.2, 0, .25, shop(6., 3.2, 5, 2, lit=.8, glass=(.34, .50, .44)), K) for k in (0, 1)]
             panels(w, [(k * q + .55, (k + 1) * q - .55) for k in range(6)], hs); [globe(w, k * q, 24.3) for k in range(1, 6)]; w.box(13., L, low, 21.4, 0, .1, G)
-            if not b.lod: w.text('WHOLE FOODS', 3. * q, 26.75, 1.05, .04, .2, 'mkgreen', 'DejaVu Sans', 'bold'); w.text('MARKET', 3. * q, 25.85, .55, .04, .2, 'mkgreen', 'DejaVu Sans', 'bold')
+            w.box(3.5 * q - 1.75, 3.5 * q + 1.75, 24.35, 25.0, .1, .2, 'mktrim', always=True)       # the sign as the user's own photograph shows it: two green lines, MARKET on a white bar
+            if not b.lod: w.text('WHOLE', 3.5 * q, 26.75, 1.15, .1, .26, 'mkgreen', 'DejaVu Sans', 'bold'); w.text('FOODS', 3.5 * q, 25.35, 1.15, .1, .26, 'mkgreen', 'DejaVu Sans', 'bold'); w.text('MARKET', 3.5 * q, 24.48, .4, .2, .23, 'mkgreen', 'DejaVu Sans', 'bold')
         elif n == (-1, 0) and L < 20:                                        # the north-west corner: two roller doors
             panels(w, [(.4, 8.6), (9.7, L - .3)], [Hole(u, 20.1, 5.2, 4.3, 0, .4, None, K, back='mkseam') for u in (L - 4.4, L - 10.6)] + [up(4.5), up(13.)])
         elif n == (-1, 0):                                                   # the lane beside the northern hall
@@ -280,7 +281,7 @@ def market(b):
     if not b.lod:
         for x in (ax0, ax0 + .6, ax1 - .6, ax1): [b.bar((x, y, az - .3), (x, y + .69, az + .3), .035, K, 3) for y in [20.4 + .69 * k for k in range(12)]]
         for z, d in ((az - .3, 'n'), (az + .3, 's')): v = b.wall((ax1, z), (ax0, z)) if d == 's' else b.wall((ax0, z), (ax1, z)); curved(v, 'TROLLEY SQUARE', v.L / 2, 20.6, lambda u: yb(min(max(u / v.L, 0), 1)) + .12, 1.5, .08, .22, 'bulbs', 'DejaVu Serif')
-mat('bulbs', (1., .86, .62), .5, 'none', 9.); kit.GLOW |= {'bulbs'}; mat('twcream', (.50, .475, .40), .55, 'none', 3., grime=.45); mat('twbronze', (.13, .062, .036), .6, 'none', 3.); mat('twroof', (.085, .09, .095), .7, 'slate', 2.); mat('twblack', (.028, .028, .030), .5, 'none', 3.); mat('tankglow', (.58, .50, .36), .5, 'none', 9.)
+mat('bulbs', (1., .86, .62), .5, 'none', 9.); kit.GLOW |= {'bulbs'}; mat('twgreen', (.05, .62, .22), .5, 'none', 9.); mat('twviolet', (.22, .16, .85), .5, 'none', 9.); kit.GLOW |= {'twgreen', 'twviolet'}; mat('twblue', (.0, .32, .60), .5, 'none', 9.); mat('twwhite', (.62, .62, .60), .5, 'none', 9.); mat('twcream', (.50, .475, .40), .55, 'none', 3., grime=.45); mat('twbronze', (.13, .062, .036), .6, 'none', 3.); mat('twroof', (.085, .09, .095), .7, 'slate', 2.); mat('twblack', (.028, .028, .030), .5, 'none', 3.); mat('tankglow', (.58, .50, .36), .5, 'none', 9.)
 def tower(b):
     """The water tower of 1908, since 1972 the weather beacon."""
     b.m = 'twblack'; b.small = .3; K, C = 'twblack', 'twcream'; cx, cz = -128.7, 744.1; lod = b.lod; b.floodf = lambda x, y, z, n: .5 if y > 40 else .1
@@ -295,12 +296,12 @@ def tower(b):
     b.lathe(cx, cz, bot + [(r, 50.6)], C, n); b.lathe(cx, cz, [(3.5, 50.45), (3.5, 50.62), (2.3, 52.1), (.95, 53.0), (.15, 53.5)], 'twroof', n)
     b.lathe(cx, cz, [(3.05, 42.9), (4.02, 42.9), (4.02, 43.08), (3.05, 43.08)], K, n)
     if not lod:
-        for a in range(n): t = a / n * 2 * math.pi; e = t + 2 * math.pi / n; b.bar(at(4., t, 43.1), at(4., t, 44.5), .03, K, 3); b.bar(at(4., t, 43.1), at(4., e, 44.5), .018, K, 3); b.bar(at(4., e, 43.1), at(4., t, 44.5), .018, K, 3); [b.bar(at(4., t, y), at(4., t + 2 * math.pi / n, y), .025, K, 3) for y in (43.8, 44.5)]
+        for a in range(n): t = a / n * 2 * math.pi; e = t + 2 * math.pi / n; b.bar(at(4., t, 43.1), at(4., t, 44.5), .03, K, 3); b.bar(at(4.02, t, 43.1), at(4.02, e, 44.5), .022, 'twviolet', 3); b.bar(at(4.02, e, 43.1), at(4.02, t, 44.5), .022, 'twviolet', 3); [b.bar(at(4., t, y), at(4., t + 2 * math.pi / n, y), .025, K, 3) for y in (43.8, 44.5)]
         for y in (44.6, 46.3, 48.0, 49.6): b.lathe(cx, cz, [(r + .02, y), (r + .05, y + .05), (r + .02, y + .1)], 'twcream', n)      # iron hoops
-        for a in range(22): t = a / 22 * 2 * math.pi; q = [at(3.62, t, 49.9)] + [at(.12 + 3.5 * math.cos(k / 6 * math.pi / 2), t, 50.4 + 3.9 * math.sin(k / 6 * math.pi / 2)) for k in range(7)]; [b.bar(p, e, .028, K, 3) for p, e in zip(q, q[1:])]
+        for a in range(22): t = a / 22 * 2 * math.pi; q = [at(3.62, t, 49.9)] + [at(.12 + 3.5 * math.cos(k / 6 * math.pi / 2), t, 50.4 + 3.9 * math.sin(k / 6 * math.pi / 2)) for k in range(7)]; [b.bar(p, e, .03, 'twgreen', 3) for p, e in zip(q, q[1:])]; g = [at((r + .04) * math.sin(k / 4 * math.pi / 2), t, 43.1 - 2.24 * math.cos(k / 4 * math.pi / 2)) for k in range(1, 5)]; [b.bar(p, e, .025, 'twgreen', 3) for p, e in zip(g, g[1:])]
         [b.bar(at(3.62, k / 22 * 2 * math.pi, 50.4), at(3.62, (k + 1) / 22 * 2 * math.pi, 50.4), .03, K, 3) for k in range(22)]
         curl = [(.08, 55.7), (.22, 56.8), (.62, 57.3), (1.05, 57.1), (1.22, 56.5), (1.0, 55.95), (.68, 55.95), (.6, 56.3), (.8, 56.45)]
-        for t in (0, math.pi / 2, math.pi, 1.5 * math.pi): P = [at(d, t, y) for d, y in curl]; [b.bar(p, e, .035, K, 3) for p, e in zip(P, P[1:])]
+        for t in (0, math.pi / 2, math.pi, 1.5 * math.pi): P = [at(d, t, y) for d, y in curl]; [b.bar(p, e, .04, 'twviolet', 3) for p, e in zip(P, P[1:])]
         for i in range(4):                                                   # smaller scrolls where the legs meet the gallery
             p = leg(i, 42.); t = math.atan2(p[2] - cz, p[0] - cx); P = [at(3.5 + .75 * (d - .08), t, 42.6 - .75 * (y - 55.7)) for d, y in curl]; [b.bar(p, e, .035, K, 3) for p, e in zip(P, P[1:])]
     b.bar((cx, 54., cz), (cx, 59.4, cz), .06 if not lod else .1, K, 4)
@@ -319,12 +320,15 @@ def tower(b):
             if k % 2 == 0: b.bar(at(1.85, a, y), at(1.85, a, y + 1.05), .02, K, 3)
     for z, d in ((739.3, 'n'), (749.0, 's')):
         b.box(cx, 29.2, z, 8., 3.7, .3, K, bottom=True); b.bar((cx - 2.8, 30., z), (cx - 2.8, 30., cz), .08, K, 4); b.bar((cx + 2.8, 30., z), (cx + 2.8, 30., cz), .08, K, 4)
+    # the board on the south side as in the user's photograph of 24 December (its small logo and web address stay out)
+    v = b.side(cx - 4., 748., cx + 4., 749.15, 's'); v.box(.08, v.L - .08, 29.28, 32.82, 0, .06, 'twblue', always=True)
+    if not lod: v.text('Irresistible flavors.', 3.55, 31.35, .62, .06, .07, 'twwhite', 'Arial', 'bold', simp=.03); v.text('Fast delivery.', 2.62, 30.4, .62, .06, .07, 'twwhite', 'Arial', 'bold', simp=.03)
 def tank(b, cx, cz, r, face, txt, y, h, w):
     """Letters bent round the tank; face: the middle direction."""
     k = len(b.P); v = b.wall((1000., 0.), (1000., 10.)) ; v.text(txt, 5., 0, h, 0., .14, 'twbronze', 'DejaVu Serif', 'bold')
     P = b.P[k:]; org = v.p(5., 0, 0); q = [((p[0] - org[0]) * v.t[0] + (p[2] - org[2]) * v.t[1], p[1], (p[0] - org[0]) * v.n[0] + (p[2] - org[2]) * v.n[1]) for p in P]; s = min(1., w / (max(c[0] for c in q) - min(c[0] for c in q)))
     for i, (u, e, o) in enumerate(q): a = face - u * s / r; b.P[k + i] = (cx + (r + o) * math.cos(a), y + e, cz + (r + o) * math.sin(a))
-mat('smwall', (.43, .40, .345), .88, 'plaster', 3., grime=.3); mat('smtrim', (.33, .32, .30), .85, 'concrete', 3., grime=.3); mat('smroof', (.28, .31, .285), .65, 'metal', 3., grime=.3); mat('smpale', (.50, .51, .49), .55, 'metal', 2.4, grime=.3); mat('smmesh', (.045, .048, .05), .8, 'none', 3.); mat('fuel', (.62, .585, .50), .6, 'none', 3., grime=.25); mat('smred', (.72, .02, .025), .5, 'none', 3.); mat('fuelblock', (.52, .51, .48), .9, 'concrete', 2., course=.2, block=.4, joint=.012, js=.3)
+mat('smwall', (.43, .40, .345), .88, 'plaster', 3., grime=.3); mat('smtrim', (.33, .32, .30), .85, 'concrete', 3., grime=.3); mat('smpick', (.03, .16, .52), .5, 'none', 3.); mat('smgreen', (.012, .10, .06), .5, 'none', 3.); mat('smroof', (.28, .31, .285), .65, 'metal', 3., grime=.3); mat('smpale', (.50, .51, .49), .55, 'metal', 2.4, grime=.3); mat('smmesh', (.045, .048, .05), .8, 'none', 3.); mat('fuel', (.62, .585, .50), .6, 'none', 3., grime=.25); mat('smred', (.72, .02, .025), .5, 'none', 3.); mat('fuelblock', (.52, .51, .48), .9, 'concrete', 2., course=.2, block=.4, joint=.012, js=.3)
 mat('pyl', lin('#cfcbbb'), .75, 'none', 3., grime=.3); mat('pylcap', lin('#b7bdac'), .7, 'none', 3., grime=.3); mat('pylred', lin('#8e2a2c'), .6, 'none', 3., grime=.2); mat('pylink', lin('#4a4a46'), .6, 'none', 3.)
 def pylon(b):
     """The sign on 400 South. Place and height from the lidar (7.5 m over its ground), looks and lettering from 5Q2tDlBEVRY 516.5 to 517 s, east face; the west face is taken to be the same. The white lines on the red strip could not be read and stay out."""
@@ -337,7 +341,7 @@ def pylon(b):
     for d in 'ew':
         w = b.side(x0, z0, x1, z1, d); u = w.L / 2; w.text("Smith's", u, 26.35, .50, 0, .03, 'pylink', 'DejaVu Serif'); w.text('Marketplace', u, 25.62, .33, 0, .03, 'pylink', 'DejaVu Serif'); w.text('The Family Center', u, 27.5, .24, e, e + .02, 'pylink', 'DejaVu Serif', 'normal'); w.box(u - 1.2, u + 1.2, 27.38, 27.41, e, e + .015, 'pylink')
 mat('smbrick', lin('#7a5b4e'), .88, 'brick', 1.2, grime=.2); mat('smdark', lin('#5c4238'), .88, 'brick', 1.2, grime=.2); mat('smbase', lin('#8d8a83'), .92, 'concrete', 2.4, course=.2, block=.4, joint=.012, js=.3, grime=.35); mat('smpanel', (.43, .40, .345), .85, 'plaster', 3., course=3.3, block=6.1, joint=.035, js=.35, grime=.3)
-mat('smcope', lin('#4e5256'), .5, 'none', 3.); mat('smlilac', lin('#b9b2c6'), .5, 'none', 3.); mat('smgrey', lin('#54505c'), .5, 'none', 3.); mat('smfood', (.30, .17, .07), .7, 'none', 3.); mat('smfood2', (.10, .15, .05), .7, 'none', 3.); mat('smdeck', lin('#918e87'), .88, 'concrete', 3., grime=.4); mat('smstone', lin('#77706a'), .92, 'concrete', 2., course=.25, block=.45, joint=.015, js=.4, grime=.4)
+mat('smhedge', (.040, .068, .022), .95, 'plaster', .6, var=.5); mat('smfloor', lin('#6f6d69'), .9, 'concrete', 4., grime=.6); mat('smarch', (.52, .56, .58), .35, 'none', 3.); mat('smcope', lin('#4e5256'), .5, 'none', 3.); mat('smlilac', lin('#b9b2c6'), .5, 'none', 3.); mat('smgrey', lin('#54505c'), .5, 'none', 3.); mat('smfood', (.30, .17, .07), .7, 'none', 3.); mat('smfood2', (.10, .15, .05), .7, 'none', 3.); mat('smdeck', lin('#918e87'), .88, 'concrete', 3., grime=.4); mat('smstone', lin('#77706a'), .92, 'concrete', 2., course=.25, block=.45, joint=.015, js=.4, grime=.4)
 def west(b, H, low):
     """The west entrance as a news picture of June 2019 shows it (KSL.com 46572708, picture 7): a stepped brick front of three bays."""
     w = b.side(-485.4, 534., -479.2, 558.5, 'w'); z = lambda v: v - 534.; B = 'smbrick'; o = .16; c = 546.4
@@ -378,14 +382,83 @@ def south(b, H, low):
     for d in 'nsew':
         v = b.side(-415.5, 587., -405.3, 596.5, d); v.face(0, v.L, low, H(10.1), .04, B)
         if d == 's': v.box(3.3, 6.5, 19.9, 24.2, .04, .12, 'white', always=True); b.lod or v.box(0, v.L, low, 16.2, .04, .1, 'smbase')
+    # the south-west tower and the southern third of the west wall: from the user's own photograph (24 December), taken on 500 South looking north-east
+    for d in 'nsew':
+        v = b.side(-479.9, 587., -470., 596.5, d); v.face(0, v.L, low, H(10.1), .04, B); b.lod or (v.box(0, v.L, low, 16.45, .04, .16, 'smbase'), v.box(0, v.L, 17.75, 18.1, .04, .1, 'smstone'))
+        if d == 's': v.box(v.L - 4.6, v.L - 1.3, 20.9, 24.1, .04, .12, 'white', always=True); v.box(1.6, 5.6, 19.0, 20.5, .04, .14, 'smpick', always=True); b.lod or (v.text('This way to', 3.1, 20.12, .2, .14, .16, 'white', 'DejaVu Sans', 'bold'), v.text('PICK UP', 3.15, 19.53, .44, .14, .16, 'white', 'DejaVu Sans', 'bold'), v.text('your groceries', 3.1, 19.17, .2, .14, .16, 'white', 'DejaVu Sans', 'bold'), [v.poly([(q, 19.25), (q + .22, 19.25), (q + .58, 19.75), (q + .22, 20.25), (q, 20.25), (q + .36, 19.75)], .15, 'white') for q in (4.5, 4.95)])
+        if d == 'w': v.box(v.L / 2 - 1.35, v.L / 2 + 1.35, 20.7, 24.1, .04, .12, 'white', always=True); b.lod or (v.poly([(v.L / 2 + 1.05 * math.cos(k * math.pi / 12), 22.6 + 1.05 * math.sin(k * math.pi / 12)) for k in range(24)], .15, 'smgreen'), v.poly([(v.L / 2 + .8 * math.cos(k * math.pi / 12), 22.6 + .8 * math.sin(k * math.pi / 12)) for k in range(24)], .17, 'white'), v.poly([(v.L / 2 + .62 * math.cos(k * math.pi / 12), 22.6 + .62 * math.sin(k * math.pi / 12)) for k in range(24)], .19, 'smgreen'))
+    w = b.side(-479.3, 492., -405.3, 592.5, 'w'); Z = lambda z: z - 492.; P = (565.5, 580.2); v0, v1, e, t = 18.15, 19.1, 19.55, 21.2; o = .22
+    top = [(Z(587.), v0)]
+    for p in P[::-1]: top += [(Z(p) + 5., v0), (Z(p) + 5., v1), (Z(p) + 4., v1), (Z(p) + 4., e), (Z(p), t), (Z(p) - 4., e), (Z(p) - 4., v1), (Z(p) - 5., v1), (Z(p) - 5., v0)]
+    top.append((Z(558.5), v0)); w.poly([(Z(558.5), low), (Z(587.), low)] + top, o, B); w.edge(top, 0, o, B, closed=False)
+    if not b.lod: w.box(Z(558.5), Z(587.), low, 16.2, o, o + .06, 'smbase'); w.box(Z(558.5), Z(587.), 17.35, 17.7, o, o + .05, 'smstone'); [w.box(Z(p) - .27, Z(p) + .27, 19.35, 20.2, o, o + .06, 'smtrim') for p in P]; [w.box(Z(p) - 2.6, Z(p) + 2.6, low, 17.2, o + .06, o + .1, 'smpanel') for p in P]
+def east(b, H, low):
+    """The east entrance and the wall north of it, from the user's own photograph (24 December), taken from the car park looking south-west: a gabled brick block with the sign and sliding doors, a pair of doors in its north side,
+    then low brick stepping up to gables under the cream panels. North of the first gable the pattern is repeated (estimate); the wall south of the block is not in the picture and stays plain."""
+    B = 'smbrick'; g = 21.4; x0, z0, x1, z1 = -409., 528.3, -399.3, 543.5; G = dict(depth=.12, fw=.06, frame=(.62, .62, .60), glass=(.10, .13, .14), mirror=.25, room=1, lit=.6, blinds=0); dark = {**G, 'glass': (.05, .03, .03), 'lit': .15}
+    def cut(w, ring, hs, o=0.):
+        w.poly(ring, o, B, [h.ring(4) for h in hs])
+        for h in hs: q = h.ring(4); w.edge(q, o - h.depth, o, B, True, .72); w.poly(q, o - h.depth, 'dark', pat=h.pane, uv0=(h.x - h.w / 2, h.y))
+    def hole(u, y, w, h, px, py, k): return Hole(u, y, w, h, 0, .16, Pat(w, h, px=px, py=py, **k))
+    w = b.side(x0, z0, x1, z1, 'e'); L = w.L; e, r = H(10.2), H(12.4); hs = [hole(L - 5.6, g + .02, 9.2, 3.05, 7, 2, G)]; cut(w, [(0, low), (L, low), (L, e), (L / 2, r), (0, e)], hs)
+    n = b.side(x0, z0, x1, z1, 'n'); hn = [hole(3.35, g + .02, 2.95, 3.0, 3, 2, dark)]; cut(n, [(0, low), (n.L, low), (n.L, e), (0, e)], hn); s = b.side(x0, z0, x1, z1, 's'); s.face(0, s.L, low, e, 0, B)
+    w.box(L / 2 - .55, L / 2 + .55, e - .2, e + 1.25, 0, .05, 'white', always=True)
+    for v, us in ((w, ((0, L - 10.2), (L - 1., L))), (n, ((0, 1.87), (4.83, n.L))), (s, ((0, s.L),))):
+        v.box(0, v.L, g + 3.1, g + 3.85, 0, .06, 'smstone', always=True)
+        if not b.lod: [(v.box(p, q, low, g + .85, 0, .1, 'smbase'), v.box(p, q, g + .85, g + .97, 0, .16, 'smstone')) for p, q in us if q > p]; v.box(0, v.L, e - .12, e, 0, .08, 'smcope')
+    if not b.lod:
+        w.words([("Smith's", g + 4.9, .72, 'smred', 'DejaVu Serif', 'bold'), ('Marketplace', g + 4.75, 1.05, 'smlilac', 'DejaVu Serif', 'bold')], L / 2, .4, 0, .2, 12.)
+        w.box(L - 5.4, L - 1.4, g + 2.25, g + 2.42, -.12, .05, 'smcope'); w.box(L - 1.35, L - 1.05, g, g + 3., -.1, .03, 'smcope')
+        for v, us in ((w, (3.2, 6.4)), (n, (3.35,))):
+            for u in us: v.box(u - .16, u + .16, g + 3.95, g + 4.3, .05, .42, 'dark'); v.box(u - .12, u + .12, g + 3.93, g + 3.95, .1, .38, 'lampglow')
+        n.box(3.32, 3.38, g + .02, g + 2.1, -.14, -.08, 'smcope'); [n.box(3.35 + k * .16 - .02, 3.35 + k * .16 + .02, g + .85, g + 1.25, -.1, -.02, 'smcope') for k in (-1, 1)]
+    # the wall north of it, from the block to the corner tower
+    w = b.side(-479.3, 492., -405.3, 592.5, 'e'); Z = lambda z: 592.5 - z; o = .22; a, c = Z(528.3), Z(498.5); lo, st, ga, tp = g + 3.55, g + 4.55, g + 4.95, g + 6.1; top = [(c, lo)]; gb = [Z(518.9), Z(504.6)]
+    for m in gb[::-1]: top += [(m + 6., lo), (m + 6., st), (m + 4.5, st), (m + 4.5, ga), (m, tp), (m - 4.5, ga), (m - 4.5, st), (m - 6., st), (m - 6., lo)]
+    top.append((a, lo)); w.poly([(a, low), (c, low)] + top, o, B); w.edge(top, 0, o, B, closed=False)
+    for (u, v), (p, q) in zip(top, top[1:]):
+        if abs(p - u) > .05: w.quad([(u, v, o + .1), (p, q, o + .1), (p, q + .1, o + .1), (u, v + .1, o + .1)][::-1], w.N(), 'smcope'); w.quad([(u, v + .1, 0), (p, q + .1, 0), (p, q + .1, o + .1), (u, v + .1, o + .1)], (0, 1, 0), 'smcope')
+    for m in gb: w.box(m - 3.6, m + 3.6, g - .6, g + 2.6, o - .02, o + .02, 'smpanel', always=True)
+    if b.lod: return
+    ed = [a] + [v for m in gb for v in (m - 3.6, m + 3.6)] + [c]
+    for p, q in zip(ed[::2], ed[1::2]): w.box(p, q, low, g + .85, o, o + .1, 'smbase'); w.box(p, q, g + .85, g + .97, o, o + .16, 'smstone')
+    for m in gb: w.box(m - 6., m + 6., g + 2.62, g + 3.4, o, o + .06, 'smstone'); w.box(m - .02, m + .02, g - .6, g + 2.6, o + .02, o + .03, 'smtrim'); w.box(m - 3.6, m + 3.6, g + 1.3, g + 1.34, o + .02, o + .03, 'smtrim'); w.box(m - .27, m + .27, ga - .1, ga + .5, o, o + .05, 'smtrim')
+    w.box(a + 1.6, a + 2.2, H(9.4) - .95, H(9.4) - .55, 0, .06, 'smstone')
+def inside(b, low, ceil):
+    """The storey under the deck, open to the south (the ground there is levelled by tools/city/deck_floor.py): inner walls, two rows of columns, beams, lamps. How it looks inside is an estimate; nobody has shown it."""
+    x0, x1, z0, z1 = -546.2, -491.2, 459.2, 527.; C = 'smdeck'; g = 15.77; b.top([(x0 - 5.2, 455.1), (x1 + 3., 455.1), (x1 + 3., z1), (x0 - 5.2, z1)], ceil, C, down=True)
+    b.top([(x0 - .1, z0 - .1), (x1 + .1, z0 - .1), (x1 + .1, 522.4), (x0 - .1, 522.4)], g + .03, 'smfloor')
+    for (p, q) in (((x0, z0), (x0, z1)), ((x1, z0), (x0, z0)), ((x1, z1), (x1, z0))):
+        w = b.wall(q, p); n = w.N(); m = (-520. - (p[0] + q[0]) / 2, 495. - (p[1] + q[1]) / 2); w = w if n[0] * m[0] + n[2] * m[1] > 0 else b.wall(p, q); w.face(0, w.L, low, ceil, 0, C, ao=.8); b.lod or w.box(0, w.L, g, g + .9, 0, .03, 'smstone')
+    for a, c in ((x0 - 5.1, x0 + .1), (x1 - .1, x1 + 3.)): b.box((a + c) / 2, low, z1 - .55, c - a, ceil - low, .4, C)
+    for z in (509.5, 491.5, 473.5):
+        for k in range(1, 9): x = -551.4 + 63.2 / 9 * k; b.box(x, low, z, .6, ceil - low, .6, C)
+        if not b.lod: b.box((x0 + x1) / 2, ceil - .5, z, x1 - x0, .5, .45, C, bottom=True)
+    if b.lod: return
+    for z in (518., 500.5, 482.5, 465.):
+        for k in range(1, 8): b.box(-551.4 + 63.2 / 9 * (k + .5), ceil - .16, z, 1.5, .1, .3, 'lampglow', bottom=True)
+    for za, zc in ((521.6, 526.4), (504.6, 509.4), (509.6, 514.4), (486.6, 491.4), (491.6, 496.4), (468.6, 473.4), (473.6, 478.4)):
+        for k in range(15 if za > 520 else 19): x = -545.4 + 2.65 * k; b.quad([(x - .05, g + .045, za), (x + .05, g + .045, za), (x + .05, g + .045, zc), (x - .05, g + .045, zc)], (0, 1, 0), 'white')
 def deck(b, low):
     """The parking deck on 500 East: the west side from youtu.be/neFMPqrmjnw (61.5 to 63.4 s), levels from the lidar; the other sides, unseen, are plain concrete."""
     x0, x1, z0, z1 = -551.4, -488.2, 455.1, 527.; xs, zs = (x0, -515., x1), (z0, 490., z1); Y = {(0, 0): 20.5, (1, 0): 20.6, (2, 0): 20.5, (0, 1): 20.9, (1, 1): 21.15, (2, 1): 21.3, (0, 2): 20.5, (1, 2): 20.65, (2, 2): 20.75}; C, D = 'smdeck', 'smstone'
     for i in range(2):
         for j in range(2): q = [(xs[i], Y[i, j], zs[j]), (xs[i + 1], Y[i + 1, j], zs[j]), (xs[i + 1], Y[i + 1, j + 1], zs[j + 1]), (xs[i], Y[i, j + 1], zs[j + 1])]; b.quad(q, (0, 1, 0), C, None, [(p[0] - x0, p[2] - z0) for p in q])
-    for d in 'nse':
+    for d in 'ne':
         w = b.side(x0, z0, x1, z1, d); w.face(0, w.L, low, 21. if d != 'e' else 20.7, 0, C)
         if d != 'e': w.box(0, w.L, 20.4, 21., -.25, 0, C)
+    # the south side and what stands on top, from the user's own picture out of an aeroplane (24 December): tall openings between pale piers, a steel rail along the edge; the rows of bays lie as in the aerial photo
+    w = b.side(x0, z0, x1, z1, 's'); L = w.L; n = 9; f = L / n; w.box(0, L, 19.5, 21., -.25, 0, C, always=True); w.box(0, 7 * f, low, 16.35, -.25, .04, C, always=True); inside(b, low, 19.5)
+    [w.box(max(0, k * f - .75), min(L, k * f + .75), low, 21.02, -.5, .12, C, always=True) for k in range(n + 1)]; b.lod or rail(b, [w.p(.2, 21., -.12), w.p(L - .2, 21., -.12)], 1.02, .3, 'steel')
+    def yd(x, z):
+        i, j = int(x > xs[1]), int(z > zs[1]); u, v = (x - xs[i]) / (xs[i + 1] - xs[i]), (z - zs[j]) / (zs[j + 1] - zs[j]); return (Y[i, j] * (1 - u) + Y[i + 1, j] * u) * (1 - v) + (Y[i, j + 1] * (1 - u) + Y[i + 1, j + 1] * u) * v
+    if not b.lod:
+        def line(xa, za, xc, zc, h_=.05): b.quad([(p, yd(p, q) + .03, q) for p, q in ((xa - h_, za), (xc + h_, za), (xc + h_, zc), (xa - h_, zc))], (0, 1, 0), 'white')
+        for za, zc in ((521.5, 526.6), (504.4, 509.5), (509.6, 514.7), (486.4, 491.5), (491.6, 496.7), (468.4, 473.5), (473.6, 478.7), (455.6, 460.7)): [line(-546.4 + 2.65 * k, za, -546.4 + 2.65 * k, zc) for k in range(20)]
+        for za in (509.55, 491.55, 473.55):
+            for k in range(6): b.quad([(p, yd(p, q) + .03, q) for p, q in ((-546.4 + 8.4 * k, za - .05), (-538. + 8.4 * k, za - .05), (-538. + 8.4 * k, za + .05), (-546.4 + 8.4 * k, za + .05))], (0, 1, 0), 'white')
+        for x in (-537., -505.):
+            for z in (473.55, 509.55): y = yd(x, z); b.box(x, y, z, .6, .75, .6, C); b.bar((x, y + .75, z), (x, y + 7., z), .08, 'dark', 6); b.box(x, y + 7., z, 1.7, .16, .45, 'dark', bottom=True)
     w = b.side(x0, z0, x1, z1, 'w'); L = w.L; n = 12; f = L / n
     top = lambda u: 20.95 + .4 * (1 - abs(u - 35.) / 37.)
     w.face(0, L, low, 20., -5., 'dark'); w.quad([(0, 19.6, -5.), (L, 19.6, -5.), (L, 19.6, 0), (0, 19.6, 0)], (0, -1, 0), C)
@@ -406,25 +479,37 @@ def smiths(b):
         for f in sides: w = b.side(a, c, d, e, f); w.face(0, w.L, low, H(rim), 0, m); w.box(0, w.L, H(rim) - .28, H(rim), 0, .1, T)
         Q = rect(a, c, d, e); b.parapet(Q, H(top), rim - top, .3, T)
         if roof: b.top(Q, H(top), roof)
-    for f in 'ws': w = b.side(x0, z0, x1, z1, f); w.face(0, w.L, low, H(9.4), .01, 'smpanel')
-    west(b, H, low); south(b, H, low); deck(b, low)
+    for f in 'wse': w = b.side(x0, z0, x1, z1, f); w.face(0 if f != 'e' else 592.5 - 528.3, w.L, low, H(9.4), .01, 'smpanel')
+    west(b, H, low); south(b, H, low); east(b, H, low); deck(b, low)
     block(x0, z0, x1, z1, 8.65, 9.65, roof=None); block(-476.8, 482., -424., 492.1, 7.55, 8.35)
     block(-485.4, 534., -479.2, 558.5, 8.8, 9.75); block(-421., 482., -408., 488.2, 5.4, 5.75); block(-424.5, 483., -419., 491., 5.5, 5.85); block(-405.4, 558.5, -399., 564.5, 5.7, 6.05)
-    def shed(a, c, d, e, eave, ridge, ow=.5):                                       # the gabled entrance blocks, ridge from west to east
-        for f in 'ns': w = b.side(a, c, d, e, f); w.face(0, w.L, low, H(eave), 0, W); w.box(0, w.L, H(eave) - .5, H(eave), 0, .12, T)
-        for f in 'ew':
+    def shed(a, c, d, e, eave, ridge, ow=.5, walls=True):                                       # the gabled entrance blocks, ridge from west to east
+        for f in 'ns' if walls else '': w = b.side(a, c, d, e, f); w.face(0, w.L, low, H(eave), 0, W); w.box(0, w.L, H(eave) - .5, H(eave), 0, .12, T)
+        for f in 'ew' if walls else 'w':
             w = b.side(a, c, d, e, f); w.poly([(0, low), (w.L, low), (w.L, H(eave)), (w.L / 2, H(ridge)), (0, H(eave))], 0, W)
         m = (c + e) / 2; o = .5
         for z, n in ((c, -1), (e, 1)): l = math.hypot(z - m, ridge - eave); z2 = z + n * o; y2 = H(eave) - o * (ridge - eave) / abs(z - m); b.quad([(a - ow, H(ridge) + .1, m), (d + o, H(ridge) + .1, m), (d + o, y2 + .1, z2), (a - ow, y2 + .1, z2)], (0, abs(z - m) / l, n * (ridge - eave) / l), R); b.quad([(a - ow, y2 - .15, z2), (d + o, y2 - .15, z2), (d + o, y2 + .1, z2), (a - ow, y2 + .1, z2)], (0, 0, n), T); b.quad([(a - ow, H(ridge) - .15, m), (d + o, H(ridge) - .15, m), (d + o, y2 - .15, z2), (a - ow, y2 - .15, z2)], (0, -1, 0), T)
         for x, n in ((a - ow, -1), (d + o, 1)):
             for z, k in ((c, -1), (e, 1)): z2 = z + k * o; y2 = H(eave) - o * (ridge - eave) / abs(z - m); b.quad([(x, H(ridge) - .15, m), (x, H(ridge) + .1, m), (x, y2 + .1, z2), (x, y2 - .15, z2)], (n, 0, 0), T)
-    shed(-485.4, 493., -474., 504., 10.8, 12.6); shed(-485.4, 541., -474., 552., 10.8, 12.7, -.3); shed(-409., 528.3, -399.3, 543.5, 10.2, 12.4)
-    for a, c, d, e, eave, top in ((-417., 488., -406., 498.5, 10.4, 11.95), (-479., 587., -470., 596.5, 10.5, 11.5), (-415.5, 587., -405.3, 596.5, 10.6, 11.65), (-485.5, 522., -480., 528., 6.95, 7.75)):
-        for f in 'nsew': w = b.side(a, c, d, e, f); w.face(0, w.L, low, H(eave), 0, W); w.box(0, w.L, H(eave) - .5, H(eave) + .02, 0, .3, T)
+    # the way in from the deck: a brick gable with a grey oval over the doors, a low brick arch round a cream field south of it, the small brick lift tower at the corner (the user's picture)
+    shed(-485.4, 493., -474., 504., 10.8, 12.6, walls=False); w = b.side(-485.4, 493., -474., 504., 'w'); L = w.L; B = 'smbrick'; w.poly([(0, low), (L, low), (L, H(10.8)), (L / 2, H(12.6)), (0, H(10.8))], 0, B); [v.face(0, v.L, low, H(10.8), 0, B) for v in (b.side(-485.4, 493., -474., 504., d) for d in 'ns')]
+    w.face(1.6, L - 1.6, 21.25, 24.6, .05, 'dark', Pat(L - 3.2, 3.35, px=6, py=2, depth=.1, fw=.07, frame=(.62, .62, .60), glass=(.16, .20, .22), mirror=.25, room=1, lit=.5, blinds=0)); w.box(0, L, 24.7, 25.25, 0, .08, 'smstone', always=True); w.poly([(L / 2 + 2.5 * math.cos(math.pi * k / 10), 27.1 + .95 * math.sin(math.pi * k / 10)) for k in range(20)], .06, 'smlilac')
+    if not b.lod: w.poly([(L / 2 + 2.3 * math.cos(math.pi * k / 10), 27.1 + .78 * math.sin(math.pi * k / 10)) for k in range(20)], .07, 'smgrey'); w.words([("Smith's", 27.0, .5, 'smred', 'DejaVu Serif', 'bold'), ('Marketplace', 26.98, .42, 'smlilac', 'DejaVu Serif', 'bold')], L / 2, .2, .07, .12, 4.)
+    w = b.side(-479.3, 492., -405.3, 592.5, 'w'); Z = lambda z: z - 492.; a, c = Z(505.), Z(521.6); m = (a + c) / 2; g = 20.6; arc = [(m + 5.4 * math.cos(math.pi * k / 8), g + 3.7 + 1.35 * math.sin(math.pi * k / 8)) for k in range(9)]; ring = [(a, g), (c, g), (c, g + 3.3), (m + 5.4, g + 3.3)] + arc + [(m - 5.4, g + 3.3), (a, g + 3.3)]; w.poly(ring, .22, B); w.edge(ring[2:], 0, .22, B, closed=False); w.box(m - 4.1, m + 4.1, g + .5, g + 3.3, .2, .26, 'smpanel', always=True)
+    shed(-485.4, 541., -474., 552., 10.8, 12.7, -.3); shed(-409., 528.3, -399.3, 543.5, 10.2, 12.4, walls=False)
+    for a, c, d, e, eave, top in ((-417., 488., -406., 498.5, 10.4, 11.95), (-479.9, 587., -470., 596.5, 10.5, 11.5), (-415.5, 587., -405.3, 596.5, 10.6, 11.65), (-485.5, 522., -480., 528., 6.95, 7.75)):
+        lift = a == -485.5; [(w.face(0, w.L, low, H(eave), 0, 'smbrick' if lift else W), w.box(0, w.L, H(eave) - .5, H(eave) + .02, 0, .3, 'smcope' if lift else T)) for w in (b.side(a, c, d, e, f) for f in 'nsew')]
+        if lift: [(w.box(0, w.L, 20.75, 21.05, 0, .08, 'smstone', always=True), w.face(w.L / 2 - 1.3, w.L / 2 + 1.3, 21.9, 24.2, .04, 'dark', Pat(2.6, 2.3, px=2, py=2, depth=.1, fw=.06, frame=(.62, .62, .60), glass=(.3, .36, .4), mirror=.3))) for w in (b.side(a, c, d, e, f) for f in 'ws')]
         o = .3; q = [(a - o, H(eave), c - o), (d + o, H(eave), c - o), (d + o, H(eave), e + o), (a - o, H(eave), e + o)]; p = ((a + d) / 2, H(top), (c + e) / 2)
         for i in range(4):
             u, v = q[i], q[(i + 1) % 4]; n = [0, 0, 0]; n[0] = (u[0] + v[0]) / 2 - p[0]; n[2] = (u[2] + v[2]) / 2 - p[2]; l = math.hypot(n[0], n[2]); s = (top - eave) / l; b.tri([p, u, v], (n[0] / l * s, 1., n[2] / l * s), R)
     for x, z, a, d, h, y in UNITS: b.box(x, H(y - .2), z, a, h + .2, d, 'machine')
+    # the shelter for the trolleys, long north-south, and the clipped hedge along the pavement of 500 East (the user's picture; both stand in the lidar)
+    zx = -533.6; gy = 15.05; A_ = [(zx + 1.45 * math.cos(math.pi * k / 6), gy + 1.95 + .62 * math.sin(math.pi * k / 6)) for k in range(7)]
+    for (xa, ya), (xc, yc) in zip(A_, A_[1:]): n_ = (-(yc - ya), xc - xa); n_ = n_ if n_[1] > 0 else (-n_[0], -n_[1]); q = [(xa, ya, 572.6), (xc, yc, 572.6), (xc, yc, 581.8), (xa, ya, 581.8)]; b.quad(q, (n_[0], n_[1], 0), 'smarch'); b.quad([(p, y_ - .03, z_) for p, y_, z_ in q[::-1]], (n_[0] * .5, n_[1], 0), 'smarch')
+    for s_ in (-1, 1): b.box(zx + s_ * 1.45, gy, 577.2, .1, .7, 9.2, 'smred'); b.lod or [b.bar((zx + s_ * 1.45, gy - .1, z), (zx + s_ * 1.45, gy + 1.97, z), .045, 'steel', 5) for z in (572.7, 575.7, 578.7, 581.7)]
+    hy = lambda z: 14.75 - (z - 585.) * .02
+    for k in range(9): za, zc = 562.6 + k * 4.95, 562.6 + (k + 1) * 4.95; b.box(-551.1, hy((za + zc) / 2) - .3, (za + zc) / 2, 1.15, 1.25, zc - za, 'smhedge', 'smhedge')
     # the garden shop: a double pale metal roof on dark posts, dark mesh between them
     x0, x1, z0, z1 = -477., -440., 464.5, 482.; E = [(464.5, 6.9), (469., 8.8), (473.2, 6.95), (477.5, 8.8), (482., 7.2)]
     for (za, ya), (zb, yb) in zip(E, E[1:]): l = math.hypot(zb - za, yb - ya); b.quad([(x0 - .4, H(ya), za), (x1 + .4, H(ya), za), (x1 + .4, H(yb), zb), (x0 - .4, H(yb), zb)], (0, (zb - za) / l, -(yb - ya) / l), 'smpale', None, [(0, 0), (x1 - x0, 0), (x1 - x0, l), (0, l)])

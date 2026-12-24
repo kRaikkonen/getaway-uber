@@ -1,0 +1,64 @@
+{
+ "id": "chargerpd",
+ "name": "Dodge Charger SRT Police",
+ "file": "Dodge_Charger_SRT_Police.glb",
+ "scale": 1.808413,
+ "length": 5.268,
+ "wheelbase": 3.052,
+ "pivots": {
+  "FL": [
+   -0.8691,
+   0.3638,
+   -1.526
+  ],
+  "FR": [
+   0.8691,
+   0.3638,
+   -1.526
+  ],
+  "RL": [
+   -0.8691,
+   0.3638,
+   1.526
+  ],
+  "RR": [
+   0.8691,
+   0.3638,
+   1.526
+  ]
+ },
+ "radius": {
+  "F": 0.3638,
+  "R": 0.3638
+ },
+ "tyre_width": {
+  "F": 0.265,
+  "R": 0.265
+ },
+ "box": [
+  [
+   -1.0624,
+   0.0706,
+   -2.6032
+  ],
+  [
+   1.0672,
+   1.7502,
+   2.6651
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.6,
+  2.06
+ ],
+ "title": "DODGE CHARGER SRT (POLICE)",
+ "author": "temich (https://sketchfab.com/temich_)",
+ "licence": "CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)",
+ "source": "https://sketchfab.com/3d-models/dodge-charger-srt-police-c6d52512e32d42abb89466ced4d56c1d",
+ "warnings": [
+  "the paint has a picture with many colours: kept as livery; the game cannot recolour it (config: paint / rules by colour)",
+  "no recolourable paint",
+  "guessed: SKIN_01 -> trim (0.61 m2), Material.004 -> glossy (0.27 m2)"
+ ]
+}

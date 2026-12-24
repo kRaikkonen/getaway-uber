@@ -14,7 +14,7 @@ import { PICTURE, packPoints, packUv, points, propUv } from './pack';
 
 const f: any = float, v2: any = vec2, v3: any = vec3, tx: any = texture, sel: any = select, night: any = U.night;
 /** What a prop's surface is. */
-export const C = { paint: 0, metal: 1, lamp: 2, neon: 3, sign: 4, glass: 5, wood: 6, concrete: 7, red: 8, amber: 9, green: 10, brick: 11, sheet: 12, blink: 13, room: 14, hazard: 15, mesh: 16, leafy: 17, name: 18, bars: 19, bush: 20 };
+export const C = { paint: 0, metal: 1, lamp: 2, neon: 3, sign: 4, glass: 5, wood: 6, concrete: 7, red: 8, amber: 9, green: 10, brick: 11, sheet: 12, blink: 13, room: 14, hazard: 15, mesh: 16, leafy: 17, name: 18, bars: 19, bush: 20, /** beds, laid out by where they are: bark, lawn, river stones */ bark: 21, lawn: 22, stones: 23 };
 type V = [number, number, number];
 
 /** Build with a colour and a surface; `id` is free (the kind, or how far out on a signal's arm). */
@@ -55,21 +55,21 @@ export const signUv = (k: number): number[] => { const e = 0.003; if (k >= 64) r
 
 /** how far out on a signal's arm the street's name hangs: the id of its plate, which a signal without a name (iB.w -1) does not show */
 const NAME_AT = 0.26;
-export interface PropOptions { /** instances: iA (x, y, z, heading), iB (four numbers). kind: iB.x picks the part whose id it is; arm: id runs out along the arm of iB.x metres */ inst?: 'kind' | 'arm'; position?: any; normal?: any; /** for Prop.still() */ still?: boolean }
+export interface PropOptions { /** instances: iA (x, y, z, heading), iB (four numbers). kind: iB.x picks the part whose id it is; arm: id runs out along the arm of iB.x metres */ inst?: 'kind' | 'arm'; position?: any; normal?: any; /** for Prop.still() */ still?: boolean; /** everything about a corner given by who asks (src/city/lots.ts takes it from a storage buffer) */ src?: { position: any; normal: any; code: any; col: any; uv: any } }
 export function propMaterial(T: Tiles, o: PropOptions = {}) {
   const m = new THREE.MeshStandardNodeMaterial(); m.side = THREE.DoubleSide; m.shadowSide = THREE.DoubleSide;
-  const n4: any = attribute('normal', 'vec4'), col4: any = attribute('pcol', 'vec4'), pid: any = o.still ? v2(0, n4.w.mul(127)) : attribute('pid', 'vec2'), iA: any = o.inst ? attribute('iA', 'vec4') : null, iB: any = o.inst ? attribute('iB', 'vec4') : null, n0: any = n4.xyz;
+  const n4: any = o.src ? null : attribute('normal', 'vec4'), col4: any = o.src ? o.src.col : attribute('pcol', 'vec4'), pid: any = o.src ? v2(0, o.src.code) : o.still ? v2(0, n4.w.mul(127)) : attribute('pid', 'vec2'), iA: any = o.inst ? attribute('iA', 'vec4') : null, iB: any = o.inst ? attribute('iB', 'vec4') : null, n0: any = o.src ? o.src.normal : n4.xyz;
   const turn = (p: any): any => { const c: any = cos(iA.w), s: any = sin(iA.w); return v3(p.x.mul(c).sub(p.z.mul(s)), p.y, p.x.mul(s).add(p.z.mul(c))); };
-  let wn: any = o.normal ?? n0; if (o.position) m.positionNode = o.position; else if (o.still) m.positionNode = points();
+  let wn: any = o.normal ?? n0; if (o.src) m.positionNode = o.src.position; else if (o.position) m.positionNode = o.position; else if (o.still) m.positionNode = points();
   if (o.inst) {
     const p: any = attribute('position', 'vec3'); wn = turn(n0);
     m.positionNode = o.inst === 'kind' ? turn(p).mul(sel(abs(pid.x.sub(iB.x)).lessThan(0.5), f(1), f(0))).add(iA.xyz) : turn(v3(p.x.sub(pid.x.sub(sel(pid.x.greaterThan(1.5), f(2), f(0))).mul(iB.x)), p.y, p.z).mul(sel(pid.x.greaterThan(1.5).and(abs(iB.x).lessThan(13)).or(abs(pid.x.sub(NAME_AT)).lessThan(0.005).and(iB.w.lessThan(-0.5))), f(0), f(1)))).add(iA.xyz);   // from 2 on: only on a long arm; the name's plate: only with a name
   }
-  const N: any = varying(wn, 'pN'), uv: any = varying(o.still ? propUv('puv', col4.w).mul(sel(abs(pid.y.sub(C.sign)).lessThan(0.5), f(1 / PICTURE), f(1))) : attribute('puv', 'vec3'), 'pUv'), code: any = flat(pid.y, 'pCode'), nameR: any = o.inst ? flat((textureLoad as any)(T.rects, ivec2(int(max(o.inst === 'arm' ? iB.w : sel(attribute('puv', 'vec3').z.greaterThan(0.5), iB.w, iB.z), 0)), 0)), 'pName') : null, c0: any = varying(col4.xyz, 'pCol'), B: any = iB ? flat(iB, 'pB') : null;
+  const N: any = varying(wn, 'pN'), uv: any = varying(o.src ? o.src.uv : o.still ? propUv('puv', col4.w).mul(sel(abs(pid.y.sub(C.sign)).lessThan(0.5), f(1 / PICTURE), f(1))) : attribute('puv', 'vec3'), 'pUv'), code: any = flat(pid.y, 'pCode'), nameR: any = o.inst ? flat((textureLoad as any)(T.rects, ivec2(int(max(o.inst === 'arm' ? iB.w : sel(attribute('puv', 'vec3').z.greaterThan(0.5), iB.w, iB.z), 0)), 0)), 'pName') : null, c0: any = varying(col4.xyz, 'pCol'), B: any = iB ? flat(iB, 'pB') : null;
   const OUT: any = { rough: f(0.7).toVar('pRough'), metal: f(0).toVar('pMetal'), glow: v3(0).toVar('pGlow') };
   m.colorNode = Fn(() => {
     const k: any = code.add(0.5).floor().toVar(), is = (a: number): any => abs(k.sub(a)).lessThan(0.5), col: any = c0.mul(c0).toVar(), rough: any = f(0.62).toVar(), metal: any = f(0).toVar(), glow: any = v3(0).toVar(), P: any = positionWorld;
-    const q: any = uv.xy, dx: any = dFdx(q), dy: any = dFdy(q), layer: any = sel(is(C.wood), f(L.wood), sel(is(C.concrete), f(L.concrete), sel(is(C.brick), f(L.brick), sel(is(C.sheet), f(L.metal), f(L.plaster))))).toVar(), sc: any = sel(is(C.wood), f(0.55), sel(is(C.brick), f(0.476), sel(is(C.concrete), f(0.3), f(0.5)))).toVar();
+    const bed: any = k.greaterThan(20.5), q: any = (o.src ? sel(bed, P.xz, uv.xy) : uv.xy).toVar(), dx: any = dFdx(q), dy: any = dFdy(q), layer: any = sel(bed, sel(is(C.bark), f(L.litter), sel(is(C.lawn), f(L.grass), f(L.gravel))), sel(is(C.wood), f(L.wood), sel(is(C.concrete), f(L.concrete), sel(is(C.brick), f(L.brick), sel(is(C.sheet), f(L.metal), f(L.plaster)))))).toVar(), sc: any = sel(is(C.wood), f(0.55), sel(is(C.brick), f(0.476), sel(is(C.concrete), f(0.3), f(0.5)))).toVar();
     const rel: any = T.rel(q.mul(sc), layer, dx.mul(sc), dy.mul(sc)).toVar(), dirt: any = tx(T.street, P.xz.add(P.y).div(5)).z.toVar(); col.mulAssign(mix(v3(1), rel, 0.85).mul(dirt.mul(0.4).add(0.8)));
     If(is(C.metal), () => { metal.assign(0.55); rough.assign(0.48); })
       .ElseIf(is(C.lamp), () => { const w: any = B ? mix(v3(1, 0.86, 0.68), v3(1, 0.94, 0.88), step(0.5, B.y)) : c0.mul(c0); glow.assign(w.mul(night).mul(9)); col.assign(v3(0.62, 0.6, 0.55)); rough.assign(0.25); })
@@ -89,7 +89,7 @@ export function propMaterial(T: Tiles, o: PropOptions = {}) {
         const w: any = max(length(dx), length(dy)).mul(9.1).toVar(), on: any = step(abs(fract(q.x.mul(9.1)).sub(0.5)), w.mul(0.35).add(0.075)), veil: any = fract(fract(dot(screenCoordinate.xy, v2(0.06711056, 0.00583715))).mul(52.9829189));
         If(sel(w.greaterThan(0.4), f(0.2), on).lessThan(sel(w.greaterThan(0.4), veil, f(0.5))), () => { Discard(); }); metal.assign(0.3); rough.assign(0.5);
       })
-      .ElseIf(is(C.leafy), () => { rough.assign(0.9); })
+      .ElseIf(is(C.leafy).or(bed), () => { rough.assign(0.9); })
       .ElseIf(is(C.bush), () => {                                                // clipped leaves: light and dark spots, even far off
         const w: any = max(length(dx), length(dy)).mul(26).toVar(), n: any = noise2(P.xz.add(P.y.mul(0.73)).mul(26)).mul(0.6).add(noise2(P.zx.sub(P.y.mul(1.31)).mul(61)).mul(0.4)); rough.assign(0.9); col.mulAssign(mix(n.mul(n).mul(2.6).add(0.25), f(1), smoothstep(0.4, 1.4, w)));
       });
@@ -147,7 +147,8 @@ export function signalProp(): Prop {
 }
 export function smallProp(): Prop {
   const p = new Prop();
-  p.id = 0; p.set(C.paint, 0.42, 0.22, 0.02).pole(0, 0, 0, 0.17, 0.15, 0.1, 8, true).pole(0, 0.1, 0, 0.11, 0.11, 0.5, 8).pole(0, 0.58, 0, 0.14, 0.03, 0.2, 8, true); for (const [x, z] of [[-0.17, 0], [0.17, 0], [0, -0.18]]) p.at(x, 0.38, z, 0.055, 0.055, 0.11);
+  p.id = 0; p.set(C.paint, 0.72, 0.32, 0.018).pole(0, 0, 0, 0.17, 0.15, 0.1, 8, true).pole(0, 0.1, 0, 0.11, 0.11, 0.5, 8); p.set(C.paint, 0.018, 0.09, 0.045).pole(0, 0.58, 0, 0.14, 0.03, 0.2, 8, true); p.set(C.paint, 0.72, 0.32, 0.018);   // the city's hydrants: yellow, the bonnet green (the user's photograph at Trolley Square)
+  for (const [x, z] of [[-0.17, 0], [0.17, 0], [0, -0.18]]) p.at(x, 0.38, z, 0.055, 0.055, 0.11);
   p.id = 1; p.set(C.metal, 0.05, 0.065, 0.055).pole(0, 0, 0, 0.26, 0.3, 0.85, 10).pole(0, 0.85, 0, 0.32, 0.17, 0.16, 10, true);
   p.id = 2; for (const x of [-0.78, 0.78]) { p.set(C.paint, 0.02).at(x, 0, 0, 0.03, 0.26, 0.42); p.at(x, 0.42, 0.24, 0.03, 0.03, 0.42); } p.set(C.wood, 0.2, 0.12, 0.06); for (const z of [-0.2, -0.05, 0.1]) p.at(0, 0.42, z, 0.92, 0.06, 0.04); for (const y of [0.58, 0.74]) p.at(0, y, 0.26, 0.92, 0.02, 0.11);
   p.id = 3; p.set(C.metal, 0.35); for (const x of [-0.45, 0.45]) p.rod([x, 0, -0.35], [x, 0.85, -0.35], 0.028, 5).rod([x, 0.85, -0.35], [x, 0.85, 0.35], 0.028, 5).rod([x, 0.85, 0.35], [x, 0, 0.35], 0.028, 5);

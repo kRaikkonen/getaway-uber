@@ -19,10 +19,10 @@ export interface Cop {
 }
 export interface PoliceSetup { heat: number; skill: number; count: number; max: number; roadblock: number; bust: number; sight: number; /** stars per second of chase, up to growTo */ grow: number; growTo: number; /** cools slower */ cool: number; /** what the hunted car can do, m/s and m/s²: the garage at the station keeps up with it */ rival?: { top: number; accel: number } }
 export interface Quarry { car: ArcadeCar; carrying: boolean }
-const KINDS: Record<CopKind, { model: CarBody['model']; paint: number; hl: number; hw: number; hh: number; mass: number; top: number; accel: number; grip: number; durability: number }> = {
-  cop: { model: 's4', paint: 0x15171b, hl: 2.22, hw: 0.88, hh: 0.6, mass: 1750, top: 50, accel: 7, grip: 0.98, durability: 115 },
-  interceptor: { model: 'wrx', paint: 0x15171b, hl: 2.27, hw: 0.89, hh: 0.6, mass: 1680, top: 61, accel: 9, grip: 1.1, durability: 135 },
-  suv: { model: 's4', paint: 0x0d0f12, hl: 2.59, hw: 1, hh: 0.9, mass: 2850, top: 53, accel: 7.6, grip: 1, durability: 260 },
+const KINDS: Record<CopKind, { /** taken in turn */ models: CarBody['model'][]; paint: number; hl: number; hw: number; hh: number; mass: number; top: number; accel: number; grip: number; durability: number }> = {
+  cop: { models: ['crownvic', 'chargerpd', 's4', 'explorerpd'], paint: 0x15171b, hl: 2.22, hw: 0.88, hh: 0.6, mass: 1750, top: 50, accel: 7, grip: 0.98, durability: 115 },
+  interceptor: { models: ['wrx', 'chargerpd', 'r8', 'm5', 'gtr_pro'], paint: 0x15171b, hl: 2.27, hw: 0.89, hh: 0.6, mass: 1680, top: 61, accel: 9, grip: 1.1, durability: 135 },
+  suv: { models: ['tahoepd', 'explorerpd'], paint: 0x0d0f12, hl: 2.59, hw: 1, hh: 0.9, mass: 2850, top: 53, accel: 7.6, grip: 1, durability: 260 },
 };
 /** their share of the hunted car's speed and pull, before the tier's skill */
 const MATCH: Record<CopKind, number> = { cop: 0.96, interceptor: 1.1, suv: 0.98 };
@@ -143,7 +143,7 @@ export class Police {
     const w = this.w, k = KINDS[kind]; let c = this.pool.pop();
     if (!c) { const car = new ArcadeCar(); car.id = w.nextId++; c = { car, drv: new Driver(car, w), kind, mode: 'patrol', sees: false, eyeT: 0, routeT: 0, gx: 0, gz: 0, goal: false, strike: 0, push: 0, side: 1, blind: 0, mark: null, markT: 0, block: null, dead: 0, dist: 0, slot: 0, age: 0 }; }
     const R = this.cfg.rival, m = MATCH[kind], fast = R ? Math.max(k.top, R.top * m) : k.top, pull = R ? Math.max(k.accel, R.accel * m) : k.accel;
-    c.car.setup({ role: kind, livery: 'police', ...k, top: fast * this.cfg.skill, accel: pull }); c.car.headlights = true; c.kind = kind; c.mode = 'patrol'; c.sees = c.goal = false; c.eyeT = w.rng.next() * 0.16; c.routeT = 0; c.strike = w.rng.range(0, 1.5); c.push = c.blind = c.dead = c.age = 0; c.mark = null; c.block = null; c.dist = 200; c.side = w.rng.next() < 0.5 ? -1 : 1;
+    c.car.setup({ role: kind, livery: 'police', ...k, model: k.models[c.car.id % k.models.length], top: fast * this.cfg.skill, accel: pull }); c.car.headlights = true; c.kind = kind; c.mode = 'patrol'; c.sees = c.goal = false; c.eyeT = w.rng.next() * 0.16; c.routeT = 0; c.strike = w.rng.range(0, 1.5); c.push = c.blind = c.dead = c.age = 0; c.mark = null; c.block = null; c.dist = 200; c.side = w.rng.next() < 0.5 ? -1 : 1;
     c.drv.skill = kind === 'interceptor' ? 0.95 * this.cfg.skill : 0.82 * this.cfg.skill; return c;
   }
   /** Out of sight, on a street, by preference where the player is heading. */

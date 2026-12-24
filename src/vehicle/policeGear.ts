@@ -9,7 +9,7 @@ const BLACK: C3 = [0.012, 0.012, 0.013], STEEL: C3 = [0.35, 0.35, 0.36], RED: C3
 export interface Flasher { x: number; y: number; z: number; cell: number }
 export interface Gear { mesh: Mesh; flashers: Flasher[] }
 
-class Build {
+export class Build {
   p: number[] = []; n: number[] = []; c: number[] = []; a: number[] = []; i: number[] = [];
   constructor(private q: number) {}
   v(x: number, y: number, z: number, nx: number, ny: number, nz: number, c: C3, metal: number, rough: number, kind: number, ao = 1) {
@@ -40,7 +40,7 @@ class Build {
 
 /** q: the quantisation of the mesh it is joined to. far: a handful of boxes for the distance. roofAt: height of the roof over the bar. */
 export function policeGear(model: string, info: CarInfo, q: number, roofY: number, opts: { bar: boolean; push: boolean; far?: boolean }): Gear {
-  const b = new Build(q), fit = FIT[model], fl: Flasher[] = [], front = info.box[0][2], suv = model === 'suv';
+  const b = new Build(q), fit = FIT[model], fl: Flasher[] = [], front = info.box[0][2], suv = model === 'explorerpd' || model === 'tahoepd';
   if (opts.bar) {
     const w = 2 * fit.roofW + 0.16, d = 0.27, h = 0.056, y = roofY + 0.062, z = fit.roof[0] + 0.42, n = opts.far ? 4 : 10, cw = (w - 0.05) / n;
     b.box(0, y - 0.024, z, w, 0.02, d, BLACK, 0, 0.5, 0.007); b.box(0, y + 0.036, z, w - 0.012, 0.014, d - 0.012, [0.004, 0.004, 0.005], 0, 0.05, 0.006);     // tray and smoked lid

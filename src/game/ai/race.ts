@@ -28,7 +28,7 @@ export function courseOf(w: World, b: BossRow): number[] {
   const c = b.at.map(([x, z]) => snap(w, x, z, 120));
   if (c.every((n) => n >= 0) && c.every((n, i) => i === 0 || n !== c[i - 1])) return c;
   // another city: a loop round its middle, longer for the better drivers
-  const q = w.city.bounds, cx = (q.x0 + q.x1) / 2, cz = (q.z0 + q.z1) / 2, k = [0, 0.8, 0.68, 0.56, 0.42][b.n], rx = ((q.x1 - q.x0) / 2) * k, rz = ((q.z1 - q.z0) / 2) * k, out: number[] = [];
+  const q = w.city.bounds, cx = (q.x0 + q.x1) / 2, cz = (q.z0 + q.z1) / 2, k = [0, 0.8, 0.74, 0.68, 0.56, 0.49, 0.42][b.n], rx = ((q.x1 - q.x0) / 2) * k, rz = ((q.z1 - q.z0) / 2) * k, out: number[] = [];
   for (const [x, z] of [[-1, 1], [-1, -1], [0, -1], [1, -1], [1, 1], [0, 1], [-1, 1]]) { const n = snap(w, cx + x * rx, cz + z * rz, 400); if (n >= 0 && n !== out[out.length - 1]) out.push(n); }
   return out;
 }
@@ -61,7 +61,7 @@ export class Race {
     while (i < q.n && p.n < p.de.length) p.de[p.n++] = q.de[i++]; p.endS = q.endS;
   }
   /** The same way for the player, as points for the map, the arrows and the words on the screen. */
-  readonly guide: RaceWay = { pts: new Float32Array(600), n: 0, step: 10, at: 0, turn: 0, leg: 0, then: 0, rev: 0 }; private after = -1; private ways: Path | null = null; private mine: Path | null = null;
+  readonly guide: RaceWay = { pts: new Float32Array(1200), n: 0, step: 10, at: 0, turn: 0, leg: 0, then: 0, rev: 0 }; private after = -1; private ways: Path | null = null; private mine: Path | null = null;
   show(P: { pos: V3; heading: number; speed: number }, next: number) {
     const G = this.guide, p = (this.mine ??= new Path(this.w.net)), c = this.checkpoints[next], max = G.pts.length / 2; if (!c) return;
     this.way(p, { pos: P.pos, fx: Math.sin(P.heading), fz: -Math.cos(P.heading), u: P.speed }, next); if (!p.n) return;

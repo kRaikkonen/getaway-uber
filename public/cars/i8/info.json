@@ -1,0 +1,62 @@
+{
+ "id": "i8",
+ "name": "2015 BMW i8",
+ "file": "BMW_i8_2015.glb",
+ "scale": 100.01847,
+ "length": 4.689,
+ "wheelbase": 2.8005,
+ "pivots": {
+  "FL": [
+   -0.8237,
+   0.3508,
+   -1.4003
+  ],
+  "FR": [
+   0.8237,
+   0.3508,
+   -1.4003
+  ],
+  "RL": [
+   -0.8228,
+   0.3523,
+   1.4003
+  ],
+  "RR": [
+   0.8228,
+   0.3523,
+   1.4003
+  ]
+ },
+ "radius": {
+  "F": 0.3508,
+  "R": 0.3523
+ },
+ "tyre_width": {
+  "F": 0.232,
+  "R": 0.255
+ },
+ "box": [
+  [
+   -1.1097,
+   0.1302,
+   -2.3601
+  ],
+  [
+   1.1097,
+   1.3011,
+   2.3289
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.48,
+  2.13
+ ],
+ "title": "2015 BMW i8",
+ "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2015-bmw-i8-16a133ad9a0644e6a6ed834fdab962e8",
+ "warnings": [
+  "guessed: bBMW_i8Elite_2017Coloured_Material1 -> trim (6.95 m2), blue -> chrome (0.25 m2), bBMW_i8Elite_2017Coloured_Material1 -> chrome (0.05 m2)"
+ ]
+}

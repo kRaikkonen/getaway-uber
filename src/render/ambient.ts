@@ -6,20 +6,21 @@ import * as THREE from 'three/webgpu';
 import { Fn, If, Loop, abs, clamp, cos, cross, dot, float, fract, length, max, min, mix, normalize, screenCoordinate, screenUV, sin, smoothstep, sqrt, texture, uniform, vec2, vec3, vec4 } from 'three/tsl';
 import { by } from '../core/quality';
 
-const f: any = float, v2: any = vec2, v3: any = vec3, v4: any = vec4, RADIUS = 1.8, REACH = 160, TAPS = by(8, 12);
+const f: any = float, v2: any = vec2, v3: any = vec3, v4: any = vec4, RADIUS = 1.8, REACH = 160, TAPS = by(8, 16);
 export const AO = typeof location === 'undefined' || new URLSearchParams(location.search).get('ao') !== '0';
 
 export class Ambient {
   readonly target = new THREE.RenderTarget(1, 1, { type: THREE.HalfFloatType, format: THREE.RGFormat, depthBuffer: false, generateMipmaps: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
   readonly strength = uniform(2.3); /** the sky's light the own car keeps from the ground under it; more of it when there is no sun shadow to stand on */ readonly carShade = uniform(0.45);
-  private size = uniform(new THREE.Vector2(1, 1)); private tan = uniform(new THREE.Vector2(1, 1));
+  private size = uniform(new THREE.Vector2(1, 1)); private full = uniform(new THREE.Vector2(1, 1)); private tan = uniform(new THREE.Vector2(1, 1));
   /** viewPos: view space position from screen uv and depth; depthAt: the frame's depth */
   constructor(private viewPos: (uv: any, d: any) => any, private depthAt: (uv: any) => any) {}
-  setSize(w: number, h: number) { const a = Math.max(1, w >> 1), b = Math.max(1, h >> 1); this.target.setSize(a, b); this.size.value.set(a, b); }
+  setSize(w: number, h: number) { const a = Math.max(1, w >> 1), b = Math.max(1, h >> 1); this.target.setSize(a, b); this.size.value.set(a, b); this.full.value.set(w, h); }
   setCamera(c: THREE.PerspectiveCamera) { const e = c.projectionMatrix.elements; this.tan.value.set(1 / e[0], 1 / e[5]); }
   /** Openness (1 = all of the sky's light arrives) and distance. */
   node(): any {
-    const at = (uv: any): any => this.viewPos(uv, this.depthAt(uv)), T: any = this.tan;
+    // (each point from the middle of its own texel: a half texel beside it lifts a flat street out of its plane, in stripes)
+    const at = (uv: any): any => { const q: any = uv.mul(this.full).floor().add(0.5).div(this.full).toVar(); return this.viewPos(q, this.depthAt(q)); }, T: any = this.tan;
     return Fn(() => {
       const uv: any = screenUV, P: any = at(uv).toVar(), z: any = P.z.negate().toVar(), res: any = v4(1, min(z, 60000), 0, 1).toVar();
       If(z.lessThan(REACH), () => {

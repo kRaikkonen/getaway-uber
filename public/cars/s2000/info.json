@@ -1,0 +1,62 @@
+{
+ "id": "s2000",
+ "name": "2001 Honda S2000",
+ "file": "Honda_S2000_2001.glb",
+ "scale": 99.85757,
+ "length": 4.135,
+ "wheelbase": 2.3926,
+ "pivots": {
+  "FL": [
+   -0.6864,
+   0.3246,
+   -1.1963
+  ],
+  "FR": [
+   0.6864,
+   0.3246,
+   -1.1963
+  ],
+  "RL": [
+   -0.7174,
+   0.3246,
+   1.1963
+  ],
+  "RR": [
+   0.7174,
+   0.3246,
+   1.1963
+  ]
+ },
+ "radius": {
+  "F": 0.3246,
+  "R": 0.3246
+ },
+ "tyre_width": {
+  "F": 0.254,
+  "R": 0.254
+ },
+ "box": [
+  [
+   -0.8807,
+   0.1179,
+   -2.0255
+  ],
+  [
+   0.8807,
+   1.3272,
+   2.1095
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -0.93,
+  1.4
+ ],
+ "title": "2001 Honda S2000",
+ "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2001-honda-s2000-f4db212b0ee24337bb6f3170fac1efd9",
+ "warnings": [
+  "guessed: hHonda_S2000TNR0_2001Coloured_Material1 -> trim (5.06 m2)"
+ ]
+}

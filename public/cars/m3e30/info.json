@@ -1,0 +1,60 @@
+{
+ "id": "m3e30",
+ "name": "BMW M3 (E30)",
+ "file": "BMW_M3_E30.glb",
+ "scale": 0.996321,
+ "length": 4.346,
+ "wheelbase": 2.5816,
+ "pivots": {
+  "FL": [
+   -0.6947,
+   0.3105,
+   -1.2908
+  ],
+  "FR": [
+   0.6947,
+   0.3105,
+   -1.2908
+  ],
+  "RL": [
+   -0.7068,
+   0.3105,
+   1.2908
+  ],
+  "RR": [
+   0.7068,
+   0.3105,
+   1.2908
+  ]
+ },
+ "radius": {
+  "F": 0.3105,
+  "R": 0.3105
+ },
+ "tyre_width": {
+  "F": 0.249,
+  "R": 0.253
+ },
+ "box": [
+  [
+   -0.8688,
+   0.1404,
+   -2.0598
+  ],
+  [
+   0.8688,
+   1.3466,
+   2.2862
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.29,
+  1.89
+ ],
+ "title": "[FREE] BMW M3 E30",
+ "author": "Martin Trafas (https://sketchfab.com/Bexxie)",
+ "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "source": "https://sketchfab.com/3d-models/free-bmw-m3-e30-ac3c7013434e403e8faff87948caf422",
+ "warnings": []
+}

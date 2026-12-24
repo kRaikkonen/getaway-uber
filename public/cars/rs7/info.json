@@ -1,0 +1,62 @@
+{
+ "id": "rs7",
+ "name": "2020 Audi RS7",
+ "file": "Audi_RS7_C8_2020.glb",
+ "scale": 99.966575,
+ "length": 5.009,
+ "wheelbase": 2.9296,
+ "pivots": {
+  "FL": [
+   -0.8229,
+   0.3639,
+   -1.4648
+  ],
+  "FR": [
+   0.8229,
+   0.3639,
+   -1.4648
+  ],
+  "RL": [
+   -0.8219,
+   0.3634,
+   1.4648
+  ],
+  "RR": [
+   0.8219,
+   0.3634,
+   1.4648
+  ]
+ },
+ "radius": {
+  "F": 0.3639,
+  "R": 0.3634
+ },
+ "tyre_width": {
+  "F": 0.299,
+  "R": 0.299
+ },
+ "box": [
+  [
+   -1.0609,
+   0.1552,
+   -2.4253
+  ],
+  [
+   1.0609,
+   1.4244,
+   2.5837
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.43,
+  2.27
+ ],
+ "title": "2020 Audi RS7 Sportback",
+ "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2020-audi-rs7-sportback-61dd9575a8c645558aa912042af0cfc1",
+ "warnings": [
+  "guessed: untitledAudi_RS7SportbackReward_2020Coloured_Material1 -> trim (2.46 m2), untitledAudi_RS7SportbackReward_2020TexturedA_Material1 -> trim (0.61 m2), untitledAudi_RS7SportbackReward_2020Textured2A_Material1 -> trim (0.59 m2)"
+ ]
+}

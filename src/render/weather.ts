@@ -33,18 +33,21 @@ export class Weather implements WeatherView {
   forced: { kind: WeatherKind; power: number } | null = null;
   private random = false; private timer = 0; private last: WeatherKind | '' = ''; private rng = new Rng(1); private night = false;
 
-  /** A run begins: the chosen weather stands at once. Random starts in rain (or snow), never in the same as the run before (the original's rule). */
+  /** A run begins: the chosen weather stands at once. Random is dry four times in five, as the city mostly is, and always after a run that ended in rain. */
   start(tier: TierId, setting: WeatherSetting, seed: number) {
     this.rng = new Rng(seed ^ 0x57ea7e4); this.night = tier !== 'day'; this.random = !this.forced && setting === 'random'; this.power = 1;
     let k: WeatherKind;
     if (this.forced) { k = this.forced.kind; this.power = this.forced.power; }
     else if (setting !== 'random') k = falls(setting) ? setting : 'clear';
-    else { const pool = (['light', 'heavy', 'snow'] as const).filter((x) => x !== this.last && falls(x)); k = this.rng.pick(pool); }
+    else k = this.last !== '' && this.last !== 'clear' || this.rng.next() < 0.8 ? 'clear' : this.shower();
     this.kind = this.last = k; this.timer = this.span(); this.snap();
     // the state of siege starts on streets still wet from the last rain
     if (k === 'clear' && tier === 'redalert') { this.wet = 0.5; this.water = 0.35; }
   }
-  private span() { return this.rng.range(75, 130); }
+  /** Which wet weather: two in three light rain. */
+  private shower(): WeatherKind { const pool = (['light', 'light', 'heavy', 'snow'] as const).filter((x) => falls(x)); return this.rng.pick(pool); }
+  /** Seconds until the weather may turn: a shower passes, dry weather lasts. */
+  private span() { return this.kind === 'clear' ? this.rng.range(240, 420) : this.rng.range(90, 150); }
   private get fall() { return this.kind === 'light' ? LIGHT : this.kind === 'heavy' ? 1 : 0; }
   private get drift() { return this.kind === 'snow' ? this.power : 0; }
   /** The values this weather comes to, at once. */
@@ -65,7 +68,7 @@ export class Weather implements WeatherView {
   }
   step(dt: number) {
     if (!(dt > 0)) return;
-    if (this.random && (this.timer -= dt) <= 0) { this.timer = this.span(); const p = this.rng.next() < 0.4 ? LIGHT : 1, k = this.rng.pick((['clear', 'light', 'heavy', 'snow'] as const).filter((x) => x !== this.kind && falls(x))); this.set(k, k === 'snow' ? p : 1); }
+    if (this.random && (this.timer -= dt) <= 0) { const p = this.rng.next() < 0.4 ? LIGHT : 1, k: WeatherKind = this.kind !== 'clear' || this.rng.next() < 0.8 ? 'clear' : this.shower(); this.set(k, k === 'snow' ? p : 1); this.timer = this.span(); }
     const ease = (v: number, t: number, s: number) => { const n = v + (t - v) * (1 - Math.exp((-dt * 4) / s)); return Math.abs(n - t) < 1e-3 ? t : n; };
     this.rain = ease(this.rain, this.fall, R.rain); this.flakes = ease(this.flakes, this.drift, R.flakes);
     this.cloud = to(this.cloud, this.sky(), dt / R.sky);

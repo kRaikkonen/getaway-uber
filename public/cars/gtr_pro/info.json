@@ -1,0 +1,63 @@
+{
+ "id": "gtr_pro",
+ "name": "2020 Mercedes-AMG GT R Pro",
+ "file": "Mercedes_AMG_GT_R_Pro_2020.glb",
+ "scale": 99.880167,
+ "length": 4.551,
+ "wheelbase": 2.6212,
+ "pivots": {
+  "FL": [
+   -0.8244,
+   0.3372,
+   -1.3106
+  ],
+  "FR": [
+   0.8244,
+   0.3372,
+   -1.3106
+  ],
+  "RL": [
+   -0.8194,
+   0.3507,
+   1.3106
+  ],
+  "RR": [
+   0.8194,
+   0.3507,
+   1.3106
+  ]
+ },
+ "radius": {
+  "F": 0.3372,
+  "R": 0.3507
+ },
+ "tyre_width": {
+  "F": 0.29,
+  "R": 0.343
+ },
+ "box": [
+  [
+   -1.0354,
+   0.1285,
+   -2.2387
+  ],
+  [
+   1.0354,
+   1.2947,
+   2.3123
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -0.97,
+  1.87
+ ],
+ "title": "2020 Mercedes-Benz AMG GT R PRO C190",
+ "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2020-mercedes-benz-amg-gt-r-pro-c190-4af98d54cffa473ead25cc0c0af72f06",
+ "warnings": [
+  "no material is called paint: took M_1MAT_AMG_GT_R_Pro_Base_01_043 (10.2 m2 seen)",
+  "guessed: M_1MAT_Details_MAT_743 -> trim (4.21 m2), M_1MAT_Details_EXT_396 -> chrome (0.09 m2), M_1MAT_Details_MAT_743 -> chrome (0.06 m2)"
+ ]
+}

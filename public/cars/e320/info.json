@@ -1,0 +1,63 @@
+{
+ "id": "e320",
+ "name": "2002 Mercedes-Benz E 320",
+ "file": "Mercedes_E320_W210_2002.glb",
+ "scale": 100.677344,
+ "length": 4.818,
+ "wheelbase": 2.841,
+ "pivots": {
+  "FL": [
+   -0.766,
+   0.3158,
+   -1.4205
+  ],
+  "FR": [
+   0.766,
+   0.3158,
+   -1.4205
+  ],
+  "RL": [
+   -0.766,
+   0.3158,
+   1.4205
+  ],
+  "RR": [
+   0.766,
+   0.3158,
+   1.4205
+  ]
+ },
+ "radius": {
+  "F": 0.3158,
+  "R": 0.3158
+ },
+ "tyre_width": {
+  "F": 0.204,
+  "R": 0.204
+ },
+ "box": [
+  [
+   -0.9957,
+   0.1622,
+   -2.2619
+  ],
+  [
+   0.9957,
+   1.4515,
+   2.5561
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.42,
+  2.14
+ ],
+ "title": "2002 Mercedes-Benz E320 W210 4Matic Sedan",
+ "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2002-mercedes-benz-e320-w210-4matic-sedan-5ddd3b440cf0496782948d765b8ef0c4",
+ "warnings": [
+  "no material is called paint: took mMAT_E320_W210_4matic_Sedan_2001_Metallic_Grey1 (13.1 m2 seen)",
+  "guessed: mMAT_Details_MAT1 -> trim (2.47 m2), mMAT_Details_MAT1 -> chrome (0.19 m2)"
+ ]
+}

@@ -161,20 +161,29 @@ def moda(b):
     n = b.side(xw0, zw, xe1, 700., 'n'); U = lambda x: xe1 - x
     # ---- east wing: a brick block three storeys high before the white wall, and a narrower part with brick for two storeys
     a, c = U(xm1), U(xm0); m = (a + c) / 2; n.face(0, U(xe0), tb2, t, 0, 'modawhite'); n.face(0, a, 0, tb2, 0, 'modawhite'); n.face(c, U(xe0), 0, tb2, .04, 'modabrick')
-    n.box(a, c, 0, tb, 0, .32, 'modabrick', 'modasoldier', bottom=False, always=True); strip(n, m, 2.5, 0, 3, .32); mwin(n, m, tb + .02, 2.25, 1.75)
-    for k in (1, 2): bond(n, a, m - 1.25, MF_(k) - .35, .32); bond(n, m + 1.25, c, MF_(k) - .35, .32)
+    n.box(a, c, 0, tb, 0, .32, 'modabrick', 'modasoldier', bottom=False, always=True); strip(n, m, 2.0, 0, 3, .32); mwin(n, m, tb + .02, 2.25, 1.75)
+    for k in (1, 2): bond(n, a, m - 1., MF_(k) - .35, .32); bond(n, m + 1., c, MF_(k) - .35, .32)
     n.box(a - .04, c + .04, tb - .14, tb + .03, .28, .36, 'modasoldier', bottom=False, always=False); n.box(a - .04, c + .04, tb, tb + .06, 0, .37, 'modasoldier', always=True); n.box(c, U(xe0) + .02, tb2, tb2 + .10, 0, .09, 'modasoldier', always=True); bond(n, c, U(xe0), MF_(1) - .35, .04)
     q = c + .75
-    for k in range(4): mwin(n, q, MF_(k) + .75, 1.05, 1.6, o=.06 if k < 2 else .02)
+    strip(n, q, 1.15, 0, 2, .04); [mwin(n, q, MF_(k) + .75, 1.2, 1.55) for k in (2, 3)]
     v0, v1, k0, k1 = MF_(2) + .75, MF_(3) + 1.95, c + 1.85, c + 3.35                       # the letting banner (its telephone number is left out)
     if not b.lod:
         n.box(k0, k1, v0, v1, .0, .03, 'modateal', always=True); T = Turned(n, (k0 + k1) / 2 + .02, (v0 + v1) / 2 + .55); T.text('LEASING', 0., 0., .42, .03, .045, 'modatrim', 'Bahnschrift')
         n.text('MODA', (k0 + k1) / 2, v0 + .42, .27, .03, .045, 'modacopper', 'Bahnschrift'); n.text('NEWHOUSE', (k0 + k1) / 2, v0 + .18, .13, .03, .045, 'modatrim', 'Bahnschrift')
     cheek(n, U(xe0), 0, tb2, zw - zc, .04, 1, 'modabrick'); cheek(n, U(xe0), tb2, t, zw - zc - 3., 0, 1, 'modawhite')
-    # ---- west wing: its half beside the entrance is seen, the rest is the same wall left plain
-    g, h = U(xw1), U(xw0); n.face(g, h, tb2, t, 0, 'modawhite'); n.face(g, h, 0, tb2, .04, 'modabrick'); n.box(g - .02, h, tb2, tb2 + .10, 0, .09, 'modasoldier', always=True); s = g + 1.35 + 1.25; strip(n, s, 2.5, 0, 2, .04)
-    for k in (2, 3): mwin(n, g + 1.35 + .62, MF_(k) + .75, 1.25, 1.6)
-    bond(n, g, s - 1.25, MF_(1) - .35, .04); bond(n, s + 1.25, h, MF_(1) - .35, .04); cheek(n, g, 0, tb2, zw - zc, .04, -1, 'modabrick'); cheek(n, g, tb2, t, zw - zc - 3., 0, -1, 'modawhite')
+    # ---- west wing, from the user's own panorama (24 December): two pairs of windows and an inset balcony on every floor, the middle pair a tall strip through the two brick storeys, a glazed door under the balconies
+    g, h = U(xw1), U(xw0); c1, c2, v0, W = g + 1.95, g + 5.25, g + 7.65, 1.95; v1 = v0 + W; D = 1.35
+    for u0, u1 in ((g, v0), (v1, h)): n.face(u0, u1, tb2, t, 0, 'modawhite'); n.face(u0, u1, 0, tb2, .04, 'modabrick'); n.box(u0 - .02 if u0 == g else u0, u1, tb2, tb2 + .10, 0, .09, 'modasoldier', always=True)
+    n.face(v0, v1, 0, MF_(1) - .28, .04, 'modabrick'); n.face(v0, v1, MF_(4) - .45, t, 0, 'modawhite')
+    for k in (2, 3): [mwin(n, u, MF_(k) + .75, 1.75, 1.6) for u in (c1, c2)]
+    [mwin(n, c1, MF_(k) + .7, 1.75, 1.7, o=.06) for k in (0, 1)]; strip(n, c2, 2.05, 0, 2, .04); mwin(n, (v0 + v1) / 2, MY - .3, 1.8, 2.6, 2, 2, .07, blinds=0., lit=.7)
+    bond(n, g, c2 - 1.03, MF_(1) - .35, .04); bond(n, c2 + 1.03, v0, MF_(1) - .35, .04)
+    for y0, y1, mm in ((MF_(1) - .28, tb2, 'modabrick'), (tb2, MF_(4) - .45, 'modawhite')): cheek(n, v0, y0, y1, -D, .04, 1, mm, [.55, .9, .9, .55]); cheek(n, v1, y0, y1, -D, .04, -1, mm, [.55, .9, .9, .55])
+    for k in (1, 2, 3):
+        y = MF_(k); n.face(v0, v1, y, min(y + MF, MF_(4) - .45), -D, 'modabrick' if k < 2 else 'modawhite', Pat(W, min(MF, MF_(4) - .45 - y), .3, W - .2, .05, 2.2, .08, 0, 2, 1, **{**MK, 'blinds': .4}), 1, 1, ao=.65); n.box(v0 - .05, v1 + .05, y - .28, y, 0, .12, 'modatrim', always=True); flat(n, v0, v1, y, -D, 0, 'slab', ao=.7); flat(n, v0, v1, y - .28, -D, 0, 'modatrim', True, .5)
+        if b.lod: n.face(v0, v1, y + .1, y + 1.05, .07, 'modarail'); continue
+        for a_, c_, o_ in ((y + .10, y + .97, .07), (y + 1.0, y + 1.06, .10)): n.box(v0 - .04, v1 + .04, a_, c_, o_ - .03, o_, 'modarail', always=True)
+    flat(n, v0, v1, MF_(4) - .45, -D, 0, 'modawhite', True, .5); cheek(n, g, 0, tb2, zw - zc, .04, -1, 'modabrick'); cheek(n, g, tb2, t, zw - zc - 3., 0, -1, 'modawhite')
     # ---- the middle, set back: brick for three storeys, a stack of balconies at each end
     r = b.side(xw1, zc, xe0, 700., 'n'); L = r.L; e, W = 1.05, 2.05; I = [(0, e), (L - e, L)]; M = (e + W, L - e - W)
     for u0, u1 in I + [M]: r.face(u0, u1, 0, tb, 0, 'modabrick'); r.face(u0, u1, tb, tc, 0, 'modawhite'); bond(r, u0, u1, tb - .28); r.box(u0, u1, tb, tb + .06, 0, .04, 'modasoldier', sides=False)
@@ -204,6 +213,9 @@ def moda(b):
     Q = [(xw0, zw), (xw1, zw), (xw1, zc), (xe0, zc), (xe0, zw), (xe1, zw), (xe1, 684.), (-432.1, 684.), (-432.1, 701.4), (-455., 701.4), (-455., 721.), (-464.7, 721.), (-464.7, 706.2), (-463.6, 706.2), (-463.6, 703.6), (-466.7, 703.6), (-466.7, 689.2), (-458.2, 689.2), (-458.2, 681.7), (-467., 681.7)]
     for i, (p, k) in enumerate(zip(Q, Q[1:] + Q[:1])):
         if i > 4: w = b.wall(p, k); w.face(0, w.L, 0, tc, 0, 'modawhite')
+        if i == len(Q) - 1:                                                             # to the west (the panorama): the brick goes round the corner for 7.5 m, three rows of small windows
+            L = w.L; Y = (lambda z: z) if w.a[1] < w.a[1] + 1 and abs(w.a[1] - zw) < .1 else (lambda z: L - z); e0, e1 = sorted((Y(0.), Y(7.5))); w.face(e0, e1, 0, tb2, .04, 'modabrick'); w.box(e0, e1, tb2, tb2 + .10, 0, .09, 'modasoldier', always=True)
+            for z, k, W_, H_, up, px in [(2., 3, .8, 1.6, .75, 1), (2., 2, .8, 1.6, .75, 1), (2., 1, .8, 1.6, .75, 1), (2., 0, 1.1, 2.3, .1, 1), (5.2, 1, .7, .9, 1.2, 1), (5.2, 0, .7, .9, 1.2, 1)] + [(11., k, 1.7, 1.6, .75, 2) for k in (1, 2, 3)] + [(17.8, k, .8, .9, 1.2, 1) for k in (0, 1, 2)]: mwin(w, Y(z), MF_(k) + up, W_, H_, px, 1, .06 if k < 2 and z < 7.5 else .02)
     b.top(Q, MR, 'roofwhite'); b.parapet(Q, MR, tc - MR, .3, 'modatrim')
     for x0, x1 in ((xe0, xe1), (xw0, xw1)):                                       # the raised parapets of the wings, with their cornice
         R = rect(x0, zw, x1, zc + 3.); b.parapet(R, MR, t - MR, .3, 'modawhite'); b.moulding(R, t, CORN, 'modatrim', edges=(0, 1, 3)) if not b.lod else b.moulding(R, t, [(0, -.3), (.34, -.3), (.34, 0), (0, 0)], 'modatrim', edges=(0, 1, 3)); w = b.side(x0, zw, x1, zc + 3., 's'); w.face(0, w.L, MR, t, 0, 'modawhite')
@@ -218,10 +230,7 @@ def moda(b):
         z0, z1, y1 = zt - 1.15, zt + 1.25, 1.10; b.extrude(rect(x0, z0, x1, z1), -.4, y1, 'modaconc', None)
         q = grow(rect(x0, z0, x1, z1), -.22); o = cw(rect(x0, z0, x1, z1))
         for i in range(4): j = (i + 1) % 4; b.quad([(o[i][0], y1, o[i][1]), (o[j][0], y1, o[j][1]), (q[j][0], y1, q[j][1]), (q[i][0], y1, q[i][1])], (0, 1, 0), 'modaconc')
-        X0, X1, Z0, Z1 = q[0][0], q[1][0], q[0][1], q[2][1]; b.extrude(rect(X0 + .05, Z0 + .05, X1 - .05, Z1 - .05), y1 - .1, y1 + .16, 'modahedge', 'modahedge'); k = max(2, round((X1 - X0) / .75))
-        for i in range(k):                                                         # rose bushes: loose low mounds with cream heads all over them
-            x = X0 + .5 + (X1 - X0 - 1.) * i / (k - 1) + .12 * math.sin(i * 5.1); z = (Z0 + Z1) / 2 + .42 * math.sin(i * 2.4); h = .36 + .13 * math.sin(i * 1.7); R0 = .52 + .10 * math.sin(i * 3.3); y2 = y1 + .10; b.lathe(x, z, [(R0, y2), (R0 * .86, y2 + h * .55), (R0 * .45, y2 + h * .92), (0, y2 + h)], 'modahedge', 7, a0=i, a1=i + 2 * math.pi)
-            for j in range(9): t2 = i * 1.9 + j * 2.4; g2 = .25 + .70 * ((j * .618 + i * .37) % 1); q2 = R0 * g2; yy = y2 + h * math.sqrt(max(0, 1 - g2 * g2)) - .03; b.lathe(x + q2 * math.cos(t2), z + q2 * math.sin(t2), [(.05, yy), (.085, yy + .05), (.05, yy + .10), (0, yy + .11)], 'modarose', 5)
+        X0, X1, Z0, Z1 = q[0][0], q[1][0], q[0][1], q[2][1]; b.extrude(rect(X0 + .05, Z0 + .05, X1 - .05, Z1 - .05), y1 - .1, y1 + .16, 'modahedge', 'modahedge')   # (the roses on it are real leaves: city/trolley_edge.py)
     for s in (-1, 1):
         x = ax + s * 1.32; b.bar((x, -.1, zt - 1.05), (x, .82, zt - 1.05), .02, 'steel'); b.bar((x, MY, zt + .25), (x, MY + .92, zt + .25), .02, 'steel'); b.bar((x, .82, zt - 1.05), (x, MY + .92, zt + .25), .02, 'steel')
 

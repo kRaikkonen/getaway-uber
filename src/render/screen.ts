@@ -90,18 +90,20 @@ export class Screen {
         const n: any = normalize(v3(g.x, 1, g.y).add(v3(wob.x, 0, wob.y)).add(this.rings(wp.xz).mul(near).mul(U.rain).mul(0.55)));
         const R: any = normalize(reflect(V, n)).toVar(), fres: any = pow(clamp(f(1).add(dot(V, n)), 0, 1), 5).mul(0.98).add(0.02);
         const vr: any = normalize((this.view as any).mul(v4(R, 0)).xyz).toVar(), o: any = vp.add(v3(0, 0, 0.02)).toVar();
-        const N = by(18, 36), hit: any = f(0).toVar(), huv: any = v2(0, 0).toVar(), t: any = f(0).toVar(), prev: any = f(0).toVar(), travelled: any = f(0).toVar(), j: any = ign(screenCoordinate.xy).toVar();
+        const rise: any = max(dot(R, n), 0.004), low: any = length(vp).mul(0.0022).add(0.035), N = by(18, 36), hit: any = f(0).toVar(), huv: any = v2(0, 0).toVar(), t: any = f(0).toVar(), prev: any = f(0).toVar(), was: any = f(-1).toVar(), travelled: any = f(0).toVar(), j: any = ign(screenCoordinate.xy).toVar();
         const at = (p: any): any => { const q: any = (this.proj as any).mul(v4(p, 1)); return v2(q.x.div(q.w).mul(0.5).add(0.5), f(0.5).sub(q.y.div(q.w).mul(0.5))); };
         Loop(N, ({ i }: any) => {
           prev.assign(t); const k: any = f(i).add(j).add(0.4).div(N); t.assign(k.mul(k).mul(k).mul(260).add(k.mul(6)));
           const p: any = o.add(vr.mul(t)).toVar(), q: any = at(p).toVar();
           If(p.z.greaterThan(-0.2).or(q.x.lessThan(0)).or(q.x.greaterThan(1)).or(q.y.lessThan(0)).or(q.y.greaterThan(1)), () => { Break(); });
-          const z: any = this.viewPos(q, this.depthAt(q)).z, gap: any = z.sub(p.z);
-          If(gap.greaterThan(0).and(gap.lessThan(t.sub(prev).mul(1.6).add(0.5))), () => {
+          const z: any = this.viewPos(q, this.depthAt(q)).z, gap: any = z.sub(p.z).toVar(); If(t.mul(rise).lessThan(low), () => { gap.assign(min(gap, 0)); });   // (still in the street's own skin: not a thing to be mirrored)
+          If(gap.greaterThan(0).and(was.lessThanEqual(0)), () => {   // the ray has gone behind something: where, and is it there or only behind an edge of it?
             const a: any = prev.toVar(), b: any = t.toVar();
             Loop(by(4, 6), () => { const m: any = a.add(b).mul(0.5), r: any = o.add(vr.mul(m)); const zz: any = this.viewPos(at(r), this.depthAt(at(r))).z; If(zz.greaterThan(r.z), () => { b.assign(m); }).Else(() => { a.assign(m); }); });
-            huv.assign(at(o.add(vr.mul(b)))); travelled.assign(b); hit.assign(1); Break();
+            const e: any = o.add(vr.mul(b)), left: any = this.viewPos(at(e), this.depthAt(at(e))).z.sub(e.z);
+            If(left.lessThan(b.mul(0.035).add(0.35)), () => { huv.assign(at(e)); travelled.assign(b); hit.assign(1); Break(); });
           });
+          was.assign(gap);
         });
         const above: any = f(1), Vs: any = F.skyVis(wp.xz, above), open: any = smoothstep(f(1).sub(Vs).mul(0.95).sub(0.2), f(1).sub(Vs).mul(0.95).add(0.2), R.y);
         const skyC: any = mix(F.flux(wp, above).mul(0.02), this.sky.colour(R), open), refl: any = skyC.toVar();

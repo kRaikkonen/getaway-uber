@@ -1,0 +1,62 @@
+{
+ "id": "r35",
+ "name": "2013 Nissan GT-R (R35)",
+ "file": "Nissan_GTR_R35_BlackEdition_2013.glb",
+ "scale": 99.751373,
+ "length": 4.67,
+ "wheelbase": 2.7754,
+ "pivots": {
+  "FL": [
+   -0.7956,
+   0.3551,
+   -1.3877
+  ],
+  "FR": [
+   0.7956,
+   0.3551,
+   -1.3877
+  ],
+  "RL": [
+   -0.7953,
+   0.3534,
+   1.3877
+  ],
+  "RR": [
+   0.7953,
+   0.3534,
+   1.3877
+  ]
+ },
+ "radius": {
+  "F": 0.3551,
+  "R": 0.3534
+ },
+ "tyre_width": {
+  "F": 0.254,
+  "R": 0.285
+ },
+ "box": [
+  [
+   -0.9975,
+   0.1228,
+   -2.3126
+  ],
+  [
+   0.9975,
+   1.3969,
+   2.3574
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.32,
+  1.78
+ ],
+ "title": "2013 Nissan GT-R Black Edition Coupe",
+ "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2013-nissan-gt-r-black-edition-coupe-60666625029a461b93d202fe9512a389",
+ "warnings": [
+  "guessed: internal -> trim (2.97 m2), metal -> glossy (0.90 m2)"
+ ]
+}

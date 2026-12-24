@@ -2,6 +2,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import zlib from 'node:zlib';
 import { CityData } from './cityQuery.ts';
 const dir = new URL('../../public/city/', import.meta.url);
+const masts: number[][] = JSON.parse(fs.readFileSync(new URL('scene.json', dir), 'utf8')).furn.masts;      // they stand between the tracks, where no lane runs
 const json = JSON.parse(fs.readFileSync(new URL('city.json', dir), 'utf8'));
 const raw = zlib.gunzipSync(fs.readFileSync(new URL('city.bin', dir)));
 const c = new CityData(json, raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength) as ArrayBuffer);
@@ -79,4 +80,40 @@ test('sight and speed', () => {
   const g = { y: 0, nx: 0, ny: 0, nz: 0, surface: 0 as any }, o = contacts(); const N = 20000, P = Array.from({ length: N }, () => [B.x0 + rnd() * (B.x1 - B.x0), B.z0 + rnd() * (B.z1 - B.z0)]);
   const time = (n: string, f: (x: number, z: number, i: number) => void) => { for (let i = 0; i < N; i++) f(P[i][0], P[i][1], i); let us = Infinity; for (let r = 0; r < 8; r++) { const t = performance.now(); for (let i = 0; i < N; i++) f(P[i][0], P[i][1], i); us = Math.min(us, (performance.now() - t) / N * 1000); }   /* the best of 8: other programs run beside */ console.log(n, us.toFixed(2), 'us'); assert.ok(us < 12, n); };
   time('ground', (x, z) => c.ground(x, z, 0, g)); time('collide', (x, z, i) => c.collide(x, z, i, 2.3, 0.95, o)); time('nearestRoad', (x, z) => c.nearestRoad(x, z)); time('sight 80 m', (x, z) => c.sightBlocked(x, z, x + 60, z + 50));
+});
+// ---- the solids against what is drawn (tools/city/solids_fit.py)
+test('open ground is open: forecourts, canopies, arcades; the insides of houses are not', () => {
+  for (const [x, z, what] of [[-113.6, 505.9, 'empty lot at 700 East'], [-1235.4, 174.4, 'under a canopy'], [-1794.2, -435, 'under the jutting hall on 100 South'], [-1517.7, -404.3, 'the arcade by Harmons'], [-1965.8, 131, 'under a porch']] as [number, number, string][]) assert.ok(!c.inSolid(x, z), what);
+  for (const [x, z, what] of [[-1439, -390, 'Harmons'], [-1950, -382, 'the Marriott'], [2822, -811, 'the hospital'], [-1590, 210, 'the 324'], [-992, 448, 'Avia']] as [number, number, string][]) assert.ok(c.inSolid(x, z), what);
+});
+test('what is drawn stops a car: chained posts, fences, trunks', () => {
+  const across = (x: number, z: number, dx: number, dz: number, what: string) => { let hit = false; const o = contacts(); c.forPlayer = true; for (let s = -3; s <= 3; s += 0.5) if (c.collide(x + dx * s, z + dz * s, Math.atan2(dx, -dz), 2.3, 0.95, o)) hit = true; c.forPlayer = false; assert.ok(hit, what); };
+  across(2944.2, 325, 1, 0, 'iron fence on the campus');
+  across(-1784, -211, 1, 0, 'chained posts along the tracks on Main Street'); across(-1774, 26, 1, 0, 'the other side of the tracks'); across(2556.7, 448.3, 0, 1, 'screen fence by the tracks'); across(-1655, -573, 0, 1, 'planted median on North Temple'); across(-1675, -332, 0, 1, 'railing in the middle of South Temple');
+  const rows: { kind: string; p: number[][] }[] = JSON.parse(fs.readFileSync(new URL('dressing.json', dir), 'utf8')), low = rows.filter((r) => r.kind === 'low_wall'); assert.ok(low.length > 0);
+  for (const r of low) for (let i = 1; i < r.p.length; i++) { const [a, b] = [r.p[i - 1], r.p[i]], l = Math.hypot(b[0] - a[0], b[1] - a[1]); across((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (b[1] - a[1]) / l, (a[0] - b[0]) / l, 'garden wall'); }
+  for (const r of rows.filter((r) => r.kind === 'cover')) assert.ok(!r.p.some((q) => c.inSolid(q[0], q[1] - 0.6) && c.inSolid(q[0], q[1] + 0.6)), 'lawn, soil and stones are flat');
+  let n = 0, all = 0; const o = contacts(); for (const own of [false, true]) for (const m of masts) { c.forPlayer = own; if (c.collide(m[0], m[2], 0, 0.3, 0.3, o)) own ? all++ : n++; } c.forPlayer = false; console.log('masts of the tram wire', n, 'for the player', all, 'of', masts.length); assert.ok(all > masts.length * 0.95 && n < all);
+  assert.ok(!c.blocked(-1655, -573, 1) && !c.inSolid(-1655, -573), 'the other cars take the middle of a street for their own');
+});
+test('an outline looked up by its rows is the same outline', () => {
+  const inside = (r: number, x: number, z: number) => { let q = false; const a = c.ringOff[r], e = c.ringOff[r + 1], P = c.xz; for (let i = a, j = e - 1; i < e; j = i++) { const zi = P[i * 2 + 1], zj = P[j * 2 + 1]; if (zi > z !== zj > z && x < ((P[j * 2] - P[i * 2]) * (z - zi)) / (zj - zi) + P[i * 2]) q = !q; } return q; };
+  let n = 0, long = 0; for (let r = 0; r < c.ringOff.length - 1; r++) { const a = c.ringOff[r], m = c.ringOff[r + 1] - a; if (m <= 20) continue; long++; for (let k = 0; k < 12; k++) { const i = a + Math.floor(rnd() * m), x = c.xz[i * 2] + (rnd() - 0.5) * 6, z = c.xz[i * 2 + 1] + (rnd() - 0.5) * 6; assert.equal((c as any).inRing(r, x, z), inside(r, x, z), `ring ${r} at ${x} ${z}`); n++; } } assert.ok(long > 200 && n > 2000);
+});
+test('thrown at walls at up to 80 m/s: nothing is passed through, no wild leaps', () => {
+  const o = contacts(); let thrown = 0, inside = 0, leap = 0;
+  for (let t = 0; t < 30000 && thrown < 4000; t++) {
+    const i = Math.floor(rnd() * c.xz.length / 2), a = rnd() * 6.283, X = c.xz[i * 2] + Math.cos(a) * 7, Z = c.xz[i * 2 + 1] + Math.sin(a) * 7; if (X < B.x0 + 8 || X > B.x1 - 8 || Z < B.z0 + 8 || Z > B.z1 - 8 || c.blocked(X, Z, 2.5)) continue; thrown++;
+    let x = X, z = Z; const step = [0.1, 0.7, 1.33][t % 3], h = Math.atan2(-Math.cos(a), Math.sin(a)) + (rnd() - 0.5) * 0.8, fx = Math.sin(h), fz = -Math.cos(h); let vx = fx * step, vz = fz * step;      // a step at 60 Hz: 6, 42, 80 m/s; the speed into a wall is lost there, as in collision.ts
+    for (let s = 0; s < 14; s += step) { x += vx; z += vz; const n = c.collide(x, z, h, 2.3, 0.95, o); let px = 0, pz = 0; for (let k = 0; k < n; k++) { const d = o[k].depth - (px * o[k].nx + pz * o[k].nz); if (d > 0) { px += o[k].nx * Math.min(d, 1.2); pz += o[k].nz * Math.min(d, 1.2); } const w = vx * o[k].nx + vz * o[k].nz; if (w < 0) { vx -= w * o[k].nx; vz -= w * o[k].nz; } } if (Math.hypot(px, pz) > 1.6) leap++; x += px; z += pz; }
+    if (c.inSolid(x, z)) inside++;
+  }
+  console.log('thrown', thrown, 'inside at the end', inside, 'leaps', leap); assert.ok(inside < thrown * 0.001, 'a box that cannot turn may be wedged in a corner, no more'); assert.ok(leap < thrown * 0.004);
+});
+test('solids added while loading', () => {
+  const q = new CityData(JSON.parse(JSON.stringify(json)), raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength) as ArrayBuffer), e = q.graph.edges.find((g) => g.len > 80 && g.name === 'State Street')!, x = (e.pts[0] + e.pts[2]) / 2, z = (e.pts[1] + e.pts[3]) / 2, o = contacts(), n = q.ringOff.length;
+  assert.ok(!q.blocked(x, z, 1.5) && !q.sightBlocked(x - 6, z, x + 6, z)); const y = q.height(x + 3, z);
+  q.addSolids({ rings: [[x - 1, z - 1, x + 1, z - 1, x + 1, z + 1, x - 1, z + 1], [x - 1, z + 9, x + 1, z + 9, x + 1, z + 7, x - 1, z + 7]], posts: [x, z - 8, 0.2], bumps: [x + 3, z, 1, 0, 1, 1, 0.15, 0.2, 0.2] });
+  assert.equal(q.ringOff.length, n + 2); for (const s of [0, 8]) { assert.ok(q.inSolid(x, z + s)); assert.ok(q.collide(x - 1.8, z + s, 0, 2.3, 0.95, o) > 0 && o[0].nx < -0.9, 'out of it, whichever way round the ring ran'); }
+  assert.ok(q.blocked(x, z - 8, 0.1)); assert.ok(!q.sightBlocked(x - 6, z, x + 6, z), 'low: one looks over it'); assert.ok(Math.abs(q.height(x + 3, z) - y - 0.15) < 0.01);
 });

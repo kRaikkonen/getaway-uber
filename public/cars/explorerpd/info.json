@@ -1,0 +1,65 @@
+{
+ "id": "explorerpd",
+ "name": "Ford Explorer Police",
+ "file": "Ford_Explorer_Police.glb",
+ "scale": 0.9688,
+ "length": 5.227,
+ "wheelbase": 3.025,
+ "pivots": {
+  "FL": [
+   -0.8466,
+   0.4063,
+   -1.5125
+  ],
+  "FR": [
+   0.8466,
+   0.4063,
+   -1.5125
+  ],
+  "RL": [
+   -0.8466,
+   0.4063,
+   1.5125
+  ],
+  "RR": [
+   0.8466,
+   0.4063,
+   1.5125
+  ]
+ },
+ "radius": {
+  "F": 0.4063,
+  "R": 0.4063
+ },
+ "tyre_width": {
+  "F": 0.275,
+  "R": 0.275
+ },
+ "box": [
+  [
+   -1.1379,
+   0.203,
+   -2.518
+  ],
+  [
+   1.1379,
+   1.8024,
+   2.7092
+  ]
+ ],
+ "drive": null,
+ "cabin": [
+  -0.9,
+  2.01
+ ],
+ "title": "Calgary Police Ford Explorer",
+ "author": "valvetin (https://sketchfab.com/valvetin)",
+ "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "source": "https://sketchfab.com/3d-models/calgary-police-ford-explorer-f1318e0523cd428c87f6653dd5cded85",
+ "warnings": [
+  "no material is called paint: took material (30.6 m2 seen)",
+  "no windows found",
+  "no steering wheel found",
+  "nothing became disc"
+ ]
+}

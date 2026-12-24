@@ -1,0 +1,62 @@
+{
+ "id": "q5",
+ "name": "2023 Audi Q5",
+ "file": "Audi_Q5_2023.glb",
+ "scale": 100.112684,
+ "length": 4.682,
+ "wheelbase": 2.833,
+ "pivots": {
+  "FL": [
+   -0.8148,
+   0.3692,
+   -1.4165
+  ],
+  "FR": [
+   0.8148,
+   0.3692,
+   -1.4165
+  ],
+  "RL": [
+   -0.8149,
+   0.3692,
+   1.4165
+  ],
+  "RR": [
+   0.8149,
+   0.3692,
+   1.4165
+  ]
+ },
+ "radius": {
+  "F": 0.3692,
+  "R": 0.3692
+ },
+ "tyre_width": {
+  "F": 0.255,
+  "R": 0.255
+ },
+ "box": [
+  [
+   -1.0953,
+   0.1715,
+   -2.3213
+  ],
+  [
+   1.0749,
+   1.6363,
+   2.3607
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.52,
+  2.23
+ ],
+ "title": "2023 Audi Q5 quattro S line Premium Plus 45 TFSI",
+ "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2023-audi-q5-quattro-s-line-premium-plus-45-tfsi-60fea790b21c48bcb379be2a6d2c1f81",
+ "warnings": [
+  "no material is called paint: took Audidummy_material_1_166 (13.3 m2 seen)"
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "id": "gle63",
+ "name": "2022 Mercedes-AMG GLE 63 Coupe",
+ "file": "Mercedes_GLE63_Coupe_2022.glb",
+ "scale": 1.012735,
+ "length": 4.964,
+ "wheelbase": 2.9561,
+ "pivots": {
+  "FL": [
+   -0.8325,
+   0.4109,
+   -1.478
+  ],
+  "FR": [
+   0.8325,
+   0.4109,
+   -1.478
+  ],
+  "RL": [
+   -0.8325,
+   0.4109,
+   1.478
+  ],
+  "RR": [
+   0.8325,
+   0.4109,
+   1.478
+  ]
+ },
+ "radius": {
+  "F": 0.4109,
+  "R": 0.4109
+ },
+ "tyre_width": {
+  "F": 0.32,
+  "R": 0.32
+ },
+ "box": [
+  [
+   -1.0932,
+   0.2868,
+   -2.4021
+  ],
+  [
+   1.0932,
+   1.7636,
+   2.5619
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.68,
+  2.43
+ ],
+ "title": "Mercedes-AMG GLE 63 Coupe 2022",
+ "author": "ceron_alex (https://sketchfab.com/ceron_alex)",
+ "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "source": "https://sketchfab.com/3d-models/mercedes-amg-gle-63-coupe-2022-ac4667c76f4e4e6c813ff3e72bc07ff8",
+ "warnings": [
+  "no material is called paint: took Material_2125660675 (12.3 m2 seen)",
+  "guessed: Material_2125660006 -> glossy (2.71 m2), Material_212565056834 -> black (0.39 m2), Material_2125654726 -> black (0.23 m2), Standard_20 -> black (0.05 m2)"
+ ]
+}

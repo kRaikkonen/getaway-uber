@@ -6,39 +6,48 @@ import {
   Fn, abs, attribute, cos, float, floor, instanceIndex, length, max, mod, positionGeometry, sin, smoothstep, storage, texture, varying, vec2, vec3, vec4, vertexIndex, min,
 } from 'three/tsl';
 import type { CarBody, CarModel, CityQuery, Ground, PlayerVehicle } from '../core/types';
+import { PARKED } from '../core/parked';
 import { by } from '../core/quality';
 import { U, glow, light } from '../render/kit';
 import { Body, CarInfo, GROW, Mesh, asset, assemble, carIndex, carMeshes, wheelParts } from './carData';
 import { CarModel3, paintMetal } from './carModel';
 import { Live, carMaterial, lampMap, strobe } from './carMaterial';
+import { MORE } from './more';
 import { FIT, LIVERY_PAINT, drawLivery } from './liveries';
 import { LAMPS } from './lampArt';
+import { COLS, ROWS, plateOf, plateSheet } from './plates';
+import { RIM_OF, Rim, loadRim, withRim } from './carRims';
+import { wearsWide, wideBody, widen } from './wideBody';
 import { Flasher, policeGear, roofHeight, wearsBar, wearsPush } from './policeGear';
 
 const f: any = float, v2: any = vec2, v3: any = vec3, v4: any = vec4;
 export const MAX_CARS = 48;
-const NEAR = by(5, 8), NEAR_AT = by(46, 70);
-const BODIES: Body[] = ['altima', 'bmw', 's4', 'mazda3', 's3', 'wrx', 'a3rally', 'suv'];
-/** The shared livery sheet: 4 x 3 cells; the ninth is the A3's own rally livery, photographed off the model by the bake. */
-const CELLS: [string, Body][] = [['police', 's4'], ['police', 'wrx'], ['police', 'suv'], ['boss1', 'bmw'], ['boss2', 'mazda3'], ['boss3', 's3'], ['boss4', 'wrx'], ['legend', 's4']];
-const cellOf = (l: string, m: Body) => { if (m === 'a3rally') return 8; if (!l) return -1; let c = -1; CELLS.forEach(([a, b], i) => { if (a === l && (c < 0 || b === m)) c = i; }); return c; };
+const NEAR = by(5, 14), NEAR_AT = by(46, 130);
+/** The force: real Utah cruisers, each in the city's black and white; and its fast ones: those of the first version (S4, WRX), an M5 and two supercars. */
+const FORCE = ['crownvic', 'chargerpd', 'explorerpd', 'tahoepd'].filter((m) => m in MORE);
+const EXOTIC = ['r8', 'gtr_pro'].filter((m) => m in MORE), FAST: Body[] = ['s4', 'wrx', 'm5', ...EXOTIC];
+const BODIES: Body[] = ['altima', 'bmw', 's4', 'mazda3', 's3', 'wrx', 'a3rally', 'rav4', 'q5', 'm5', 'a7l', ...FORCE, ...EXOTIC];
+/** The shared livery sheet: 4 x 3 cells; the A3's is its own rally livery, photographed off the model by the bake. (Rivals come as full models: setGuest.) */
+const CELLS: [string, Body][] = [['police', 'crownvic'], ['police', 'chargerpd'], ['police', 'explorerpd'], ['police', 'tahoepd'], ['legend', 's4'], ['a3', 'a3rally'], ...FAST.map((m): [string, Body] => ['police', m])], A3 = 5, DOWN = 3;
+const cellOf = (l: string, m: Body) => (m === 'a3rally' ? A3 : l ? CELLS.findIndex(([a, b]) => a === l && b === m) : -1);
 
 /** A body as it is drawn: a model with or without police gear. */
-interface Kit { body: Body; info: CarInfo; gear: string; slot: number; near: THREE.Mesh | null; far: { v0: number; n: number } | null; flashers: Flasher[]; lampCell: number; lamp: THREE.Color }
-const bodyOf = (c: CarBody): Body => (c.role === 'suv' ? 'suv' : c.model);
-const gearOf = (c: { livery: string }, m: Body) => (wearsBar(c.livery) ? 'police' : wearsPush(c.livery, m) ? 'legend' : '');
+interface Kit { body: Body; info: CarInfo; gear: string; slot: number; near: THREE.Mesh | null; far: { v0: number; n: number } | null; flashers: Flasher[]; lampCell: number; lamp: THREE.Color; track: [number, number] }
+const bodyOf = (c: CarBody): Body => c.model;
+const gearOf = (c: { livery: string }, m: Body) => (wearsBar(c.livery) ? 'police' : wearsPush(c.livery, m) ? 'legend' : wearsWide(c.livery, m) ? 'wide' : '');
 
 /** Where a car's shader values come from, per instance. */
-function liveFromInstances(sheet: THREE.Texture): { live: Live; root: { pos: any; quat: any; y: any }; radius: any; slot: any; lampCell: any; lampCol: any } {
+function liveFromInstances(sheet: THREE.Texture, plates: THREE.Texture): { live: Live; root: { pos: any; quat: any; y: any }; radius: any; slot: any; lampCell: any; lampCol: any } {
   const a = (i: number): any => attribute(`i${i}`, 'vec4'), i0 = a(0), i3 = a(3), i4 = a(4), i5 = a(5), i6 = a(6);
-  const vary = (x: any): any => varying(x), code: any = i3.w, slot: any = floor(code.div(32)), P: any = vary(a(2)), E: any = vary(v4(i5.w, i0.w, mod(code, 32).sub(1), i0.y)), F: any = vary(a(7)), cell: any = E.z;
+  const vary = (x: any): any => varying(x), code: any = i3.w, slot: any = floor(code.div(32)), P: any = vary(a(2)), E: any = vary(v4(i5.w, i0.w.mul(0.9).add(0.05).add(a(8).z), mod(code, 32).sub(1), i0.y)), F: any = vary(a(7)), cell: any = E.z;
   const live: Live = {
     part: (id: any) => {
       const n: any = f(id), w: any = mod(n.sub(1), 4), on: any = smoothstep(0.5, 0.6, n), left: any = smoothstep(0.4, 0.6, mod(w, 2)).mul(2).sub(1), front: any = smoothstep(1.6, 1.4, w), turns: any = smoothstep(4.6, 4.4, n).mul(on);
-      const st: any = i3.x.mul(front).mul(on).negate(), sp: any = i3.y.mul(turns).negate(); return { pivot: v3(i6.w.mul(left), i6.z, front.mix(i6.y, i6.x)).mul(on), steer: v2(cos(st), sin(st)), spin: v2(cos(sp), sin(sp)) };
+      const st: any = i3.x.mul(front).mul(on).negate(), sp: any = i3.y.mul(turns).negate(); return { pivot: v3(i6.w.add(f(1).sub(front).mul(a(8).w)).mul(left), i6.z, front.mix(i6.y, i6.x)).mul(on), steer: v2(cos(st), sin(st)), spin: v2(cos(sp), sin(sp)) };
     },
-    paint: P.xyz, metal: P.w, livery: (uv: any) => { const c: any = floor(cell.max(0).add(0.5)), o: any = v2(mod(c, 4), floor(c.div(4))); return (texture as any)(sheet, uv.clamp(0.002, 0.998).add(o).div(v2(4, 3))); }, liveryOn: smoothstep(-0.6, -0.4, cell),
-    front: vary(v4(i4.x, i4.y, i4.z, 0)), rear: vary(v4(i4.w, i5.x, i5.y, i5.z)), damage: E.x, phase: E.y, q: a(8).x,
+    paint: P.xyz, metal: P.w, livery: (uv: any, dx: any, dy: any) => { const c: any = floor(cell.max(0).add(0.5)), o: any = v2(mod(c, 4), floor(c.div(4))); return (texture as any)(sheet, uv.clamp(0.002, 0.998).add(o).div(v2(4, DOWN))).grad(dx.div(v2(4, DOWN)), dy.div(v2(4, DOWN))); }, liveryOn: smoothstep(-0.6, -0.4, cell),
+    front: vary(v4(i4.x, i4.y, i4.z, 0)), rear: vary(v4(i4.w, i5.x, i5.y, i5.z)), damage: E.x, phase: E.y.fract().sub(0.05).div(0.9), q: a(8).x,
+    plate: (uv: any) => { const c: any = floor(E.y), o: any = v2(mod(c, COLS), floor(c.div(COLS))); return (texture as any)(plates, uv.clamp(0.004, 0.996).add(o).div(v2(COLS, ROWS))); },
   };
   return { live, root: { pos: i0.xyz, quat: a(1), y: E.w }, radius: a(8).y, slot, lampCell: F.w, lampCol: F.xyz };
 }
@@ -55,32 +64,33 @@ export class CarsView {
 
   static async load(scene: THREE.Scene, city: CityQuery, onProgress: (p: number, text: string) => void): Promise<CarsView> {
     const v = new CarsView(city); let done = 0; const index = await carIndex();
-    const rally = new Image(); rally.src = asset('a3rally.sheet.webp'); await rally.decode().catch(() => {}); const meshes = await Promise.all(BODIES.map((b) => carMeshes(b, 1).then((m) => { onProgress(++done / (BODIES.length + 1), '车辆进场'); return m; }))); v.build(index, meshes, rally); scene.add(v.root); await v.setPlayer('altima', 0x7d8891, ''); onProgress(1, '车辆进场'); return v;   // (its shaders are every player car's)
+    const rally = new Image(); rally.src = asset('a3rally.sheet.webp'); await rally.decode().catch(() => {}); const meshes = await Promise.all(BODIES.map((b) => carMeshes(b, 1).then((m) => { onProgress(++done / (BODIES.length + 1), '车辆进场'); return m; }))); const rims = Object.fromEntries(await Promise.all(Object.values(RIM_OF).map(async (id): Promise<[string, Rim]> => [id, await loadRim(id, false)]))); v.build(index, meshes, rally, rims); scene.add(v.root); await v.setPlayer('altima', 0x7d8891, ''); onProgress(1, '车辆进场'); return v;   // (its shaders are every player car's)
   }
   private constructor(private city: CityQuery) { this.root.name = 'cars'; }
 
-  private build(index: Record<Body, CarInfo>, meshes: Record<string, Mesh>[], rally: HTMLImageElement) {
+  private build(index: Record<Body, CarInfo>, meshes: Record<string, Mesh>[], rally: HTMLImageElement, rims: Record<string, Rim>) {
     // ---- shared sheets: liveries, lamps
-    const cell = by(256, 512), c = document.createElement('canvas'); c.width = cell * 4; c.height = cell * 3; const g = c.getContext('2d')!; CELLS.forEach(([l, b], i) => drawLivery(g, l, FIT[b], (i % 4) * cell, Math.floor(i / 4) * cell, cell)); if (rally.naturalWidth) g.drawImage(rally, 0, 2 * cell, cell, cell);
+    const cell = by(256, 512), c = document.createElement('canvas'); c.width = cell * 4; c.height = cell * DOWN; const g = c.getContext('2d')!; CELLS.forEach(([l, b], i) => FIT[b] && drawLivery(g, l, FIT[b], (i % 4) * cell, Math.floor(i / 4) * cell, cell)); if (rally.naturalWidth) g.drawImage(rally, (A3 % 4) * cell, Math.floor(A3 / 4) * cell, cell, cell);
     this.sheet = new THREE.CanvasTexture(c); this.sheet.flipY = false; this.sheet.colorSpace = THREE.SRGBColorSpace; this.sheet.anisotropy = 4;
-    const W = by(192, 320), one = lampMap('altima', W)!.image as HTMLCanvasElement, H = one.height, l = document.createElement('canvas'); l.width = W * 8; l.height = H; const lg = l.getContext('2d')!; BODIES.forEach((b, i) => lg.drawImage(lampMap(b, W)!.image as HTMLCanvasElement, i * W, 0));
+    const W = by(192, 320), one = lampMap('altima', W)!.image as HTMLCanvasElement, H = one.height, l = document.createElement('canvas'); l.width = W * BODIES.length; l.height = H; const lg = l.getContext('2d')!; BODIES.forEach((b, i) => lg.drawImage(lampMap(b, W)!.image as HTMLCanvasElement, i * W, 0));
     this.lampSheet = new THREE.CanvasTexture(l); this.lampSheet.flipY = false; this.lampSheet.colorSpace = THREE.NoColorSpace;
     // ---- kits and the far vertices
-    const kinds: [Body, string][] = [...BODIES.map((b) => [b, ''] as [Body, string]), ['s4', 'police'], ['wrx', 'police'], ['suv', 'police'], ['s4', 'legend'], ['altima', 'police'], ['mazda3', 'police'], ['s3', 'police'], ['bmw', 'police']];
+    const kinds: [Body, string][] = [...BODIES.map((b) => [b, ''] as [Body, string]), ...[...FORCE, ...FAST].map((b) => [b, 'police'] as [Body, string]), ['s4', 'legend']];
+    const shod = (w: Mesh, b: Body, q: number) => { const l = CELLS.find(([l, x]) => x === b && RIM_OF[l])?.[0]; return l ? withRim(w, q, rims[RIM_OF[l]]).wheel : w; };
     const farGeos: THREE.BufferGeometry[] = []; let farMax = 0;
     kinds.forEach(([b, gear], slot) => {
-      const i = BODIES.indexOf(b), info = index[b], m = meshes[i], q = info.lod1.q * GROW, o = { bar: gear === 'police', push: !!gear }, roof = gear ? roofHeight(m.body, info.lod1.q, FIT[b].roof[0] + 0.42) : 0;
-      const nearGear = gear ? policeGear(b, info, q, roof, o) : null, farGear = gear ? policeGear(b, info, q, roof, { ...o, far: true }) : null, far = assemble([{ m: m.body2, part: 0 }, { m: farGear?.mesh, part: 0, own: true }, ...wheelParts(m.wheel2, undefined, undefined)], info.lod1, info);
+      const i = BODIES.indexOf(b), info = index[b], m = meshes[i], q = info.lod1.q * GROW, own = !!info.flash, o = { bar: gear === 'police' && !own, push: !!gear && !own }, wide = gear === 'wide', kit = wide ? [1, 2].map((l) => wideBody(b, info, q, l as 1 | 2, m.wheel, info.lod1.q)) : null, roof = gear && !wide ? roofHeight(m.body, info.lod1.q, FIT[b].roof[0] + 0.42) : 0;
+      const nearGear = gear && !wide ? policeGear(b, info, q, roof, o) : null, farGear = gear && !wide ? policeGear(b, info, q, roof, { ...o, far: true }) : null, far = assemble([{ m: m.body2, part: 0 }, { m: farGear?.mesh, part: 0, own: true }, { m: kit?.[1].paint, part: 0, own: true }, { m: kit?.[1].solid, part: 0, own: true }, ...wheelParts(kit ? widen(m.wheel2, kit[1].tyre) : m.wheel2, undefined, undefined)], info.lod1, info);
       farGeos.push(far); farMax = Math.max(farMax, far.index!.count); const a = LAMPS[b];
-      this.kits.set(`${b}|${gear}`, { body: b, info, gear, slot, near: null, far: null, flashers: nearGear?.flashers ?? [], lampCell: i, lamp: new THREE.Color(...a.low) });
-      (this.kits.get(`${b}|${gear}`) as any).make = () => assemble([{ m: m.body, part: 0 }, { m: nearGear?.mesh, part: 0, own: true }, ...wheelParts(m.wheel, undefined, undefined)], info.lod1, info);
+      this.kits.set(`${b}|${gear}`, { body: b, info, gear, slot, near: null, far: null, flashers: nearGear?.flashers.length ? nearGear.flashers : info.flash ?? [], lampCell: i, lamp: new THREE.Color(...a.low), track: kit ? kit[0].track : [info.pivots[1][0], info.pivots[1][0]] });
+      (this.kits.get(`${b}|${gear}`) as any).make = () => assemble([{ m: m.body, part: 0 }, { m: nearGear?.mesh, part: 0, own: true }, { m: kit?.[0].paint, part: 0, own: true }, { m: kit?.[0].solid, part: 0, own: true }, ...wheelParts(kit ? shod(widen(m.wheel, kit[0].tyre), b, info.lod1.q) : m.wheel, undefined, undefined)], info.lod1, info);
     });
-    const lampTex = this.lampSheet, sheet = this.sheet;
-    const lampAt = (cell: any) => ({ cell, cells: 8 });
+    const lampTex = this.lampSheet, sheet = this.sheet, plates = plateSheet(by(128, 256));
+    const lampAt = (cell: any) => ({ cell, cells: BODIES.length });
     // ---- near: one material, one mesh per kit
-    { const s = liveFromInstances(sheet); this.matNear = carMaterial('all', { live: s.live, atlas: null, lamps: lampTex, lampCell: lampAt(s.lampCell), colours: this.colours(s.lampCol), near: false, radius: s.radius, root: s.root }); }
+    { const s = liveFromInstances(sheet, plates); this.matNear = carMaterial('all', { live: s.live, atlas: null, lamps: lampTex, lampCell: lampAt(s.lampCell), colours: this.colours(s.lampCol), near: false, radius: s.radius, root: s.root }); }
     for (const k of this.kits.values()) {
-      if (k.slot >= 12) continue;       // police in civilian bodies: only as a fallback, made when asked for
+      if ((FORCE.includes(k.body) || EXOTIC.includes(k.body)) && !k.gear) continue;       // never without its colours
       this.makeNear(k);
     }
     // ---- far: all kits' triangles, unrolled, in one storage buffer: position + normal + colour + the rest in four words
@@ -91,7 +101,7 @@ export class CarsView {
     });
     this.farVerts = new THREE.StorageBufferAttribute(words, 4);
     const fg = new THREE.InstancedBufferGeometry(); fg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(farMax * 3), 3)); fg.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(farMax * 4).fill(127), 4, true)); this.farBuf = this.instances(fg, this.farData); fg.instanceCount = 0;
-    { const s = liveFromInstances(sheet), pull = (storage as any)(this.farVerts, 'uvec4', words.length / 4).toReadOnly().element((vertexIndex as any).add(s.slot.toUint().mul(farMax))); this.far = new THREE.Mesh(fg, carMaterial('all', { live: s.live, atlas: null, lamps: lampTex, lampCell: lampAt(s.lampCell), colours: this.colours(s.lampCol), near: false, radius: s.radius, root: s.root, pull })); }
+    { const s = liveFromInstances(sheet, plates), pull = (storage as any)(this.farVerts, 'uvec4', words.length / 4).toReadOnly().element((vertexIndex as any).add(s.slot.toUint().mul(farMax))); this.far = new THREE.Mesh(fg, carMaterial('all', { live: s.live, atlas: null, lamps: lampTex, lampCell: lampAt(s.lampCell), colours: this.colours(s.lampCol), near: false, radius: s.radius, root: s.root, pull })); }
     this.far.frustumCulled = false; this.far.castShadow = this.far.receiveShadow = true; this.far.userData.car = true; this.root.add(this.far);
     // ---- contact shadows
     const bg = new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2); bg.setAttribute('b', new THREE.InstancedBufferAttribute(new Float32Array((MAX_CARS + 1) * 4), 4)); const bm = new THREE.MeshBasicNodeMaterial(); bm.transparent = true; bm.depthWrite = false; bm.fog = false; bm.polygonOffset = true; bm.polygonOffsetFactor = -2; bm.polygonOffsetUnits = -4;
@@ -104,14 +114,20 @@ export class CarsView {
   private colours(front: any): any[] { const L = [26, 6.5, 30, 1.9, 7.5, 5, 9], r = v3(1, 0.014, 0.008); return [front.mul(L[0]), front.mul(L[1]), front.mul(L[2]), r.mul(L[3]), r.mul(L[4]), v3(1, 0.97, 0.92).mul(L[5]), front.mul(L[6])]; }
   private instances(g: THREE.InstancedBufferGeometry, data: Float32Array) { const b = new THREE.InstancedInterleavedBuffer(data, 36, 1); b.setUsage(THREE.DynamicDrawUsage); for (let i = 0; i < 9; i++) g.setAttribute(`i${i}`, new THREE.InterleavedBufferAttribute(b, 4, i * 4)); return b; }
   private makeNear(k: Kit) {
-    const src = (k as any).make() as THREE.BufferGeometry, g = new THREE.InstancedBufferGeometry(); g.index = src.index; for (const n of ['position', 'normal', 'uv', 'col', 'par']) g.setAttribute(n, src.getAttribute(n)); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6); const data = new Float32Array(NEAR * 36), buf = this.instances(g, data); g.instanceCount = 0;
+    const src = (k as any).make() as THREE.BufferGeometry, g = new THREE.InstancedBufferGeometry(); g.index = src.index; for (const n of ['position', 'normal', 'uv', 'col', 'par']) g.setAttribute(n, src.getAttribute(n)); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6); const data = new Float32Array((NEAR + PARKED.max) * 36), buf = this.instances(g, data); g.instanceCount = 0;
     const mesh = new THREE.Mesh(g, this.matNear); mesh.frustumCulled = false; mesh.castShadow = mesh.receiveShadow = true; mesh.visible = false; mesh.userData = { car: true, data, buf }; k.near = mesh; this.root.add(mesh);
   }
-  private kitOf(c: CarBody): Kit { const b = bodyOf(c), g = gearOf(c, b); return this.kits.get(`${b}|${g}`) ?? this.kits.get(`${b}|`)!; }
+  private kitOf(c: CarBody): Kit { const b = bodyOf(c), g = gearOf(c, b); return this.kits.get(`${b}|${g}`) ?? this.kits.get(`${b}|`) ?? this.kits.get('s4|')!; }
 
-  async setPlayer(m: CarModel, paint: number, livery: string): Promise<void> {
-    const n = ++this.wantPlayer, old = this.player; if (old && old.model === m && gearOf({ livery }, m) === gearOf(old as any, m)) { old.setPaint(paint, livery); (old as any).livery = livery; return; }
-    const car = await CarModel3.load(m, paint, livery); if (n !== this.wantPlayer) { car.dispose(); return; } (car as any).livery = livery; this.player?.dispose(); this.player = car; this.root.add(car.root);
+  async setPlayer(m: CarModel, paint: number, livery: string, rim = ''): Promise<void> {
+    const n = ++this.wantPlayer, old = this.player; if (old && old.model === m && (old as any).rim === rim && gearOf({ livery }, m) === gearOf(old as any, m)) { old.setPaint(paint, livery); (old as any).livery = livery; return; }
+    const car = await CarModel3.load(m, paint, livery, rim); if (n !== this.wantPlayer) { car.dispose(); return; } (car as any).livery = livery; (car as any).rim = rim; this.player?.dispose(); this.player = car; this.root.add(car.root);
+  }
+  /** The car of a rival from slips.ts: the full model, brought in for its race and let go after it. */
+  guest: CarModel3 | null = null; private wantGuest = '';
+  async setGuest(c: { model: CarModel; paint: number; livery: string } | null): Promise<void> {
+    const k = c ? c.livery : ''; if (k === this.wantGuest) return; this.wantGuest = k; this.guest?.dispose(); this.guest = null; if (!c) return;
+    const g = await CarModel3.load(c.model, c.paint, c.livery).catch((x) => { if (this.wantGuest === k) this.wantGuest = ''; throw x; }); if (this.wantGuest !== k) { g.dispose(); return; } this.guest = g; this.root.add(g.root);
   }
   show(on: boolean) { this.root.visible = on; }
 
@@ -120,7 +136,13 @@ export class CarsView {
     const o = i * 36, I = k.info, cell = cellOf(c.livery, k.body), P = this.colour(c.livery ? LIVERY_PAINT[c.livery] ?? c.paint : c.paint); this.pose(c);
     D[o] = c.pos.x; D[o + 1] = c.pos.y; D[o + 2] = c.pos.z; D[o + 3] = (c.id * 0.377) % 1; D[o + 4] = this.q.x; D[o + 5] = this.q.y; D[o + 6] = this.q.z; D[o + 7] = this.q.w; D[o + 8] = P.c.r; D[o + 9] = P.c.g; D[o + 10] = P.c.b; D[o + 11] = k.body === 'a3rally' ? 0.05 : P.m;
     D[o + 12] = c.steer * 0.55; D[o + 13] = c.wheelSpin; D[o + 14] = I.radius; D[o + 15] = k.slot * 32 + cell + 1; D[o + 16] = head; D[o + 17] = c.damage > 0.95 ? 0 : 1; D[o + 18] = 0; D[o + 19] = head; D[o + 20] = c.brake > 0.05 || c.handbrake > 0.5 ? 1 : 0; D[o + 21] = 0; D[o + 22] = c.siren ? 1 : 0; D[o + 23] = c.damage;
-    D[o + 24] = I.pivots[0][2]; D[o + 25] = I.pivots[2][2]; D[o + 26] = I.pivots[0][1]; D[o + 27] = I.pivots[1][0]; D[o + 28] = k.lamp.r; D[o + 29] = k.lamp.g; D[o + 30] = k.lamp.b; D[o + 31] = k.lampCell; D[o + 32] = I.lod1.q * GROW; D[o + 33] = I.radius; D[o + 34] = 0; D[o + 35] = 0;
+    D[o + 24] = I.pivots[0][2]; D[o + 25] = I.pivots[2][2]; D[o + 26] = I.pivots[0][1]; D[o + 27] = k.track[0]; D[o + 28] = k.lamp.r; D[o + 29] = k.lamp.g; D[o + 30] = k.lamp.b; D[o + 31] = k.lampCell; D[o + 32] = I.lod1.q * GROW; D[o + 33] = I.radius; D[o + 34] = plateOf(c.id, c.livery); D[o + 35] = k.track[1] - k.track[0];
+  }
+  /** One that stands in a car park (core/parked): lamps out, wheels straight. */
+  private writeParked(D: Float32Array, i: number, k: Kit, a: number) {
+    const o = i * 36, I = k.info, A = PARKED.a, s = A[a + 12], id = A[a + 13]; D.fill(0, o, o + 36);
+    D[o] = A[a]; D[o + 1] = A[a + 1]; D[o + 2] = A[a + 2]; D[o + 3] = (id * 0.377) % 1; for (let e = 0; e < 8; e++) D[o + 4 + e] = A[a + 4 + e]; D[o + 13] = (id * 1.7) % 6.28; D[o + 14] = I.radius * s; D[o + 15] = k.slot * 32;
+    D[o + 24] = I.pivots[0][2] * s; D[o + 25] = I.pivots[2][2] * s; D[o + 26] = I.pivots[0][1] * s; D[o + 27] = k.track[0] * s; D[o + 28] = k.lamp.r; D[o + 29] = k.lamp.g; D[o + 30] = k.lamp.b; D[o + 31] = k.lampCell; D[o + 32] = I.lod1.q * GROW * s; D[o + 33] = I.radius * s; D[o + 34] = plateOf(id, ''); D[o + 35] = (k.track[1] - k.track[0]) * s;
   }
   private colours_ = new Map<number, { c: THREE.Color; m: number }>();
   private colour(hex: number) { let e = this.colours_.get(hex); if (!e) { const c = new THREE.Color(hex); for (const k of ['r', 'g', 'b'] as const) c[k] = Math.min(0.8, Math.max(0.006, c[k])); this.colours_.set(hex, (e = { c, m: paintMetal(hex) })); } return e; }
@@ -158,8 +180,16 @@ export class CarsView {
       this.heat += ((brake && player.speed > 12 ? 1 : 0) - this.heat) * Math.min(1, dt * (brake ? 0.7 : 0.25)); P.heat.value = this.heat;
       this.lamps(player, P.info, [], head, brake, !!pc.reversing, night, 0, P.lampColour, true); blob = this.shade(blob, player, P.info, 1);
     }
+    // ---- the rival's
+    if (this.guest) {
+      const G = this.guest; let c: CarBody | null = null; for (const x of cars) if ((x as unknown) !== player && x.livery === this.wantGuest) { c = x; break; } G.root.visible = !!c;
+      if (c) {
+        this.pose(c); G.root.quaternion.copy(this.q); G.root.position.set(c.pos.x, c.pos.y, c.pos.z); G.root.updateMatrixWorld(); this.m.copy(G.root.matrixWorld); G.wheels(c.steer * 0.55, this.pLift.fill(c.wheelSpin)); const head = c.headlights || night > 0.3 ? 1 : 0, brake = c.brake > 0.05, d = Math.hypot(c.pos.x - cx, c.pos.y - cy, c.pos.z - cz);
+        G.front.value.set(head, 1, 0, 0); G.rear.value.set(head, brake ? 1 : 0, 0, 0); G.damage.value = c.damage; if (d < 320) this.lamps(c, G.info, [], head, brake, false, night, d, G.lampColour, false); if (d < 140) blob = this.shade(blob, c, G.info, 1);
+      }
+    }
     // ---- the others, nearest first
-    const list = this.order; list.length = 0; for (let i = 0; i < cars.length && list.length < MAX_CARS; i++) { const c = cars[i]; if ((c as unknown) === player) continue; const e = (this.pool[list.length] ??= {} as any); e.c = c; e.k = this.kitOf(c); e.d = Math.hypot(c.pos.x - cx, c.pos.y - cy, c.pos.z - cz) - (this.nearIds.has(c.id) ? 6 : 0); list.push(e); }
+    const list = this.order; list.length = 0; for (let i = 0; i < cars.length && list.length < MAX_CARS; i++) { const c = cars[i]; if ((c as unknown) === player || (this.wantGuest && c.livery === this.wantGuest)) continue; const e = (this.pool[list.length] ??= {} as any); e.c = c; e.k = this.kitOf(c); e.d = Math.hypot(c.pos.x - cx, c.pos.y - cy, c.pos.z - cz) - (this.nearIds.has(c.id) ? 6 : 0); list.push(e); }
     for (let i = 1; i < list.length; i++) { const e = list[i]; let j = i - 1; while (j >= 0 && list[j].d > e.d) { list[j + 1] = list[j]; j--; } list[j + 1] = e; }       // nearly sorted: insertion, no garbage
     for (const k of this.kits.values()) if (k.near) (k.near.geometry as THREE.InstancedBufferGeometry).instanceCount = 0;
     let near = 0, far = 0; this.nearIds.clear();
@@ -167,6 +197,7 @@ export class CarsView {
       const head = c.headlights || night > 0.3 ? 1 : 0; if (near < this.nearest && d < NEAR_AT) { if (!k.near) this.makeNear(k); const g = k.near!.geometry as THREE.InstancedBufferGeometry; this.write(k.near!.userData.data, g.instanceCount++, c, k, head); this.nearIds.add(c.id); near++; } else this.write(this.farData, far++, c, k, head);
       this.m.compose(this.p.set(c.pos.x, c.pos.y, c.pos.z), this.q, ONE); if (d < 320) this.lamps(c, k.info, k.flashers, head, c.brake > 0.05, false, night, d, k.lamp, false); if (d < 140) blob = this.shade(blob, c, k.info, 1);
     }
+    for (let j = 0; j < PARKED.n; j++) { const k = this.kits.get(PARKED.models[PARKED.a[j * 16 + 3]] + '|'); if (!k) continue; if (!k.near) this.makeNear(k); this.writeParked(k.near!.userData.data, (k.near!.geometry as THREE.InstancedBufferGeometry).instanceCount++, k, j * 16); }
     this.draws = 1 + (far ? 1 : 0); for (const k of this.kits.values()) if (k.near) { const n = (k.near.geometry as THREE.InstancedBufferGeometry).instanceCount; k.near.visible = n > 0; if (n) { this.draws++; const b = k.near.userData.buf as THREE.InstancedInterleavedBuffer; b.needsUpdate = true; } }
     (this.far.geometry as THREE.InstancedBufferGeometry).instanceCount = far; this.far.visible = far > 0; if (far) { this.farBuf.clearUpdateRanges(); this.farBuf.addUpdateRange(0, far * 36); this.farBuf.needsUpdate = true; }
     this.blobs.count = blob; this.blobs.instanceMatrix.needsUpdate = true; this.blobs.geometry.getAttribute('b').needsUpdate = true;

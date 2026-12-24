@@ -11,7 +11,7 @@ import { laneOf, startPath, wander } from './traffic.ts';
 import { free, wouldBeSeen, type World } from './world.ts';
 
 export interface Rival { car: ArcadeCar; drv: Driver; name: string; /** the robber on board */ job: Job | null; /** on the way to */ aim: Job | null; hold: number; rest: number; routeT: number; pickT: number; dead: number }
-export interface RivalHooks { take(r: Rival, j: Job): void; /** delivered, or lost with the car */ left(r: Rival, j: Job): void }
+export interface RivalHooks { take(r: Rival, j: Job): void; /** delivered, or lost with the car */ left(r: Rival, j: Job): void; /** the robber runs for the car: 0 .. 1 in the seat */ board(r: Rival, j: Job, dt: number): number }
 const CARS: [CarModel, string][] = [['bmw', T('阿飞')], ['mazda3', T('夜猫')], ['s3', T('老鬼')]], VIOLET = [0x7a2fd0, 0x9a4be0, 0x5a1fa8];
 const here = newLoc(), there = newLoc(), pt: Pt = { x: 0, z: 0, dx: 0, dz: 0 };
 
@@ -63,7 +63,7 @@ export class Rivals {
       }
       const d = Math.hypot(goal.x - c.pos.x, goal.z - c.pos.z);
       if (d < goal.r + 1.5) { // at the kerb
-        D.stop(); if (Math.abs(c.u) < 4 && (r.hold += dt / 1.4) >= 1) { r.hold = 0; r.routeT = 0; if (r.job) { const j = r.job; r.job = null; r.rest = w.rng.range(7, 15); this.hooks.left(r, j); } else if (r.aim) { r.job = r.aim; r.aim = null; this.hooks.take(r, r.job); } }
+        D.stop(); if (r.aim) r.hold = this.hooks.board(r, r.aim, dt); else if (Math.abs(c.u) < 4) r.hold += dt / 0.6; if (r.hold >= 1) { r.hold = 0; r.routeT = 0; if (r.job) { const j = r.job; r.job = null; r.rest = w.rng.range(7, 15); this.hooks.left(r, j); } else if (r.aim) { r.job = r.aim; r.aim = null; this.hooks.take(r, r.job); } }
         c.step(dt, city, w.wet); continue;
       }
       if (d < 34 && !city.sightBlocked(c.pos.x, c.pos.z, goal.x, goal.z)) D.direct(dt, w, goal.x, goal.z, Math.max(4, d * 0.5));

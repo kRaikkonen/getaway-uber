@@ -1,0 +1,60 @@
+{
+ "id": "m3e46",
+ "name": "BMW M3 (E46)",
+ "file": "BMW_M3_E46.glb",
+ "scale": 0.899466,
+ "length": 4.492,
+ "wheelbase": 2.7178,
+ "pivots": {
+  "FL": [
+   -0.7262,
+   0.3203,
+   -1.3589
+  ],
+  "FR": [
+   0.7262,
+   0.3203,
+   -1.3589
+  ],
+  "RL": [
+   -0.7324,
+   0.3203,
+   1.3589
+  ],
+  "RR": [
+   0.7324,
+   0.3203,
+   1.3589
+  ]
+ },
+ "radius": {
+  "F": 0.3203,
+  "R": 0.3203
+ },
+ "tyre_width": {
+  "F": 0.256,
+  "R": 0.256
+ },
+ "box": [
+  [
+   -0.9474,
+   0.1297,
+   -2.1361
+  ],
+  [
+   0.9528,
+   1.3682,
+   2.3559
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.37,
+  1.97
+ ],
+ "title": "BMW M3 E46",
+ "author": "Márcio Meireles (https://sketchfab.com/marciomeireles)",
+ "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "source": "https://sketchfab.com/3d-models/bmw-m3-e46-f1b00ff37d504629b10031da32bc7497",
+ "warnings": []
+}

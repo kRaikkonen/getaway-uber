@@ -1,6 +1,7 @@
 // What a wall's drawn depth does to the light. The walls are flat; facade.ts and landmarks/material.ts work out openings, sills, caps and joints per
 // pixel and leave three numbers here, which lighting.ts reads for the same pixel. Every other material leaves them at 0 and is lit as before.
-import { Fn, abs, clamp, dot, float, floor, fract, fwidth, length, max, min, mix, property, select, sign, smoothstep, step, vec2, vec3 } from 'three/tsl';
+import { Vector4 } from 'three';
+import { Fn, abs, clamp, dot, exp, float, floor, fract, fwidth, length, max, min, mix, property, select, sign, smoothstep, step, uniform, vec2, vec3 } from 'three/tsl';
 import { LITE } from '../core/quality';
 import { U } from './kit';
 const f: any = float, v2: any = vec2, v3: any = vec3, sel: any = select;
@@ -11,13 +12,18 @@ export const CAVE: any = property('float', 'bCave');
 /** 1: a pane that mirrors the other side of the street. */
 export const GLASS: any = property('float', 'bGlass');
 
+/** Ways below the streets have no sky: the covered part of the nearest one (x0, z0, x1, z1); its ceiling's height, the place where daylight comes in (x, z), and how
+ *  strong its lamps shine beside those of a street at night (a camera set for daylight sees them no brighter than that). lighting.ts sets both. */
+export const DEN: any = uniform(new Vector4(1e6, 1e6, 1e6, 1e6)), DEN_AT: any = uniform(new Vector4(-1e4, 0, 0, 1));
+/** 0 under the sky, more and more the further p lies inside such a way. */
+export const indoors = (p: any): any => { const k: any = smoothstep(-0.25, 0.1, min(min(p.x.sub(DEN.x), DEN.z.sub(p.x)), min(p.z.sub(DEN.y), DEN.w.sub(p.z)))).mul(step(p.y, DEN_AT.x)); return k.mul(f(1).sub(exp(max(length(p.xz.sub(DEN_AT.yz)).sub(1), 0).div(-6)))); };
 /** The sun as a wall sees it: metres along and up for every metre out of the wall. */
 export const sunSlope = (Tn: any, N: any): any => { const z: any = max(dot(U.sunDir as any, N), 0.06); return clamp(v2(dot(U.sunDir as any, Tn), (U.sunDir as any).y).div(z), -5, 5); };
 /** Tilt of the surface at the rounded edges of joints of width w every period. */
 export const lean = (x: any, period: any, w: any, px: any): any => { const t: any = fract(f(x).div(period).add(0.5)).sub(0.5).mul(period), r: any = f(w).mul(1.1); return sign(t).negate().mul(smoothstep(r, r.mul(0.3), abs(t))).mul(clamp(r.div(max(px, 1e-4)).sub(0.4), 0, 1)); };
 
 /** Colour and metalness that make three's metal model give a pane its diffuse d (the room behind) and its mirror r: two sheets of glass throw back a sixth and more, nearly untinted. */
-export const pane = (d: any, tint: any, r: any): [any, any] => { const K: any = mix(v3(tint), v3(1, 1, 1), 0.6).mul(f(r).mul(1.3).add(0.075)).toVar(), c: any = d.add(K).toVar(); return [c, clamp(K.y.div(max(c.y, 1e-3)), 0, 0.97)]; };
+export const pane = (d: any, tint: any, r: any): [any, any] => { const K: any = mix(v3(tint), v3(1, 1, 1), 0.6).mul(f(r).mul(0.8).add(0.055)).toVar(), c: any = d.add(K).toVar(); return [c, clamp(K.y.div(max(c.y, 1e-3)), 0, 0.97)]; };
 
 const h1: any = Fn(([p]: any) => { const q: any = fract(v3(p.x, p.y, p.x).mul(v3(0.1031, 0.103, 0.0973))).toVar(); q.addAssign(dot(q, v3(q.y, q.z, q.x).add(33.33))); return fract(v2(q.x.add(q.y).mul(q.z), q.x.add(q.z).mul(q.y))); });
 const vn: any = Fn(([p]: any) => { const i: any = floor(p).toVar(), w: any = fract(p).toVar(), u: any = w.mul(w).mul(f(3).sub(w.mul(2))).toVar(); return mix(mix(h1(i).x, h1(i.add(v2(1, 0))).x, u.x), mix(h1(i.add(v2(0, 1))).x, h1(i.add(v2(1, 1))).x, u.x), u.y); });

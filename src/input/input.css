@@ -1,6 +1,6 @@
-#touch { position: absolute; inset: 0; z-index: 20; pointer-events: none; display: none; color: #ece9e2; font: 600 11px/1 "PingFang SC", "Microsoft YaHei UI", sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+#touch { position: absolute; inset: 0; z-index: 20; pointer-events: none; display: none; color: #f4f6f8; font: 600 10.5px/1 "DIN Alternate", Bahnschrift, "PingFang SC", "Microsoft YaHei UI", sans-serif; --acc: #29ccff; --glass: radial-gradient(circle farthest-side, rgba(5, 8, 13, .46), rgba(5, 8, 13, .3)); --rim: rgba(244, 246, 248, .26); text-shadow: 0 .6px 1.6px rgba(5, 8, 13, .6); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 #touch.on { display: block; }
-#touch .i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: miter; }
+#touch .i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: miter; }
 #touch .i .f { fill: currentColor; stroke: none; }
 #touch .steer-zone, #touch .pad-zone { position: absolute; display: none; pointer-events: auto; touch-action: none; }
 #touch.fingers .steer-zone, #touch.fingers .pad-zone { display: block; }
@@ -8,43 +8,46 @@
 #touch .pad-zone { right: 0; bottom: 0; width: calc(var(--sr) + 246px); height: calc(var(--sb) + 240px); }
 
 .rocker { position: absolute; left: var(--sl); bottom: var(--sb); width: 196px; height: 88px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; box-sizing: border-box;
-  background: rgba(8, 9, 11, .42); border: 1PX solid rgba(255, 255, 255, .16); border-radius: 44px; }
-.rocker .i { width: 32px !important; height: 32px !important; opacity: .82; }
-.rocker.down { border-color: rgba(41, 204, 255, .75); }
-.rocker .needle { position: absolute; left: 50%; top: 22px; bottom: 22px; width: 3px; margin-left: -1.5px; font-size: 14px; background: #29ccff; }
+  background: radial-gradient(ellipse farthest-side, rgba(5, 8, 13, .42), rgba(5, 8, 13, .24)); border: 1PX solid var(--rim); border-radius: 44px; transition: border-color .15s; }
+.rocker::before { content: ""; position: absolute; left: 66px; right: 66px; top: 50%; height: 1.5px; margin-top: -.75px; background: rgba(244, 246, 248, .3); }
+.rocker .i { width: 28px !important; height: 28px !important; opacity: .9; }
+.rocker.down { border-color: rgba(244, 246, 248, .6); }
+.rocker .needle { position: absolute; left: 50%; top: 32px; bottom: 32px; width: 3px; margin-left: -1.5px; font-size: 14px; background: var(--acc); }
 
-.pad { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; background: rgba(8, 9, 11, .42); border: 1PX solid rgba(255, 255, 255, .16); border-radius: 10px; white-space: nowrap; }
-.pad b { font-weight: 600; letter-spacing: .06em; opacity: .9; }
-.pad.down { background: rgba(41, 204, 255, .88); border-color: #a5eaff; color: #14100a; }
-.pad.empty { opacity: .45; }
+.pad { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; background: var(--glass); border: 1PX solid var(--rim); border-radius: 12px; white-space: nowrap; transition: background-color .12s, border-color .12s, color .12s; }
+.pad b { font-weight: 600; letter-spacing: .03em; opacity: .84; }
+.pad.down { background: rgba(244, 246, 248, .9); border-color: #fff; color: #0b0f15; text-shadow: none; }
+.pad.empty { opacity: .42; }
 .pad.gas { right: var(--sr); bottom: var(--sb); width: 92px; height: 136px; }
 .pad.brake { right: calc(var(--sr) + 100px); bottom: var(--sb); width: 84px; height: 64px; }
 .pad.drift { right: calc(var(--sr) + 100px); bottom: calc(var(--sb) + 72px); width: 84px; height: 64px; }
 .pad.nitro, .pad.smoke, .pad.camera, .pad.engine { border-radius: 50%; }
 .pad.nitro { right: calc(var(--sr) + 14px); bottom: calc(var(--sb) + 146px); width: 64px; height: 64px; gap: 1px; border-color: transparent; }
-.pad.nitro .ring { position: absolute; inset: 0; transform: rotate(-90deg); fill: none; stroke: rgba(255, 255, 255, .16); stroke-width: 2.5; }
-.pad.nitro .ring .v { stroke: #29ccff; stroke-dasharray: 100; }
+.pad.nitro .ring { position: absolute; inset: 0; transform: rotate(-90deg); fill: none; stroke: rgba(244, 246, 248, .26); stroke-width: 2; }
+.pad.nitro .ring .v { stroke: var(--acc); stroke-dasharray: 100; stroke-width: 2.6; }
 .pad.smoke { right: calc(var(--sr) + 88px); bottom: calc(var(--sb) + 148px); width: 48px; height: 48px; }
 .pad.smoke b, .pad.camera b { display: none; }
-.pad.smoke em { position: absolute; right: -3px; top: -3px; min-width: 17px; height: 17px; line-height: 17px; text-align: center; border-radius: 9px; background: #ece9e2; color: #0b0c0e; font: 700 12px/17px "DIN Alternate", Bahnschrift, "Roboto Condensed", sans-serif; }
+.pad.smoke em { position: absolute; right: -3px; top: -3px; min-width: 16px; height: 16px; text-align: center; border-radius: 8px; background: #f4f6f8; color: #0b0f15; font: 700 11px/16px "DIN Alternate", Bahnschrift, "Roboto Condensed", sans-serif; text-shadow: none; }
 .pad.engine { right: calc(var(--sr) + 146px); bottom: calc(var(--sb) + 146px); width: 48px; height: 48px; overflow: hidden; }
 .pad.engine b { display: none; }
-.pad.engine u { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #fff; transform: scaleX(0); transform-origin: 0 50%; }
+.pad.engine u { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #fff; transform: scaleX(0); transform-origin: 0 50%; }
 .pad.camera { right: calc(var(--sr) + 194px); bottom: calc(var(--sb) + 92px); width: 44px; height: 44px; }
-#touch.stalled .pad.engine { width: 92px; height: 92px; right: calc(var(--sr) + 140px); bottom: calc(var(--sb) + 144px); background: rgba(214, 32, 32, .92); border: 2px solid #fff; color: #fff; animation: crank .44s steps(2, jump-none) infinite; }
+#touch.stalled .pad.engine { width: 92px; height: 92px; right: calc(var(--sr) + 140px); bottom: calc(var(--sb) + 144px); background: rgba(196, 40, 30, .9); border: 1.5px solid #fff; color: #fff; animation: crank .44s steps(2, jump-none) infinite; }
 #touch.stalled .pad.engine .i { width: 34px; height: 34px; }
 #touch.stalled .pad.engine b { display: block; font-size: 15px; opacity: 1; }
-#touch.stalled .pad.engine.down { background: #29ccff; animation: none; }
+#touch.stalled .pad.engine.down { background: #f4f6f8; color: #0b0f15; animation: none; }
 #touch.stalled .pad.camera { visibility: hidden; }
 @keyframes crank { from { opacity: 1; } to { opacity: .62; } }
 
 #touch .ctx { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--sb) + 42px); display: flex; gap: 8px; }
 #touch.fingers .ctx { left: var(--sl); transform: none; bottom: calc(var(--sb) + 98px); }
-#touch .cx { display: none; align-items: center; gap: 8px; height: 46px; padding: 0 16px 0 12px; border: 1PX solid rgba(255, 255, 255, .3); border-radius: 4px; background: rgba(8, 9, 11, .82); color: #ece9e2; font: 600 13px/1 "PingFang SC", "Microsoft YaHei UI", sans-serif; white-space: nowrap; pointer-events: auto; touch-action: none; cursor: pointer; animation: cxin .2s ease-out; }
+#touch .cx { display: none; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 14px; border: 0; border-radius: 20px; background: rgba(5, 8, 13, .58); color: #f4f6f8; font: 600 13px/1 "DIN Alternate", Bahnschrift, "PingFang SC", "Microsoft YaHei UI", sans-serif; white-space: nowrap; pointer-events: auto; touch-action: none; cursor: pointer; animation: cxin .18s ease-out; transition: background-color .12s, color .12s; }
+#touch .cx .i { width: 19px; height: 19px; }
 #touch .cx.show { display: flex; }
-#touch .cx.gold { border-color: #e3b95b; color: #f6d487; background: rgba(26, 19, 6, .9); }
-#touch .cx:active { background: #29ccff; color: #14100a; }
-#touch .cx kbd { font: 700 12px/18px Bahnschrift, "DIN Alternate", sans-serif; min-width: 18px; text-align: center; border: 1PX solid currentColor; border-radius: 3px; opacity: .7; }
+#touch .cx.gold .i { color: #ffcf4a; }
+#touch .cx:active { background: #f4f6f8; color: #0b0f15; text-shadow: none; }
+#touch .cx kbd { font: 600 11.5px/18px "DIN Alternate", Bahnschrift, sans-serif; min-width: 18px; margin-left: 2px; text-align: center; background: rgba(244, 246, 248, .92); color: #0b0f15; text-shadow: none; border-radius: 3.5px; }
+#touch:not(.fingers) .cx { height: 32px; border-radius: 16px; padding: 0 9px 0 14px; }
 #touch.fingers .cx kbd { display: none; }
 @keyframes cxin { from { opacity: 0; transform: translateY(8px); } }
 @media (orientation: portrait) {
@@ -52,8 +55,9 @@
   .rocker { width: 164px; }
   #touch .ctx, #touch.fingers .ctx { left: 50%; right: auto; transform: translateX(-50%); bottom: calc(var(--sb) + 342px); flex-direction: column; }
 }
-#touch .tips { display: none; position: absolute; left: var(--sl); bottom: calc(var(--sb) + 158px); background: rgba(5, 8, 13, .72); border-left: 2.5px solid #29ccff; transform-origin: 0 100%; } #touch.on .tips.on { display: block; }
-#touch .tips button { display: flex; align-items: center; gap: 8px; width: 100%; height: 28px; padding: 0 10px 0 12px; border: 0; background: none; color: #ece9e2; font: inherit; font-size: 12px; pointer-events: auto; cursor: pointer; } #touch .tips button:hover { background: rgba(41, 204, 255, .16); }
-#touch .tips kbd { padding: 0 6px; font: 700 11px/17px Bahnschrift, "DIN Alternate", sans-serif; background: rgba(255, 255, 255, .15); color: #fff; } #touch .tips button .i { margin-left: auto; font-size: 13px; transform: rotate(-90deg); transition: transform .18s; } #touch .tips.open button .i { transform: rotate(90deg); }
-#touch .tips > div { display: none; padding: 2px 14px 10px 12px; } #touch .tips.open > div { display: block; animation: tipin .2s; } @keyframes tipin { from { opacity: 0; transform: translateY(8px); } }
+#touch .tips { display: none; position: absolute; left: var(--sl); bottom: calc(var(--sb) + 156px); border-radius: 6px; transform-origin: 0 100%; transition: background-color .16s; } #touch.on .tips.on { display: block; }
+#touch .tips button { display: flex; align-items: center; gap: 8px; width: 100%; height: 26px; padding: 0 2px; border: 0; background: none; color: #f4f6f8; font: inherit; font-size: 12px; pointer-events: auto; cursor: pointer; opacity: .82; transition: opacity .15s; } #touch .tips button:hover { opacity: 1; } #touch .tips.open { background: rgba(5, 8, 13, .58); } #touch .tips.open button { padding: 0 12px; height: 32px; opacity: 1; } #touch .tips button b { order: 1; font-weight: 600; text-shadow: 0 0 6px rgba(5, 8, 13, .5), 0 .6px 1.6px rgba(5, 8, 13, .7); }
+#touch .tips kbd { min-width: 17px; padding: 0 5px; text-align: center; font: 600 11px/17px "DIN Alternate", Bahnschrift, sans-serif; background: rgba(244, 246, 248, .92); color: #0b0f15; border-radius: 3.5px; text-shadow: none; } #touch .tips button .i { order: 2; margin-left: auto; width: 11px; height: 11px; transform: rotate(-90deg); transition: transform .18s; } #touch .tips.open button .i { transform: rotate(90deg); }
+#touch .tips > div { display: none; padding: 0 16px 10px 12px; } #touch .tips.open > div { display: block; animation: tipin .16s ease-out; } @keyframes tipin { from { opacity: 0; transform: translateY(8px); } }
+#touch .tips .keys2 { gap: 3px; font-size: 12px; } #touch .tips .keys2 div { height: 21px; } #touch .tips .keys2 dt { min-width: 56px; font: 600 10.5px/17px "DIN Alternate", Bahnschrift, "PingFang SC", "Microsoft YaHei UI", sans-serif; background: rgba(244, 246, 248, .16); color: #f4f6f8; border-radius: 3.5px; } #touch .tips .keys2 dd { color: rgba(244, 246, 248, .84); font-weight: 500; }
 @media (max-height: 480PX) { #touch .tips { transform: scale(.72); } }

@@ -3,8 +3,8 @@
 import { squeezer } from './squeeze';
 const LIST: [string, boolean, boolean, number?][] = [   // file, sRGB, the fourth channel counts, width
   ['/city/tex/albedo_512.jpg', true, false], ['/city/tex/surface_512.jpg', false, false], ['/city/tex/street.png', false, true], ['/city/tex/signs.png', true, true], ['/city/tex/leaf.png', false, true], ['/city/tex/treecards.png', false, true],
-  ['/city/tex/far_half.jpg', true, false], ['/city/tex/far_n.jpg', false, false], ['/city/tex/yard_half.jpg', true, false, 3212], ['/city/skyvis.png', false, true, 3212], ['/render/sky_day.jpg', false, false], ['/render/sky_cloud_half.jpg', false, false], ['/fx/TyreSmoke_Pos.webp', false, true, 1024], ['/fx/TyreSmoke_Neg.webp', false, true, 1024],
-  ...['altima', 'a3rally', 'bmw', 'mazda3', 'wrx'].map((c): [string, boolean, boolean] => [`/vehicle/${c}.webp`, true, true]), ...['s3', 's4', 'suv', 'a3rally.paint'].map((c): [string, boolean, boolean] => [`/vehicle/${c}.webp`, true, false]),
+  ['/city/tex/ridge.jpg', true, false], ['/city/tex/ridge_n.jpg', false, false], ['/city/tex/yard_half.jpg', true, false, 3212], ['/city/skyvis.png', false, true, 3212], ['/render/sky_clouds.jpg', false, false], ['/render/sky_cloud_half.jpg', false, false], ['/fx/TyreSmoke_Pos.webp', false, true, 1024], ['/fx/TyreSmoke_Neg.webp', false, true, 1024],
+  ...['altima', 'a3rally', 'bmw', 'mazda3', 'wrx', 'm5', 'a7l'].map((c): [string, boolean, boolean] => [`/vehicle/${c}.webp`, true, true]), ...['s3', 's4', 'a3rally.paint'].map((c): [string, boolean, boolean] => [`/vehicle/${c}.webp`, true, false]),
 ];
 (async () => {
   const a = (await navigator.gpu.requestAdapter({ forceFallbackAdapter: true }))!, device = await a.requestDevice({ requiredFeatures: ['texture-compression-astc' as GPUFeatureName] }), out: string[] = [], made: GPUBuffer[] = [], B = device.createBuffer.bind(device);

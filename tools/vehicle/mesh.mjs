@@ -130,3 +130,82 @@ export function dropBits(g, size) {
   for (let t = 0; t < g.idx.length; t += 3) { const a = find(g.idx[t]); par[find(g.idx[t + 1])] = a; par[find(g.idx[t + 2])] = a; } const box = new Map(); for (const i of g.idx) { const r = find(i), b = box.get(r) ?? box.set(r, [9, 9, 9, -9, -9, -9]).get(r); for (let k = 0; k < 3; k++) { b[k] = Math.min(b[k], g.pos[3 * i + k]); b[k + 3] = Math.max(b[k + 3], g.pos[3 * i + k]); } }
   const idx = []; for (let t = 0; t < g.idx.length; t += 3) { const b = box.get(find(g.idx[t])); if (Math.max(b[3] - b[0], b[4] - b[1], b[5] - b[2]) >= size) idx.push(g.idx[t], g.idx[t + 1], g.idx[t + 2]); } return { ...g, idx: Uint32Array.from(idx) };
 }
+/** Better edge flow without moving a vertex: turns the diagonal of two neighbouring triangles where the other one follows the surface
+ *  (the vertex normals) more closely or makes better shaped triangles, as long as the two diagonals lie within gap metres of each other. */
+export function flow(g, gap = 4e-4, rounds = 6) {
+  const p = g.pos, N = g.nrm, I = g.idx.slice(), T = I.length / 3, nv = p.length / 3; let turned = 0;
+  const nrm = (a, b, c) => { const ux = p[3 * b] - p[3 * a], uy = p[3 * b + 1] - p[3 * a + 1], uz = p[3 * b + 2] - p[3 * a + 2], wx = p[3 * c] - p[3 * a], wy = p[3 * c + 1] - p[3 * a + 1], wz = p[3 * c + 2] - p[3 * a + 2]; return [uy * wz - uz * wy, uz * wx - ux * wz, ux * wy - uy * wx]; };
+  const len = (a, b) => Math.hypot(p[3 * a] - p[3 * b], p[3 * a + 1] - p[3 * b + 1], p[3 * a + 2] - p[3 * b + 2]);
+  // how bad a triangle is: its face off the normals of its corners, and its shape (longest side over height)
+  const bad = (a, b, c) => {
+    const n = nrm(a, b, c), A = Math.hypot(...n); if (A < 1e-12) return 1e3; let off = 0; for (const v of [a, b, c]) off = Math.max(off, 1 - (n[0] * N[3 * v] + n[1] * N[3 * v + 1] + n[2] * N[3 * v + 2]) / A);
+    const L = Math.max(len(a, b), len(b, c), len(c, a)); return off * 60 + Math.min(12, (L * L) / A) * 0.12;
+  };
+  const cost = Float64Array.from({ length: T }, (_, t) => bad(I[3 * t], I[3 * t + 1], I[3 * t + 2]));
+  for (let r = 0; r < rounds; r++) {
+    const E = new Map(); for (let t = 0; t < T; t++) for (let k = 0; k < 3; k++) { const a = I[3 * t + k], b = I[3 * t + ((k + 1) % 3)], q = Math.min(a, b) * nv + Math.max(a, b), e = E.get(q); if (e === undefined) E.set(q, 3 * t + k); else E.set(q, typeof e === 'number' && e >= 0 ? [e, 3 * t + k] : -1); }
+    const busy = new Uint8Array(T); let n = 0;
+    for (const e of E.values()) {
+      if (typeof e === 'number') continue; const [h, j] = e, t = (h / 3) | 0, u = (j / 3) | 0; if (busy[t] || busy[u] || t === u) continue;
+      const a = I[h], b = I[3 * t + ((h % 3) + 1) % 3], c = I[3 * t + ((h % 3) + 2) % 3], d = I[3 * u + ((j % 3) + 2) % 3]; if (I[j] !== b || c === d) continue;   // a-b shared, c and d across
+      if (E.has(Math.min(c, d) * nv + Math.max(c, d))) continue; const was = cost[t] + cost[u], x = bad(a, d, c), y = bad(d, b, c); if (x + y > was - 0.05) continue;
+      const n1 = nrm(a, d, c), n2 = nrm(d, b, c), m = nrm(a, b, c), o = nrm(b, a, d), dot = (q, w) => q[0] * w[0] + q[1] * w[1] + q[2] * w[2]; if (dot(n1, n2) <= 0 || dot(n1, m) <= 0 || dot(n2, m) <= 0 || dot(n1, o) <= 0) continue;
+      // the distance of the two diagonals
+      const s = [0, 1, 2].map((k) => p[3 * b + k] - p[3 * a + k]), w = [0, 1, 2].map((k) => p[3 * d + k] - p[3 * c + k]), cr = [s[1] * w[2] - s[2] * w[1], s[2] * w[0] - s[0] * w[2], s[0] * w[1] - s[1] * w[0]], l = Math.hypot(...cr); if (l < 1e-12) continue;
+      if (Math.abs((p[3 * c] - p[3 * a]) * cr[0] + (p[3 * c + 1] - p[3 * a + 1]) * cr[1] + (p[3 * c + 2] - p[3 * a + 2]) * cr[2]) / l > gap && was < 100) continue;
+      I[3 * t] = a; I[3 * t + 1] = d; I[3 * t + 2] = c; I[3 * u] = d; I[3 * u + 1] = b; I[3 * u + 2] = c; cost[t] = x; cost[u] = y; busy[t] = busy[u] = 1; n++;
+    }
+    turned += n; if (n < T * 5e-4) break;
+  }
+  return Object.defineProperty({ ...g, idx: I }, 'turned', { value: turned, enumerable: false });
+}
+/** One curved subdivision (PN triangles): every edge longer than min metres gets a middle on the surface its normals describe. Edges that
+ *  several triangles or sheets share get one middle, so nothing opens up. */
+export function curve(g, min = 0.03, most = 0.004) {
+  const p = g.pos, N = g.nrm, n = p.length / 3, by = new Map(), pid = new Int32Array(n); for (let i = 0; i < n; i++) { const k = `${Math.round(p[3 * i] * 5e3)},${Math.round(p[3 * i + 1] * 5e3)},${Math.round(p[3 * i + 2] * 5e3)}`; let q = by.get(k); if (q === undefined) by.set(k, (q = i)); pid[i] = q; }
+  const P = [...p], Q = [...N], U = [...g.uv], M = [...g.mat], mid = new Map(), shared = new Map(), I = [], ek = (a, b) => (a < b ? a * n + b : b * n + a);
+  const middle = (a, b) => {   // the vertex half way (per sheet), and what it asks of the edge
+    const k = ek(a, b); if (mid.has(k)) return mid.get(k); const d = [0, 1, 2].map((c) => p[3 * b + c] - p[3 * a + c]), L = Math.hypot(...d); let v = -1;
+    if (L > min) {
+      const wa = d[0] * N[3 * a] + d[1] * N[3 * a + 1] + d[2] * N[3 * a + 2], wb = -(d[0] * N[3 * b] + d[1] * N[3 * b + 1] + d[2] * N[3 * b + 2]), off = [0, 1, 2].map((c) => (-wa * N[3 * a + c] - wb * N[3 * b + c]) / 8), l = Math.hypot(...off), lim = Math.min(most, L * 0.06), s = l > lim ? lim / l : 1;
+      const f = (2 * (d[0] * (N[3 * a] + N[3 * b]) + d[1] * (N[3 * a + 1] + N[3 * b + 1]) + d[2] * (N[3 * a + 2] + N[3 * b + 2]))) / (L * L), h = [0, 1, 2].map((c) => N[3 * a + c] + N[3 * b + c] - f * d[c]), hl = Math.hypot(...h) || 1, m = [0, 1, 2].map((c) => 0.25 * (N[3 * a + c] + N[3 * b + c]) + (0.5 * h[c]) / hl), ml = Math.hypot(...m) || 1;
+      v = P.length / 3; for (let c = 0; c < 3; c++) { P.push((p[3 * a + c] + p[3 * b + c]) / 2 + off[c] * s); Q.push(m[c] / ml); } for (let c = 0; c < 2; c++) U.push((g.uv[2 * a + c] + g.uv[2 * b + c]) / 2); M.push(g.mat[a]);
+      const e = ek(pid[a], pid[b]); (shared.get(e) ?? shared.set(e, []).get(e)).push(v);
+    }
+    mid.set(k, v); return v;
+  };
+  for (let t = 0; t < g.idx.length; t += 3) {
+    const v = [g.idx[t], g.idx[t + 1], g.idx[t + 2]], m = [middle(v[0], v[1]), middle(v[1], v[2]), middle(v[2], v[0])], c = m.filter((x) => x >= 0).length;
+    if (c === 3) I.push(v[0], m[0], m[2], m[0], v[1], m[1], m[2], m[1], v[2], m[0], m[1], m[2]); else if (!c) I.push(...v);
+    else if (c === 1) { const k = m.findIndex((x) => x >= 0), a = v[k], b = v[(k + 1) % 3], d = v[(k + 2) % 3]; I.push(a, m[k], d, m[k], b, d); }
+    else { const k = m.findIndex((x) => x < 0), a = v[k], b = v[(k + 1) % 3], d = v[(k + 2) % 3], e = m[(k + 1) % 3], f = m[(k + 2) % 3]; I.push(e, d, f, a, b, e, a, e, f); }   // a-b whole
+  }
+  for (const l of shared.values()) if (l.length > 1) { const a = [0, 1, 2].map((c) => l.reduce((s, v) => s + P[3 * v + c], 0) / l.length); for (const v of l) for (let c = 0; c < 3; c++) P[3 * v + c] = a[c]; }
+  return { pos: Float32Array.from(P), nrm: Float32Array.from(Q), uv: Float32Array.from(U), mat: Uint16Array.from(M), idx: Uint32Array.from(I) };
+}
+/** Triangles thinner than 1 : 20, and corners more than 12 degrees off their face, in percent. */
+export function shape(g) { const p = g.pos; let thin = 0, off = 0; for (let t = 0; t < g.idx.length; t += 3) { const v = [g.idx[t], g.idx[t + 1], g.idx[t + 2]], e = [0, 1, 2].map((k) => [0, 1, 2].map((c) => p[3 * v[(k + 1) % 3] + c] - p[3 * v[k] + c])), n = [e[0][1] * e[1][2] - e[0][2] * e[1][1], e[0][2] * e[1][0] - e[0][0] * e[1][2], e[0][0] * e[1][1] - e[0][1] * e[1][0]], A = Math.hypot(...n) || 1e-12, L = Math.max(...e.map((x) => Math.hypot(...x))); if ((L * L) / A > 20) thin++; if (v.some((i) => (n[0] * g.nrm[3 * i] + n[1] * g.nrm[3 * i + 1] + n[2] * g.nrm[3 * i + 2]) / A < 0.978)) off++; } const T = g.idx.length / 300; return `thin ${(thin / T).toFixed(1)}% bent ${(off / T).toFixed(1)}%`; }
+// ---- what the cars in the distance are: their outer shell and four wheels, nothing else
+/** Blocks for a depth map that stop the eye where nothing of the shell is left to see: in the arches behind the wheels, behind the grille, in the cabin. pivots of the wheels, their radius and width, the car's box. */
+export function plugs({ pivots, radius, tyreW, box }) {
+  const P = [], I = [], n = 28, [a, z] = box, mid = (a[2] + z[2]) / 2;
+  for (const w of pivots) { const s = Math.sign(w[0]), x1 = w[0] - s * tyreW * 0.42, x0 = s * 0.3, b = P.length / 3; for (let i = 0; i < n; i++) { const q = (i / n) * 2 * Math.PI, y = w[1] + Math.sin(q) * radius * 1.3, v = w[2] + Math.cos(q) * radius * 1.3; P.push(x1, y, v, x0, y, v); } P.push(x1, w[1], w[2]); for (let i = 0; i < n; i++) { const p = b + 2 * i, q = b + 2 * ((i + 1) % n); I.push(p, q, p + 1, q, q + 1, p + 1, p, q, b + 2 * n); } }
+  for (const [x, y0, y1, z0, z1] of [[0.52, 0.2, 0.7, a[2] + 0.12, z[2] - 0.14], [0.6, 0.2, z[1] * 0.72, mid - 0.5, mid + 0.9]]) { const b = P.length / 3; for (const u of [-x, x]) for (const v of [y0, y1]) for (const w of [z0, z1]) P.push(u, v, w); for (const f of [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]]) I.push(b + f[0], b + f[1], b + f[2], b + f[0], b + f[2], b + f[3]); }
+  return { pos: Float32Array.from(P), idx: Uint32Array.from(I) };
+}
+/** Only the triangles one sees from beside or above, and none of those inside a wheel's arch. */
+export function outside(g, dm, { pivots, radius, tyreW }, tol = 0.012) {
+  const p = g.pos, idx = [], maps = dm.maps.filter((m) => m.d[1] > -0.04);
+  for (let t = 0; t < g.idx.length; t += 3) {
+    const [a, b, c] = [3 * g.idx[t], 3 * g.idx[t + 1], 3 * g.idx[t + 2]], u = [0, 1, 2].map((k) => p[b + k] - p[a + k]), v = [0, 1, 2].map((k) => p[c + k] - p[a + k]), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...n) || 1, m = [0, 1, 2].map((k) => (p[a + k] + p[b + k] + p[c + k]) / 3);
+    if (n[1] / l < -0.75) continue; if (pivots.some((w) => { const y = m[1] - w[1], z = m[2] - w[2], r = Math.hypot(y, z); if (w[0] * m[0] < 0 || r > radius * 1.34) return false; const deep = Math.abs(m[0]) < Math.abs(w[0]) - tyreW * 0.3; return deep || (n[1] * y + n[2] * z) / (l * r) < -0.6; })) continue;   // (the plug behind the wheel, and the arch's own inside, which looks at the axle)
+    const spots = [m, ...[a, b, c].map((q) => [0, 1, 2].map((k) => (p[q + k] + m[k]) / 2))]; let seen = 0; for (const q of maps) { if ((q.d[0] * n[0] + q.d[1] * n[1] + q.d[2] * n[2]) / l < 0.08) continue; for (const s of spots) if (dm.probe(q, s[0] + (n[0] / l) * 0.006, s[1] + (n[1] / l) * 0.006, s[2] + (n[2] / l) * 0.006) > -tol) { seen++; break; } if (seen > 1) break; } if (seen > 1) idx.push(g.idx[t], g.idx[t + 1], g.idx[t + 2]);
+  }
+  return { ...g, idx: Uint32Array.from(idx) };
+}
+/** A black band round the upper part of each wheel, just inside its face: with the arches' insides gone one would look through the car there. */
+export function bands({ pivots, radius, tyreW }, n = 9) {
+  const pos = [], nrm = [], idx = []; for (const w of pivots) { const s = Math.sign(w[0]), x = w[0] + s * tyreW * 0.22, b = pos.length / 3; for (let i = 0; i <= n; i++) { const a = -0.35 + (i / n) * (Math.PI + 0.7); for (const r of [0.93, 1.32]) { pos.push(x, Math.max(0.2, w[1] + Math.sin(a) * radius * r), w[2] + Math.cos(a) * radius * r); nrm.push(s, 0, 0); } } for (let i = 0; i < n; i++) { const [p, q, r, t] = [0, 1, 2, 3].map((k) => b + 2 * i + k); idx.push(...(s > 0 ? [p, r, q, q, r, t] : [p, q, r, q, t, r])); } }
+  const u = [1, 2].map((k) => pos.slice(3 * idx[k], 3 * idx[k] + 3).map((v, i) => v - pos[3 * idx[0] + i])), nx = u[0][1] * u[1][2] - u[0][2] * u[1][1]; if (nx * nrm[3 * idx[0]] < 0) for (let i = 0; i < idx.length; i += 3) [idx[i + 1], idx[i + 2]] = [idx[i + 2], idx[i + 1]];
+  return { pos: Float32Array.from(pos), nrm: Float32Array.from(nrm), uv: new Float32Array((pos.length / 3) * 2), mat: new Uint16Array(pos.length / 3), idx: Uint32Array.from(idx) };
+}

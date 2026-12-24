@@ -1,0 +1,64 @@
+{
+ "id": "tahoepd",
+ "name": "2021 Chevrolet Tahoe (unmarked police)",
+ "file": "Chevrolet_Tahoe_Z71_2021.glb",
+ "scale": 0.009977,
+ "length": 5.352,
+ "wheelbase": 3.0502,
+ "pivots": {
+  "FL": [
+   -0.8412,
+   0.4117,
+   -1.5251
+  ],
+  "FR": [
+   0.8412,
+   0.4117,
+   -1.5251
+  ],
+  "RL": [
+   -0.8738,
+   0.4117,
+   1.5251
+  ],
+  "RR": [
+   0.8738,
+   0.4117,
+   1.5251
+  ]
+ },
+ "radius": {
+  "F": 0.4117,
+  "R": 0.4117
+ },
+ "tyre_width": {
+  "F": 0.277,
+  "R": 0.277
+ },
+ "box": [
+  [
+   -1.1666,
+   0.3249,
+   -2.5042
+  ],
+  [
+   1.1598,
+   1.9708,
+   2.8478
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.84,
+  2.79
+ ],
+ "title": "2021 Unmarked Chevrolet Tahoe Z71 Premier Unit",
+ "author": "Emmanual Robinson, Jr. (https://sketchfab.com/3001105)",
+ "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2021-unmarked-chevrolet-tahoe-z71-premier-unit-298b079768eb47948421a40a3311868b",
+ "warnings": [
+  "no material is called paint: took Dark_Ash_Metallic (30.4 m2 seen)",
+  "no mirror glass",
+  "guessed: SideSteps -> black (2.73 m2), material -> black (0.18 m2), Color_M08 -> black (0.12 m2)"
+ ]
+}

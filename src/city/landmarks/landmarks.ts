@@ -84,6 +84,23 @@ export class Landmarks {
     for (const q of this.parts) { const h = q.head, [x0, z0, w, n] = h.roof, base = (h.ground - BASE + h.lift) * 100; for (let j = 0; j < n; j++) for (let i = 0; i < w; i++) { const v = q.roof[j * w + i], a = x0 - d.x0 + i, b = z0 - d.z0 + j; if (v > 50 && a >= 0 && b >= 0 && a < d.w1 && b < d.h1) { const k = b * d.w1 + a, y = Math.min(65535, Math.max(0, base + v)); if (y > d.roofs[k]) d.roofs[k] = y; } } }
   }
 
+  /** For the sun's map (render/sunMap.ts): the whole ones where they are drawn whole, the simple shapes of all others. */
+  casters() {
+    const src = [this.nearGeo, this.farGeo], ver = { n: 0 }, copy = (g: THREE.BufferGeometry, ix: THREE.BufferAttribute) => { const q = new THREE.BufferGeometry(); for (const k in g.attributes) q.setAttribute(k, g.attributes[k]); q.setIndex(ix); q.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6); return q; };
+    const all = new Uint32Array(this.parts.reduce((s, q) => s + q.far.length, 0)), at: number[] = []; let o = 0; for (const q of this.parts) { at.push(o); all.set(q.far, o); o += q.far.length; }
+    const near = copy(src[0], src[0].index!), far = copy(src[1], new THREE.BufferAttribute(all, 1)), position = (this.farMesh.material as any).positionNode; this.changed = () => ver.n++;
+    const inside = (q: Part, x0: number, z0: number, x1: number, z1: number) => q.box[3] > x0 && q.box[0] < x1 && q.box[5] > z0 && q.box[2] < z1;
+    return [
+      { geometry: near, position, version: () => ver.n, pick: (x0: number, z0: number, x1: number, z1: number) => { near.groups = this.parts.filter((q) => q.on && q.slot && inside(q, x0, z0, x1, z1)).map((q) => ({ start: q.slot!.i, count: q.slot!.in, materialIndex: 0 })); } },
+      { geometry: far, position, version: () => 0, pick: (x0: number, z0: number, x1: number, z1: number) => { far.groups = []; this.parts.forEach((q, i) => { if (!(q.on && q.slot) && inside(q, x0, z0, x1, z1)) far.groups.push({ start: at[i], count: q.far.length, materialIndex: 0 }); }); } },
+    ];
+  }
+  /** The simple shapes of all of them, for the cars' mirror. */
+  simple() {
+    const g = new THREE.BufferGeometry(), all = new Uint32Array(this.parts.reduce((s, q) => s + q.far.length, 0)), at: number[] = []; for (const k in this.farGeo.attributes) g.setAttribute(k, this.farGeo.attributes[k]); let o = 0; for (const q of this.parts) { at.push(o); all.set(q.far, o); o += q.far.length; } g.setIndex(new THREE.BufferAttribute(all, 1)); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6);
+    return { geometry: g, position: null, version: () => 0, pick: (x0: number, z0: number, x1: number, z1: number, _fine: boolean) => { g.groups = []; this.parts.forEach((q, i) => { const b = q.box; if (b[3] > x0 && b[0] < x1 && b[5] > z0 && b[2] < z1) g.groups.push({ start: at[i], count: q.far.length, materialIndex: 0 }); }); } };
+  }
+  private changed: () => void = () => {}; private shown = '';
   /** Nothing on its way any more: what is near is drawn whole (for pictures). */
   get settled() { return !this.busy && !this.stale && this.wanted.every((q) => q.slot || q.vain); }
   private off(q: Part) { const b = q.box, s = this.sight, x = Math.max(b[0] - s.x, s.x - b[3], 0), z = Math.max(b[2] - s.z, s.z - b[5], 0); return Math.sqrt(x * x + z * z); }
@@ -112,7 +129,7 @@ export class Landmarks {
     const s = this.sight, d = (q: Part) => this.off(q);
     this.wanted = this.parts.filter((q) => { q.vain = false; return d(q) < this.ahead; }).sort((a, b) => d(a) - d(b)); if (this.wanted.length > this.many) this.wanted.length = this.many; void this.bring();
     this.order.length = 0; for (const q of this.parts) if (q.slot && d(q) < this.near * (q.on ? 1.1 : 1)) this.order.push(q); this.order.sort((a, b) => d(a) - d(b)); if (this.order.length > this.most) this.order.length = this.most;
-    for (const q of this.parts) q.on = false; for (const q of this.order) q.on = true;
+    for (const q of this.parts) q.on = false; for (const q of this.order) q.on = true; { const k = this.parts.map((q) => (q.on ? q.n + '.' + q.slot!.i : '')).join(''); if (k !== this.shown) { this.shown = k; this.changed(); } }
     const g = this.nearGeo.groups; g.length = 0; for (const q of this.order) { const b = q.box; if (s.sees(b[0], b[1], b[2], b[3], b[4], b[5], 3)) { const r = this.pool[g.length]; r.start = q.slot!.i; r.count = q.slot!.in; g.push(r); } }
     // the far ones in view, with a wide margin that is wider still for leaving: turning the head changes the list rarely
     let key = ''; for (const q of this.parts) { const b = q.box; q.seen = !q.on && d(q) <= this.reach && s.sees(b[0], b[1], b[2], b[3], b[4], b[5], q.seen ? 110 : 40); key += q.seen ? '1' : '0'; }

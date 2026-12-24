@@ -2,6 +2,7 @@
 // metres). Only the light sources themselves - rings, bars, LED cells, projector lenses - never a whole lamp cluster.
 // front map: R low beam (below FOG_TOP: the fog lamps), G daytime light, B high beam; rear map: R tail, G brake, B reversing. |x| mirrors.
 /** The front map starts lower, for the fog lamps: what is drawn in it below FOG_TOP (red channel) is theirs. */
+import { MORE } from './more.ts';
 export const PANEL = { x: 0.96, y0: 0.45, front: 0.66, rear: 0.96, frontY0: 0.27 };
 export const FOG_TOP = 0.45;
 export type P = [number, number];
@@ -32,6 +33,7 @@ const LED: P3 = [0.93, 0.98, 1.08], XENON: P3 = [0.9, 0.98, 1.16], HALOGEN: P3 =
 const RED: P3 = [1, 0.012, 0.008], BULB_RED: P3 = [1, 0.03, 0.008], WHITE: P3 = [1, 0.97, 0.92];
 const box = (x0: number, y0: number, x1: number, y1: number, slant = 0): Shape => ({ t: 'cell', p: [[x0, y0], [x1, y0], [x1 + slant, y1], [x0 + slant, y1]] });
 
+const quad = (q: number[]): Shape => ({ t: 'cell', p: [0, 2, 4, 6].map((i): P => [q[i], q[i + 1]]) });
 const pixels = (x0: number, y0: number, w: number, h: number, nx: number, ny: number): Lit[] => {
   const o: Lit[] = [];
   // the S3's signature: the cells brighten outwards and upwards
@@ -84,6 +86,33 @@ export const LAMPS: Record<string, LampArt> = {
       { ch: 1, s: { t: 'line', p: [[0, 1.281], [0.195, 1.279]], w: 0.012 } },
     ],
     low: LED, high: LED, drl: LED, tail: RED, brake: RED, reverse: WHITE, drlWithLow: 0.7, low0: [0.692, 0.682], high0: [0.585, 0.677], rear0: [0.68, 0.86],
+  },
+  m5: {
+    front: [
+      { ch: 1, s: { t: 'line', p: [[0.80, 0.712], [0.829, 0.748], [0.823, 0.790], [0.802, 0.792]], w: 0.013 } }, { ch: 1, s: { t: 'line', p: [[0.661, 0.695], [0.688, 0.730], [0.683, 0.768], [0.664, 0.771]], w: 0.013 } },
+      { ch: 0, s: { t: 'lens', c: [0.757, 0.749], r: 0.02 } }, { ch: 0, k: 0.9, s: { t: 'lens', c: [0.619, 0.734], r: 0.02 } }, { ch: 2, s: { t: 'lens', c: [0.619, 0.734], r: 0.022 } }, { ch: 2, s: { t: 'lens', c: [0.757, 0.749], r: 0.022 } },
+    ],
+    rear: [
+      { ch: 0, s: { t: 'line', p: [[0.30, 0.882], [0.60, 0.882], [0.815, 0.894], [0.838, 0.904]], w: 0.009 } }, { ch: 0, s: { t: 'line', p: [[0.37, 0.944], [0.62, 0.948], [0.79, 0.962]], w: 0.009 } },
+      { ch: 1, s: { t: 'line', p: [[0.30, 0.882], [0.60, 0.882], [0.815, 0.894], [0.838, 0.904]], w: 0.014 } }, { ch: 1, s: { t: 'line', p: [[0.37, 0.944], [0.62, 0.948], [0.79, 0.962]], w: 0.014 } },
+      { ch: 1, s: { t: 'line', p: [[0, 1.389], [0.168, 1.387]], w: 0.01 } }, { ch: 2, s: { t: 'line', p: [[0.42, 0.910], [0.58, 0.910]], w: 0.012 } },
+    ],
+    low: LED, high: LED, drl: LED, tail: RED, brake: RED, reverse: WHITE, drlWithLow: 0.8, glass: true, low0: [0.72, 0.748], high0: [0.62, 0.738], rear0: [0.62, 0.918],
+  },
+  a7l: {   // the outlines of the model's own light parts: twelve upright bars a side in front, thirteen behind over a strip from side to side
+    front: [
+      ...([[0.524, 0.708, 0.534, 0.709, 0.547, 0.743, 0.537, 0.742], [0.545, 0.692, 0.555, 0.693, 0.575, 0.747, 0.566, 0.746], [0.575, 0.695, 0.584, 0.695, 0.604, 0.751, 0.595, 0.749], [0.604, 0.697, 0.613, 0.698, 0.629, 0.743, 0.622, 0.746], [0.633, 0.7, 0.642, 0.701, 0.653, 0.732, 0.645, 0.735], [0.659, 0.702, 0.671, 0.703, 0.677, 0.725, 0.666, 0.726],
+        [0.69, 0.705, 0.699, 0.706, 0.705, 0.727, 0.696, 0.726], [0.718, 0.708, 0.728, 0.709, 0.733, 0.729, 0.724, 0.728], [0.747, 0.71, 0.756, 0.711, 0.762, 0.731, 0.752, 0.73], [0.776, 0.713, 0.785, 0.714, 0.789, 0.733, 0.78, 0.732], [0.804, 0.716, 0.814, 0.717, 0.828, 0.778, 0.82, 0.777], [0.833, 0.718, 0.842, 0.719, 0.856, 0.782, 0.847, 0.781]] as number[][]).map((q): Lit => ({ ch: 1, s: quad(q) })),
+      { ch: 0, s: box(0.745, 0.748, 0.787, 0.768) }, { ch: 0, k: 0.9, s: box(0.682, 0.743, 0.724, 0.762) }, { ch: 2, s: { t: 'lens', c: [0.741, 0.688], r: 0.016 } }, { ch: 2, k: 0.8, s: box(0.682, 0.743, 0.724, 0.762) },
+    ],
+    rear: [
+      ...([0, 1] as const).flatMap((ch): Lit[] => [
+        { ch, k: ch ? 1 : 0.8, s: { t: 'line', p: [[0, 0.8745], [0.563, 0.8745], [0.7, 0.8715], [0.766, 0.868]], w: ch ? 0.012 : 0.009 } },
+        ...([[0.313, 0.886, 0.326, 0.885, 0.33, 0.9, 0.315, 0.898], [0.35, 0.887, 0.365, 0.887, 0.368, 0.902, 0.352, 0.901], [0.387, 0.887, 0.402, 0.887, 0.405, 0.905, 0.39, 0.904], [0.424, 0.887, 0.437, 0.885, 0.442, 0.91, 0.427, 0.907], [0.462, 0.885, 0.476, 0.887, 0.48, 0.912, 0.465, 0.911], [0.498, 0.887, 0.513, 0.887, 0.518, 0.915, 0.503, 0.914], [0.535, 0.887, 0.55, 0.887, 0.555, 0.917, 0.54, 0.917],
+          [0.569, 0.887, 0.585, 0.887, 0.59, 0.921, 0.576, 0.919], [0.604, 0.886, 0.619, 0.887, 0.624, 0.922, 0.609, 0.922], [0.638, 0.887, 0.653, 0.887, 0.657, 0.922, 0.642, 0.922], [0.672, 0.886, 0.687, 0.886, 0.69, 0.924, 0.675, 0.924], [0.706, 0.885, 0.722, 0.885, 0.723, 0.922, 0.708, 0.923], [0.741, 0.882, 0.755, 0.88, 0.755, 0.901, 0.741, 0.913]] as number[][]).map((q): Lit => ({ ch, k: ch ? 1 : 0.55, s: quad(q) }))]),
+      { ch: 1, s: { t: 'line', p: [[0, 1.3475], [0.21, 1.3455]], w: 0.008 } }, { ch: 2, s: box(0.404, 0.821, 0.506, 0.834, 0) },
+    ],
+    low: LED, high: LED, drl: LED, tail: RED, brake: RED, reverse: WHITE, drlWithLow: 0.8, low0: [0.735, 0.755], high0: [0.741, 0.7], rear0: [0.62, 0.89],
   },
   a3rally: {
     front: [
@@ -178,7 +207,15 @@ export function drawLamps(g: CanvasRenderingContext2D, lit: Lit[], h: number, y0
   }
   g.restore(); return H;
 }
-LAMPS.suv = warpLamps(LAMPS.s3, (p) => [p[0] * 1.16, p[1] * 1.3 - 0.02 + Math.max(0, p[1] - 0.93) * 0.25], 1.16);
+const LIGHTS: Record<string, P3> = { LED, XENON, HALOGEN, CORONA, RED, BULB_RED, WHITE, AMBER: [1.55, 0.66, 0.05] };
+/** Lamps written down short (tools/vehicle/imports/<id>.json): { ch, k?, box | quad | line + w | ring | lens | glow | leds + r }, colours by name. */
+export function lampOf(j: any): LampArt {
+  const lit = (a: any[]): Lit[] => a.map((e) => ({ ch: e.ch, ...(e.k !== undefined ? { k: e.k } : {}), s: e.box ? box(e.box[0], e.box[1], e.box[2], e.box[3], e.box[4] ?? 0) : e.quad ? (e.quad.length === 8 ? quad(e.quad) : { t: 'cell', p: Array.from({ length: e.quad.length / 2 }, (_, i): P => [e.quad[2 * i], e.quad[2 * i + 1]]) }) : e.line ? { t: 'line', p: e.line, w: e.w ?? 0.012 }
+    : e.ring ? { t: 'ring', c: [e.ring[0], e.ring[1]], r: e.ring[2], w: e.ring[3] ?? 0.006, ...(e.a ? { a: e.a } : {}) } : e.lens ? { t: 'lens', c: [e.lens[0], e.lens[1]], r: e.lens[2] } : e.glow ? { t: 'glow', c: [e.glow[0], e.glow[1]], r: [e.glow[2], e.glow[3] ?? e.glow[2]] } : { t: 'leds', p: e.leds, r: e.r ?? 0.004 } }));
+  const c = (v: any, d: P3): P3 => (typeof v === 'string' ? LIGHTS[v] ?? d : v ?? d), front = lit(j.front), rear = lit(j.rear), low = c(j.low, HALOGEN);
+  return { front, rear, low, high: c(j.high, low), drl: c(j.drl, low), tail: c(j.tail, RED), brake: c(j.brake, RED), reverse: c(j.reverse, WHITE), drlWithLow: j.drlWithLow ?? 0.8, ...(j.glass ? { glass: true } : {}), ...(j.fog ? { fog: c(j.fog, HALOGEN) } : {}), low0: j.low0, high0: j.high0 ?? j.low0, rear0: j.rear0 };
+}
+for (const [k, m] of Object.entries(MORE)) if (m.lamps) LAMPS[k] = lampOf(m.lamps);
 /** |x|, y ranges the drawn shapes cover (for picking the surfaces that carry them). */
 export function bounds(lit: Lit[]): [number, number, number, number][] {
   return lit.map(({ s }) => {

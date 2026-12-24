@@ -1,6 +1,7 @@
 // The streets, yards and lots: geometry from tools/city/mesh.py, one mesh, one material. In a street it knows for every point how far
 // it lies from the middle and from the next painted line (a table, one row a street); elsewhere the ground has the aerial photo's colour,
 // and is lawn, soil, paving or asphalt where the map or the photo says so. Crossings, stop lines, arrows, bays are polygons on top.
+import { refine } from './below';
 import * as THREE from 'three/webgpu';
 import { specularF90,
   Fn, If, abs, attribute, cameraPosition, clamp, dFdx, dFdy, dot, float, floor, fract, int, ivec2, length, max, min, mix, normalize, positionWorld, select, smoothstep, step, texture, textureLoad, transformNormalToView, varying, vec2, vec3,
@@ -15,6 +16,7 @@ import { L, Tiles } from './textures';
 import { band, dash, flat, hash2, hash22, joint, line, noise2, px1, sat } from './tsl';
 
 const f: any = float, v2: any = vec2, v3: any = vec3, tx: any = texture, sel: any = select, wetness: any = U.wet;
+/** Paint (K.paint), by its second number: 0 white 1 yellow 2 plates for the blind 3 manhole 4 valve 5 grate 6 inlet 8 patch 9 brick 10 blue 11 red */
 export const K = { road: 0, cross: 1, walk: 2, kerb: 3, grass: 4, lot: 5, plaza: 6, gravel: 7, poi: 8, drive: 9, track: 10, turf: 11, paint: 12, seam: 13, pan: 14 };
 /** rib: ribbons and the points on them, things of one profile of which only the line is sent (kerbs, the curbs of the tracks, joints between materials) */
 export interface GroundJson { n: number; tri: number; cell: number; chunks: number[][]; roads: [number, number]; rib?: [number, number]; enc?: number; /** lids, inlets and patches are in the mesh */ iron?: number }
@@ -42,25 +44,26 @@ const SEAMS = by<boolean>(true, false) ? [seam([0, 0.001], [0.06, 0.031], [0.42,
 const profile = (kind: number, a: number, b: number): Part[] => (kind === 0 ? KERB : kind === 1 ? RIDGE : a === 1 || a === 6 ? SEAMS[2] : b === 2 ? SEAMS[1] : b === 4 ? SEAMS[3] : SEAMS[0]);
 
 export function groundMesh(g: GroundJson, bin: ArrayBuffer, city: CityData, T: Tiles, yard: THREE.Texture) {
-  const n = g.n, m = g.tri * 3; let o = 0;
+  const n = g.n; let m = g.tri * 3, o = 0, cells = g.chunks as [number, number, number, number][];
   const i32 = (k: number) => { const a = new Int32Array(bin, o, k); o += k * 4; return a; }, i16 = (k: number) => { const a = new Int16Array(bin, o, k); o += k * 2; return a; };
   // enc 2: numbers sent as byte planes (all first bytes, all second bytes...), small ones of either sign as small ones; an index as how far it lies below the next new vertex
   const planes = (k: number, w: number, out: Int32Array | Int16Array): any => { const b = new Uint8Array(bin, o, k * w); o += k * w; for (let i = 0; i < k; i++) { let q = 0; for (let j = 0; j < w; j++) q |= b[j * k + i] << (8 * j); out[i] = (q >>> 1) ^ -(q & 1); } return out; };
   const sum = (a: Int16Array) => { for (let i = 1; i < a.length; i++) a[i] += a[i - 1]; return a; }, top = (a: Int32Array) => { let h = -1, p = 0; for (let i = 0; i < a.length; i++) { const q = h + 1 - a[i]; if (q > h) h = q; a[i] = q - p; p = q; } return a; };
   const E = g.enc === 2, dx: Int32Array = E ? planes(n, 4, new Int32Array(n)) : i32(n), dz: Int32Array = E ? planes(n, 4, new Int32Array(n)) : i32(n), di: Int32Array = E ? top(planes(m, 4, new Int32Array(m))) : i32(m), lines = new Float32Array(bin.slice(o, (o += g.roads[0] * g.roads[1] * 16)));
-  const u: Int16Array = E ? sum(planes(n, 2, new Int16Array(n))) : i16(n), v: Int16Array = E ? sum(planes(n, 2, new Int16Array(n))) : i16(n), dy: Int16Array = E ? planes(n, 2, new Int16Array(n)) : i16(n), mat = new Uint8Array(bin, o, n * 4); o += n * 4;
-  const pos = new Float32Array(n * 3), uv = new Float32Array(n * 2), nor = new Int8Array(n * 4), index = new Uint32Array(m);
+  let u: Int16Array = E ? sum(planes(n, 2, new Int16Array(n))) : i16(n); const v: Int16Array = E ? sum(planes(n, 2, new Int16Array(n))) : i16(n), dy: Int16Array = E ? planes(n, 2, new Int16Array(n)) : i16(n); let mat = new Uint8Array(bin, o, n * 4); o += n * 4;
+  let pos = new Float32Array(n * 3), uv = new Float32Array(n * 2), nor = new Int8Array(n * 4), index = new Uint32Array(m); const slope = { dx: 0, dz: 0 };
   for (let i = 0, x = 0, z = 0; i < n; i++) {
     x += dx[i]; z += dz[i]; const X = x * 0.01, Z = z * 0.01, e = 1.2;
-    pos[i * 3] = X; pos[i * 3 + 1] = city.base(X, Z) + dy[i] * 0.001; pos[i * 3 + 2] = Z; uv[i * 2] = u[i] * 0.01; uv[i * 2 + 1] = v[i] * 0.1;
-    const gx = (city.base(X + e, Z) - city.base(X - e, Z)) / (2 * e), gz = (city.base(X, Z + e) - city.base(X, Z - e)) / (2 * e), l = 127 / Math.sqrt(1 + gx * gx + gz * gz);
+    pos[i * 3] = X; pos[i * 3 + 1] = city.base(X, Z) + dy[i] * 0.001 - (mat[i * 4] === K.lot && !mat[i * 4 + 1] && mat[i * 4 + 3] === 1 ? 0.8 : 0);   /* the coarse floor for afar: joined draw calls take it along close by too, where it must not come through the tar */ pos[i * 3 + 2] = Z; uv[i * 2] = u[i] * 0.01; uv[i * 2 + 1] = v[i] * 0.1;
+    city.slope(X, Z, slope); const gx = slope.dx, gz = slope.dz, l = 127 / Math.sqrt(1 + gx * gx + gz * gz);
     nor[i * 4] = -gx * l; nor[i * 4 + 1] = l; nor[i * 4 + 2] = -gz * l;
   }
   for (let i = 0, a = 0; i < m; i++) { a += di[i]; index[i] = a; if (mat[a * 4] === K.lot || mat[a * 4] === K.paint) uv[a * 2 + 1] = v[a] * 0.01; }
+  if (city.finer) { const r = refine(city, { pos, uv, nor, mat, u, index, chunks: cells }, by(8, 5), (i) => mat[i * 4] === K.lot && !mat[i * 4 + 1] && mat[i * 4 + 3] === 1); ({ pos, uv, nor, mat, u, index } = r as any); cells = r.chunks; m = index.length; }
   // the upright kerb faces go behind everything else: far away they are left out
-  const parts = g.chunks.map(() => [0, 0, 0, 0, 0, 0]); let coarse = false; { const src = index.slice(), face = new Uint8Array(g.tri); let o = 0;
+  const parts = g.chunks.map(() => [0, 0, 0, 0, 0, 0]); let coarse = false; { const src = index.slice(), face = new Uint8Array(m / 3); let o = 0;
     for (let i = 0; i < m; i += 3) { const q = mat[src[i] * 4]; if (q === K.kerb && (u[src[i]] < 0 || u[src[i + 1]] < 0 || u[src[i + 2]] < 0) || q === K.paint && (E || by<boolean>(true, false))) face[i / 3] = 1; else if (E && q === K.lot) { if (mat[src[i] * 4 + 1] || mat[src[i] * 4 + 3] !== 1) face[i / 3] = 1; else { face[i / 3] = 2; coarse = true; } } }   // on the phone the paint goes too: far off it is thinner than a pixel
-    for (let w = 0; w < 3; w++) g.chunks.forEach(([, , start, count], c) => { parts[c][w * 2] = o; for (let i = start; i < start + count; i += 3) if (face[i / 3] === w) { index[o++] = src[i]; index[o++] = src[i + 1]; index[o++] = src[i + 2]; } parts[c][w * 2 + 1] = o - parts[c][w * 2]; }); }
+    for (let w = 0; w < 3; w++) cells.forEach(([, , start, count], c) => { parts[c][w * 2] = o; for (let i = start; i < start + count; i += 3) if (face[i / 3] === w) { index[o++] = src[i]; index[o++] = src[i + 1]; index[o++] = src[i + 2]; } parts[c][w * 2 + 1] = o - parts[c][w * 2]; }); }
   // the upright faces of the kerbs look at the street
   for (let i = 0; i < m; i += 3) {
     const a = index[i] * 3, b = index[i + 1] * 3, c = index[i + 2] * 3; if (mat[index[i] * 4] !== K.kerb) continue;
@@ -85,7 +88,7 @@ export function groundMesh(g: GroundJson, bin: ArrayBuffer, city: CityData, T: T
     const q = g.chunks.map(() => [0, 0, 0, 0, 0, 0]), s = ribbons(g, bin, at, city, { pos: new Float32Array(0), uv: new Float32Array(0), nor: new Int8Array(0), mat: new Uint8Array(0), index: new Uint32Array(0) }, q, true), jg = shape(s);
     const js = new Chunks(jg, s.index, chunks.map((c, i) => ({ x0: c.x0, y0: c.y0, z0: c.z0, x1: c.x1, y1: c.y1, z1: c.z1, start: q[i][2], count: q[i][3] })), by(70, 150), 0, 0, by<[number, number]>([2, 0], [4, 0])); sets.push(js); meshes.push(js.mesh(material, 'joints'));
   }
-  return { meshes, sets };
+  return { meshes, sets, material, shape };
 }
 
 interface Soup { pos: Float32Array; uv: Float32Array; nor: Int8Array; mat: Uint8Array; index: Uint32Array }
@@ -136,7 +139,7 @@ function groundMaterial(T: Tiles, params: THREE.DataTexture, TEX: number, yard: 
   const gm: any = attribute('gmat', 'vec4'), id: any = gm.mul(255).add(0.5).floor();
   const kind: any = flat(id.x, 'vKind'), aux: any = flat(id.y, 'vAux'), slab: any = flat(id.zw.mul(0.02), 'vSlab'), row: any = int(id.y.add(id.z.mul(256)));
   const rowF: any = flat(f(row), 'vRow'), tar: any = flat(gm.w, 'vTar'), get = (k: any): any => (textureLoad as any)(params, ivec2(k, int(rowF.add(0.5)))), uv: any = varying(road(), 'vGuv');
-  { const p: any = points(), to: any = cameraPosition.sub(p), d: any = length(to); m.positionNode = p.add(to.div(max(d, 0.01)).mul(sel(id.x.equal(K.paint).or(id.x.equal(K.seam)).or(id.x.equal(K.pan)), min(d.mul(0.0016).add(0.012), d.mul(0.3)), sel(id.x.equal(K.track), min(d.mul(0.0007).add(0.004), d.mul(0.2)), f(0))))); }
+  { const p: any = points(), to: any = cameraPosition.sub(p), d: any = length(to); m.positionNode = p.add(v3(0, sel(id.x.equal(K.paint), min(d.mul(0.0007), 0.05), f(0)), 0)).add(to.div(max(d, 0.01)).mul(sel(id.x.equal(K.paint).or(id.x.equal(K.seam)).or(id.x.equal(K.pan)), min(d.mul(0.0016).add(0.012), d.mul(0.3)), sel(id.x.equal(K.track), min(d.mul(0.0007).add(0.004), d.mul(0.2)), f(0))))); }
   const xz: any = positionWorld.xz;
   // One function works everything out: colour, roughness, normal slopes, mirror, metal.
   const packed: any = Fn(() => {
@@ -154,8 +157,8 @@ function groundMaterial(T: Tiles, params: THREE.DataTexture, TEX: number, yard: 
     const yu: any = xz.sub(v2(F.x0, F.z0)).div(v2(F.w1, F.h1)).toVar(), photo: any = tx(yard, yu).xyz.div(1.5).toVar(), cls: any = f(0).toVar();   // cls: 1 concrete 2 asphalt 3 lawn 4 planting 5 water 6 paving 7 turf 8 sand
     // ---- what it is made of: a layer, its scale, its albedo
     const layer: any = f(L.asphalt).toVar(), size: any = f(2.6).toVar(), tint: any = v3(0.074, 0.073, 0.071).toVar(), bump: any = f(1).toVar(), paint: any = f(0).toVar(), strip: any = f(0).toVar(), inner: any = f(0).toVar(), turf: any = f(0).toVar(), tarB: any = f(0).toVar(), hardB: any = f(0).toVar();
-    If(asphalt, () => { tint.assign(v3(0.985, 1, 1.0).mul(sel(tar.greaterThan(0.01), tar.mul(0.31), f(0.095)))); tint.mulAssign(blot.mul(0.45).add(1)); layer.assign(sel(wide.add(st.z.mul(0.14)).greaterThan(0.6), f(L.asphalt2), f(L.asphalt))); })
-      .ElseIf(is(K.kerb), () => { layer.assign(L.asphalt2); size.assign(1.7); tint.assign(v3(0.30, 0.285, 0.258).mul(blot.mul(0.4).add(1))); bump.assign(0.6); })
+    If(asphalt, () => { tint.assign(v3(1, 1.01, 1).mul(sel(tar.greaterThan(0.01), tar.mul(0.36), f(0.11)))); tint.mulAssign(blot.mul(0.45).add(1)); layer.assign(sel(wide.add(st.z.mul(0.14)).greaterThan(0.6), f(L.asphalt2), f(L.asphalt))); })
+      .ElseIf(is(K.kerb), () => { layer.assign(L.asphalt2); size.assign(1.7); tint.assign(v3(0.285, 0.279, 0.264).mul(blot.mul(0.4).add(1))); bump.assign(0.6); })
       .ElseIf(is(K.lot).or(is(K.seam)), () => {
                 If(is(K.seam), () => {                                             // a joint: u is the distance from it, growing into the softer or higher side
           const A: any = floor(aux.div(16)).toVar(), B: any = aux.sub(A.mul(16)).toVar(), blade: any = noise2(v2(v.mul(130), u.mul(24))).mul(0.5).add(noise2(v2(v.mul(47), u.mul(9))).mul(0.3)).add(noise2(v2(v.mul(6), 3)).mul(0.2)).toVar(); hardB.assign(B);
@@ -163,15 +166,15 @@ function groundMaterial(T: Tiles, params: THREE.DataTexture, TEX: number, yard: 
           inner.assign(sel(turf.greaterThan(0.5), sel(tarB.greaterThan(0.5), smoothstep(-0.012, 0.012, u.sub(blade.mul(0.22)).add(0.03)), smoothstep(-0.004, 0.004, u.sub(blade.mul(0.055)).add(0.012))), step(0, u))); cls.assign(sel(inner.greaterThan(0.5), A, sel(B.greaterThan(8.5), f(1), B)));
         }).Else(() => { cls.assign(sel(aux.greaterThan(0.5), aux, sel(photo.y.greaterThan(max(photo.x, photo.z).mul(1.08)), f(3), sel(photo.y.greaterThan(0.2), f(1), f(2))))); }); const c: any = cls.add(0.5).floor().toVar(), at = (q: number): any => abs(c.sub(q)).lessThan(0.5), lum: any = dot(photo, v3(0.3, 0.59, 0.11)).toVar();
         If(at(3), () => { const dry: any = smoothstep(0.9, 1.15, photo.x.div(max(photo.y, 0.01))).toVar(); layer.assign(sel(dry.add(mid.mul(0.3)).greaterThan(0.95), f(L.grassDry), f(L.grass))); size.assign(2.1); tint.assign(mix(mix(v3(0.062, 0.088, 0.030), v3(0.13, 0.115, 0.055), dry), photo.mul(v3(0.85, 0.95, 0.7)), 0.6)); bump.assign(1.4); strip.assign(1); })
-          .ElseIf(at(4), () => { layer.assign(sel(mid.greaterThan(0.5), f(L.litter), f(L.dirt))); size.assign(2.2); tint.assign(mix(v3(0.105, 0.082, 0.056), photo, 0.5)); bump.assign(1.5); strip.assign(0.6); })
+          .ElseIf(at(4), () => { layer.assign(sel(mid.greaterThan(0.5), f(L.litter), f(L.dirt))); size.assign(2.2); tint.assign(mix(v3(0.105, 0.082, 0.056), photo.min(v3(0.2, 0.17, 0.13)), 0.3)); bump.assign(1.5); strip.assign(0.6); })
           .ElseIf(at(7), () => { layer.assign(L.grass); size.assign(3); tint.assign(v3(0.035, 0.085, 0.035)); strip.assign(0.01); })
           .ElseIf(at(8), () => { layer.assign(L.dirt); size.assign(2.4); tint.assign(v3(0.36, 0.29, 0.2)); })
           .ElseIf(at(5), () => { layer.assign(L.plaster); tint.assign(v3(0.022, 0.045, 0.05)); bump.assign(0.1); })
           .ElseIf(at(2), () => { layer.assign(L.asphalt2); size.assign(3.1); tint.assign(mix(v3(0.095, 0.093, 0.089).mul(blot.mul(0.6).add(1)), v3(lum).mul(v3(1.02, 1, 0.97)), 0.55)); })
-          .Else(() => { layer.assign(L.asphalt2); size.assign(2.3); tint.assign(mix(v3(0.275, 0.26, 0.235).mul(blot.mul(0.35).add(1)), clamp(photo, 0.1, 0.5), sel(aux.greaterThan(0.5), f(0.35), f(0.7)))); bump.assign(0.6); });
+          .Else(() => { layer.assign(L.asphalt2); size.assign(2.3); tint.assign(mix(v3(0.262, 0.256, 0.243).mul(blot.mul(0.35).add(1)), clamp(photo, 0.1, 0.5), sel(aux.greaterThan(0.5), f(0.35), f(0.7)))); bump.assign(0.6); });
       })
       .ElseIf(is(K.poi), () => { layer.assign(L.asphalt2); size.assign(2.7); tint.assign(mix(v3(0.23, 0.22, 0.205), v3(0.10, 0.098, 0.094), step(4.5, aux)).mul(blot.mul(0.8).add(1))); bump.assign(0.7); })
-      .Else(() => { layer.assign(L.asphalt2); size.assign(2.4); tint.assign(v3(0.27, 0.255, 0.235).mul(blot.mul(0.5).add(1))); bump.assign(0.6); });
+      .Else(() => { layer.assign(L.asphalt2); size.assign(2.4); tint.assign(v3(0.26, 0.254, 0.241).mul(blot.mul(0.5).add(1))); bump.assign(0.6); });
     const P: any = xz.toVar(); If(is(K.kerb).and(u.lessThan(0.0005)), () => { P.assign(v2(v, u)); DX.assign(v2(dFdx(uv.y), dFdx(uv.x))); DY.assign(v2(dFdy(uv.y), dFdy(uv.x))); });   // an upright face: its own coordinates, or the grain would run down it in streaks
     // near grain, and a second larger copy, turned, against the repeat
     const s1: any = f(1).div(size).toVar(), s2: any = s1.mul(0.23).toVar(), turn = (p: any): any => v2(p.x.mul(0.8).sub(p.y.mul(0.6)), p.x.mul(0.6).add(p.y.mul(0.8)));
@@ -199,12 +202,12 @@ function groundMaterial(T: Tiles, params: THREE.DataTexture, TEX: number, yard: 
       const yellow: any = ln(1).mul(line(abs(d).sub(0.13), ww, pu)).add(ln(2).add(ln(3)).mul(max(line(out.sub(0.13), ww, pu), line(out.add(0.13), ww, pu).mul(dash(v, 12.2, 3.05, pv))))).add(line(d, ww, pu).mul(ln(7).mul(da).add(ln(8)))).mul(whole).toVar(), white: any = line(d, ww, pu).mul(ln(4).mul(da).add(ln(5)).add(ln(6))).mul(whole).toVar();
       const over: any = on(is(K.paint)).toVar(); yellow.assign(max(yellow, over.mul(band(aux, 0.5, 1.5, 0.01)))); white.assign(max(white, over.mul(step(aux, 0.5))));
       paint.assign(max(yellow, white).mul(wear));
-      col.assign(mix(col, sel(yellow.greaterThan(white), v3(0.55, 0.33, 0.03), v3(0.62, 0.61, 0.58)).mul(a1.x.mul(0.3).add(0.7)), paint)); rough.assign(mix(rough, f(0.55), paint.mul(0.8)));
+      const hue: any = over.mul(step(9.5, aux)).toVar(); paint.assign(max(paint, hue.mul(wear))); col.assign(mix(col, sel(hue.greaterThan(0.5), mix(v3(0.035, 0.12, 0.42), v3(0.42, 0.035, 0.025), step(10.5, aux)), sel(yellow.greaterThan(white), v3(0.55, 0.33, 0.03), v3(0.62, 0.61, 0.58))).mul(a1.x.mul(0.3).add(0.7)), paint)); rough.assign(mix(rough, f(0.55), paint.mul(0.8)));
       If(over.mul(band(aux, 1.5, 2.5, 0.01)).greaterThan(0.5), () => {                               // plates with domes for the feet of the blind: brick red at the kerbs, yellow along the platforms
         const dv: any = v2(off(u, 0.06), off(v, 0.06)).toVar(), dl: any = length(dv).toVar(), far: any = smoothstep(0.012, 0.03, px).toVar(), dome: any = smoothstep(0.017, 0.011, dl).mul(f(1).sub(far)).toVar(), rim: any = step(abs(dl.sub(0.013)), 0.0045).mul(f(1).sub(far)).toVar();
         col.assign(mix(v3(0.235, 0.072, 0.045), v3(0.60, 0.40, 0.035), step(0.01, slab.x)).mul(a1).mul(wear.mul(0.35).add(0.7)).mul(dome.mul(0.3).add(0.85)).mul(f(1).sub(joint(u, 0.61, 0.008, pu).mul(0.6)))); rough.assign(0.7); paint.assign(0); nor.addAssign(bend(gu, dv.x.div(max(dl, 0.001)).mul(rim).mul(-0.8)).add(bend(gv, dv.y.div(max(dl, 0.001)).mul(rim).mul(-0.8))));
       });
-      If(over.mul(step(8.5, aux)).greaterThan(0.5), () => {                                         // concrete stamped as dark red brick, in a running bond: a crossing to a TRAX station
+      If(over.mul(band(aux, 8.5, 9.5, 0.01)).greaterThan(0.5), () => {                                         // concrete stamped as dark red brick, in a running bond: a crossing to a TRAX station
         const row2: any = floor(v.div(0.1)).toVar(), ub: any = u.add(row2.mod(2).mul(0.1)).toVar(), h1: any = hash2(v2(floor(ub.div(0.2)), row2)).toVar(); col.assign(v3(0.150, 0.062, 0.048).mul(h1.mul(0.3).add(0.85)).mul(a1).mul(blot.mul(0.5).add(1)).mul(f(1).sub(max(joint(ub, 0.2, 0.01, pu), joint(v, 0.1, 0.01, pv)).mul(0.45))).mul(f(1).sub(wheel.mul(0.22)))); rough.assign(0.72); paint.assign(0);
       });
       const green: any = step(0.5, Q.w).mul(whole).mul(f(1).sub(paint)).mul(wear).toVar(); col.assign(mix(col, v3(0.045, 0.235, 0.085).mul(a1), green)); rough.assign(mix(rough, f(0.7), green));

@@ -29,6 +29,7 @@ Both must pass. Work on a branch of your own and open a pull request.
 | `src/game` | the rules: runs, heists, police, money, garage. Pay, police strength and prices are all in `data.ts` |
 | `src/vehicle`, `src/input` | driving, damage, cockpit; keyboard, gamepad, touch |
 | `src/city`, `src/render` | drawing the city, light, rain |
+| `dev/edit.html`, `public/city/edits.json` | **the map editor** and what is changed with it: see [docs/MAP_EDITOR.md](docs/MAP_EDITOR.md) (English and Chinese) |
 | `src/ui` | menus and what stands on the screen while driving |
 | `src/core/en.ts` | the English texts |
 | `public` | cars, city, trees, pictures, sounds |

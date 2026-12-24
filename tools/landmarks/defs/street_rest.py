@@ -147,11 +147,16 @@ def dino(b, x, y, z, m):
     loft(b, [(x, y + v, z - 2.1 + s, r) for s, v, r in (Q[::2] + Q[-1:] if b.lod else Q)], m, 5 if b.lod else 9)
     for s in (2.1, 3.0):
         for g in (-1, 1): b.lathe(x + g * .27, z - 2.1 + s + g * .06, [(.17, y), (.13, y + .2), (.13, y + .45), (.24, y + .85)], m, 4 if b.lod else 7)
+pl('r1mint', '#8fcdb6', .55); pl('r1sea', '#3fa98e', .55)
 def sinclair(b):
     far = b.lod; X0, X1, Z0, Z1 = -136.1, -121.4, -62.1, -33.3; Y0, Y1 = 3.95, 4.95; P = rect(X0, Z0, X1, Z1); b.top(P, 4.8, 'roofwhite'); b.top(P, Y0, 'r1wt', down=True); b.parapet(P, 4.8, .13, .12, 'r1wt')
     for q in b.walls(P):
         L = q.L; q.face(0, L, Y0, Y1, 0, 'r1wt')
         # the wave: green from the far end, a pale tongue at the front end
+        if q.n[0] > .5:
+            sw = lambda p, e, o, m: q.poly([(p, Y1 - .03), (p + 1.5, Y0 + .03), (e - 1.3, Y0 + .03), (e, Y1 - .03)], o, m)
+            sw(11.2, L - .6, .012, 'r1mint'); sw(12.4, L - 2.0, .02, 'r1sea'); far or (q.text('Sinclair', 4.2, Y0 + .2, .72, .02, .02, 'r1cred', 'Brush Script MT', 'bold', simp=.05), q.box(0, L, Y1 - .07, Y1 + .02, 0, .04, 'r1wt'), q.box(0, L, Y0 - .02, Y0 + .05, 0, .04, 'r1wt'))
+            continue
         a = 4.6 if L > 20 else 4.4; q.poly([(a, Y1 - .02), (a + 1.6, Y0 + .02), (L, Y0 + .02), (L, Y1 - .02)], .012, 'r1teal') if q.n[0] < -.5 or q.n[1] < -.5 else q.poly([(0, Y0 + .02), (L - a - 1.6, Y0 + .02), (L - a, Y1 - .02), (0, Y1 - .02)], .012, 'r1teal')
         if far: continue
         u = 2.4 if q.n[0] < -.5 or q.n[1] < -.5 else L - 2.4
@@ -159,6 +164,14 @@ def sinclair(b):
     for x in (-132.6, -124.9):
         for z in (-56.5, -47.7, -39.): b.box(x, -.6, z, .4, 4.6, .4, 'r1wt')
     if not far: [b.top(rect(x - .3, z - .3, x + .3, z + .3), Y0 - .02, 'lampglow', down=True) for x in (-132.6, -124.9) for z in (-60., -52., -43.5, -35.5)]
+    K = (-130.4, -52.2, -127.1, -45.9); b.top(rect(*K), 3.7, 'roofwhite')
+    for d in 'nsew':
+        q = b.side(*K, d); L = q.L; q.face(0, L, -.6, 3.7, 0, 'r1wt'); q.box(0, L, 2.72, 3.72, 0, .22, 'r1wt', always=True); q.box(.25, L - .25, 1.35, 2.62, 0, .03, 'r1gls', always=True)
+        if far: continue
+        [q.box(u - .035, u + .035, 1.35, 2.62, .03, .06, 'r1wt') for u in np.linspace(.25, L - .25, max(2, round(L / 1.5)) + 1)]; q.box(0, L, -.6, .05, 0, .05, 'r1con'); q.box(0, L, 2.7, 2.76, .2, .24, 'r1sea')
+        if d in 'ew': dinof(q, L / 2 + .2, 2.92, .62, .23)
+        if d == 's': q.box(.7, 1.75, .05, 2.2, .03, .07, 'r1gls'); q.box(.62, .7, .05, 2.28, 0, .1, 'r1sea'); q.box(1.75, 1.83, .05, 2.28, 0, .1, 'r1sea')
+        if d == 'e': q.box(.8, 1.35, 1.75, 2.3, .04, .06, 'r1led'); q.box(1.6, 2.2, 1.6, 2.3, .04, .06, 'r1teal')
     # price sign on two posts, turned a little to the traffic on 200 South
     a, d = (-134.7, -66.4), (-133., -68.4); l = math.hypot(d[0] - a[0], d[1] - a[1])
     for g in (0, 1): p = (a[0] + (d[0] - a[0]) * g, a[1] + (d[1] - a[1]) * g); b.box(p[0], 0, p[1], .22, 10.7, .22, 'r1rl')
@@ -174,6 +187,39 @@ def dinof(q, u, v, h, o=.02):
     """The small flat dinosaur of the firm's mark."""
     k = h / .62; q.poly([(u + x * k, v + y * k) for x, y in ((-.62, .06), (-.3, .1), (-.12, 0), (-.04, 0), (-.02, .14), (.12, .14), (.14, 0), (.22, 0), (.26, .22), (.34, .5), (.5, .54), (.5, .62), (.3, .62), (.2, .42), (.06, .34), (-.16, .32), (-.34, .16))], o, 'r1teal')
 
+# ================================================================ The two neighbours of Moda Newhouse on 500 South, from the user's own panoramas (24 December); outline and height: OSM and lidar. Sides not in the pictures are plain brick.
+# Their walls stand a hand's breadth outside the plain house of the city's bake, which they hide until the next bake leaves it out.
+mat('r1tan', (.265, .185, .120), .92, 'brick', 1.8, course=.1, block=.3, joint=.012, js=.5, grime=.25, alt=(.22, .15, .10), var=.35); mat('r1tbr', (.190, .135, .100), .92, 'brick', 1.8, course=.1, block=.3, joint=.012, js=.5, grime=.25, alt=(.16, .115, .085), var=.35); mat('r1rust', (.205, .045, .034), .85, 'plaster', 2.4, grime=.2); mat('r1fas', (.33, .37, .41), .5, 'metal', 3.); mat('r1sil', (.44, .47, .50), .6, 'none', 2.); mat('r1stl', (.022, .024, .028), .5, 'none', 2.)
+GN = dict(frame=(.03, .03, .032), glass=(.16, .20, .23), mirror=.3, lit=.35, cool=.5, blinds=.1)
+def office560(b):
+    """560 East 500 South: one tall storey over a half-sunk one, tan brick, tall dark windows in groups, a thin roof plate standing far out."""
+    far = b.lod; X0, X1, Z0, Z1 = -423.35, -391.05, 659.75, 678.45; T = 6.95; o = 1.2
+    for d in 'nesw': q = b.side(X0, Z0, X1, Z1, d); q.face(0, q.L, -1.6, T, 0, 'r1tan')
+    R = rect(X0 - o, Z0 - o, X1 + o, Z1 + o); b.top(R, T, 'r1sil', down=True); b.top(R, T + .55, 'roofwhite')
+    for d in 'nesw': q = b.side(X0 - o, Z0 - o, X1 + o, Z1 + o, d); q.face(0, q.L, T, T + .55, 0, 'r1fas'); far or q.box(0, q.L, T + .47, T + .6, 0, .04, 'r1stl', bottom=False)
+    def bay(q, u0, u1, n):
+        for v0, v1 in ((3.0, T - .05), (.35, 1.75)): q.face(u0, u1, v0, v1, .03, 'r1stl', Pat(u1 - u0, v1 - v0, .03, u1 - u0 - .03, .03, v1 - v0 - .03, .1, 0, n, 1, **GN), 1, 1)
+        q.face(u0, u1, 1.75, 3.0, .04, 'r1sil')
+        if not far: [q.box(u0 + (u1 - u0) * k / n - .05, u0 + (u1 - u0) * k / n + .05, .2, T, .02, .16, 'r1stl', bottom=False) for k in range(n + 1)]; q.box(u0, u1, 1.72, 1.8, .03, .1, 'r1stl'); q.box(u0, u1, 2.95, 3.03, .03, .1, 'r1stl')
+    n = b.side(X0, Z0, X1, Z1, 'n'); bay(n, 8.4, 23.5, 9); bay(n, 28.4, 30.5, 2); n.box(1.7, 4., .55, T, 0, .04, 'r1stl', always=True); n.face(1.8, 3.9, .6, 5.6, .06, 'r1stl', Pat(2.1, 5., .05, 2.05, .05, 4.95, .1, 0, 2, 2, **{**GN, 'lit': .8}), 1, 1)
+    if not far: n.box(5.6, 6.5, 3.2, 4.3, 0, .06, 'r1blk'); n.box(5.75, 6.35, 3.4, 4.1, .06, .08, 'r1sil'); n.box(1.4, 4.4, -.4, .55, 0, 1.6, 'r1con')
+    w = b.side(X0, Z0, X1, Z1, 'w'); [bay(w, a, c, 2) for a, c in ((1.0, 2.5), (10.4, 12.), (16., 17.3))]
+def studio520(b):
+    """520 East 500 South: brown brick wings, a rust-red front with two rows of glass behind a dark steel frame that carries a flat plate."""
+    far = b.lod; E = .22; XW, XE, ZB, ZS = -500.1 - E, -474.3 + E, 675.7 - E, 697.3 + E; A, C, ZF = -492.9 - E, -480.2 + E, 671.3 - .3; T = 6.35
+    P = rect(XW, ZB, XE, ZS); b.top(P, T - .15, 'roofwhite'); b.parapet(P, T - .15, .15, .25, 'r1stl'); f = rect(A, ZF, C, ZB + 1.); b.top(f, T - .1, 'roofwhite')
+    for d in 'nesw': q = b.side(XW, ZB, XE, ZS, d); q.face(0, q.L, -1.4, T, 0, 'r1tbr'); far or q.box(0, q.L, T - .1, T + .03, 0, .05, 'r1stl', bottom=False)
+    n = b.side(XW, ZB, XE, ZS, 'n'); far or [n.box(XE - x - .07, XE - x + .07, -.6, T - .1, 0, .03, 'r1stl') for x in (-477.4, -496.6)]
+    for d in 'ew': q = b.side(A, ZF, C, ZB, d); q.face(0, q.L, -1., T, 0, 'r1rust')
+    q = b.side(A, ZF, C, ZB, 'n'); L = q.L; g0, g1 = 2.2, L - 2.35; q.face(0, L, -1., T, 0, 'r1rust')
+    for v0, v1, m, r in ((3.45, 5.3, 7, 1), (.12, 2.45, 7, 1)): q.face(g0, g1, v0, v1, .03, 'r1stl', Pat(g1 - g0, v1 - v0, .04, g1 - g0 - .04, .04, v1 - v0 - .04, .1, 0, m, r, **{**GN, 'lit': .7, 'blinds': 0}), 1, 1)
+    # the steel frame before it and the plate, wider to the west
+    b.box((A + C) / 2 - .75, 5.95, ZF - 1.1, C - A + 1.7, .42, 3.2, 'r1stl', 'roofdark', bottom=True)
+    if not far:
+        for u in (g0, (g0 + g1) / 2, (g0 + g1) / 2 + 2.1, g1): q.box(u - .09, u + .09, -.2, 5.95, 2.1, 2.28, 'r1stl', bottom=False)
+        q.box(g0, g1, 5.3, 5.42, 2.1, 2.25, 'r1stl'); q.box(g0, g1, 2.6, 2.72, 2.1, 2.25, 'r1stl'); c = g0 + 2.9; [q.box(c + k, c + k + .07, .12, 2.3, .05, .1, 'r1sil') for k in (-.95, -.03, .88)]; q.box(c - .95, c + .95, 2.25, 2.33, .05, .1, 'r1sil')
+        for x in (-484.2, -486.8, -489.4): b.box(x, -.3, 667.6, .95, .85, .6, 'r1con')
+    b.box(-481.3, 5.95, ZF + 1.6, 2.2, 1., 3.2, 'r1rust', 'r1rust'); b.box(-477.1, -.6, 673.6, 6., 1.45, 3.2, 'r1con', 'r1dk')
 # ================================================================ 207 South 600 East, four storeys of grey plaster
 pl('r1g7', '#87847a', .5); mat('r1ln', (.055, .055, .06), .8, 'none', 2.)
 def flats207(b):
@@ -433,6 +479,8 @@ LANDMARKS = [
     LM('east400s_845_853e', '845 East, Wasatch Vision Clinic, Heart of Gold Tattoo', (295., 361.), 1330.0, row400, 290, [(279., 374.), (299., 374.), (311., 374.), (290., 360.)], 346691215, 346691228, 455584438),
     LM('deseret_building', 'Deseret Building, 79 South Main', (-1746., -360.), 1315.4, deseret, 290, [(-1763., -360.), (-1746., -345.), (-1735., -345.)], 33192119),
     LM('sinclair_210s_700e', 'Sinclair, 210 South 700 East', (-126., -52.), 1327.2, sinclair, 290, [(-138., -70.), (-118., -50.), (-139., -50.), (-114., -64.)], 595951414),
+    LM('office_560e_500s', '560 East 500 South', (-407., 669.), 1307.8, office560, 250, [(-407., 656.), (-426., 668.), (-389., 668.)], 593160761),
+    LM('studio_520e_500s', '520 East 500 South', (-487., 684.), 1306.8, studio520, 250, [(-487., 666.), (-503., 685.), (-472., 685.)], 593161797),
     LM('flats_207s_600e', '207 South 600 East', (-288., -50.), 1322.8, flats207, 250, [(-308., -50.), (-288., -65.), (-300., -65.), (-268., -50.)], 595951997),
     LM('south_temple_1002e', '1002 East South Temple', (690., -528.), 1365.1, hosp1002, 295, [(664., -545.), (700., -547.), (722., -547.), (662., -510.)], 172156871),
     LM('office_24s_1100e', '24 South 1100 East', (833., -518.), 1371.3, office1100, 250, [(820., -530.), (835., -549.), (852., -520.), (818., -512.)], 573002012),

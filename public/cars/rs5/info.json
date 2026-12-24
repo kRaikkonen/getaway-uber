@@ -1,0 +1,62 @@
+{
+ "id": "rs5",
+ "name": "2021 Audi RS5 Sportback",
+ "file": "Audi_RS5_Sportback_2021.glb",
+ "scale": 101.155819,
+ "length": 4.783,
+ "wheelbase": 2.8542,
+ "pivots": {
+  "FL": [
+   -0.807,
+   0.3456,
+   -1.4271
+  ],
+  "FR": [
+   0.807,
+   0.3456,
+   -1.4271
+  ],
+  "RL": [
+   -0.807,
+   0.3456,
+   1.4271
+  ],
+  "RR": [
+   0.807,
+   0.3456,
+   1.4271
+  ]
+ },
+ "radius": {
+  "F": 0.3456,
+  "R": 0.3456
+ },
+ "tyre_width": {
+  "F": 0.251,
+  "R": 0.251
+ },
+ "box": [
+  [
+   -1.0522,
+   0.1763,
+   -2.3263
+  ],
+  [
+   1.052,
+   1.4253,
+   2.4567
+  ]
+ ],
+ "drive": "right",
+ "cabin": [
+  -1.56,
+  2.13
+ ],
+ "title": "2021 Audi RS5 Sportback",
+ "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2021-audi-rs5-sportback-75088a5f8c2940fc8baac4ad98bec713",
+ "warnings": [
+  "guessed: rs5HL_texture1 -> trim (0.14 m2), rs5Exhaust2 -> black (0.06 m2)"
+ ]
+}

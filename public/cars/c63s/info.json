@@ -1,0 +1,63 @@
+{
+ "id": "c63s",
+ "name": "2019 Mercedes-AMG C 63 S",
+ "file": "Mercedes_C63S_Coupe_2019.glb",
+ "scale": 100.477685,
+ "length": 4.75,
+ "wheelbase": 2.8434,
+ "pivots": {
+  "FL": [
+   -0.7855,
+   0.3487,
+   -1.4217
+  ],
+  "FR": [
+   0.7855,
+   0.3487,
+   -1.4217
+  ],
+  "RL": [
+   -0.77,
+   0.3466,
+   1.4217
+  ],
+  "RR": [
+   0.77,
+   0.3466,
+   1.4217
+  ]
+ },
+ "radius": {
+  "F": 0.3487,
+  "R": 0.3466
+ },
+ "tyre_width": {
+  "F": 0.262,
+  "R": 0.292
+ },
+ "box": [
+  [
+   -0.9916,
+   0.146,
+   -2.2708
+  ],
+  [
+   0.992,
+   1.424,
+   2.4792
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.33,
+  2.08
+ ],
+ "title": "2019 Mercedes-Benz C63 S AMG Coupe",
+ "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2019-mercedes-benz-c63-s-amg-coupe-07f1e84892384aa08891b1f4cf266dd0",
+ "warnings": [
+  "no material is called paint: took c63MAT_AMG_C63_Base_004 (12.4 m2 seen)",
+  "guessed: c63MAT_Details_MAT1 -> trim (4.80 m2), c63MAT_Details_EXT1 -> trim (0.28 m2), c63MAT_Details_MAT1 -> chrome (0.10 m2)"
+ ]
+}

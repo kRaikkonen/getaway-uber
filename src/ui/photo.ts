@@ -40,7 +40,7 @@ export class PhotoMode {
     addEventListener('keyup', (e) => this.keys.delete(e.code), true); addEventListener('blur', () => { this.keys.clear(); this.at.clear(); });
   }
   private hide() { cls(this.root, 'bare', !this.root.classList.contains('bare')); }
-  private take() { if (this.busy) return; this.busy = true; void this.shoot().catch((e) => { console.warn('[photo]', e); return T('没拍成'); }).then((s) => { this.busy = false; this.say(s); }); }
+  private take() { if (this.busy) return; this.busy = true; void this.shoot().catch((e) => { console.warn('[photo]', e); return T('拍照失败'); }).then((s) => { this.busy = false; this.say(s); }); }
   private say(s: string) { const n = q(this.root, '.said'); n.textContent = s; n.classList.add('on'); clearTimeout(this.said); this.said = setTimeout(() => n.classList.remove('on'), 2600) as unknown as number; }
 
   enter(cam: THREE.PerspectiveCamera, touch: boolean, bounds: Bounds) {

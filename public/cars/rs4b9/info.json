@@ -1,0 +1,63 @@
+{
+ "id": "rs4b9",
+ "name": "2020 Audi RS4 Avant",
+ "file": "Audi_RS4_Avant_2020.glb",
+ "scale": 100.007405,
+ "length": 4.781,
+ "wheelbase": 2.8186,
+ "pivots": {
+  "FL": [
+   -0.7782,
+   0.3451,
+   -1.4093
+  ],
+  "FR": [
+   0.7782,
+   0.3451,
+   -1.4093
+  ],
+  "RL": [
+   -0.7688,
+   0.3451,
+   1.4093
+  ],
+  "RR": [
+   0.7688,
+   0.3451,
+   1.4093
+  ]
+ },
+ "radius": {
+  "F": 0.3451,
+  "R": 0.3451
+ },
+ "tyre_width": {
+  "F": 0.282,
+  "R": 0.282
+ },
+ "box": [
+  [
+   -1.023,
+   0.1668,
+   -2.3346
+  ],
+  [
+   1.023,
+   1.4977,
+   2.4464
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.51,
+  2.37
+ ],
+ "title": "2020 Audi RS4 Avant",
+ "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2020-audi-rs4-avant-37ac3f4b198146ad88dbaae9fcb54eae",
+ "warnings": [
+  "no material is called paint: took AMAT_Audi_RS4_Base1 (11.7 m2 seen)",
+  "guessed: AMAT_Details_MAT1 -> trim (6.41 m2), AMAT_Details_Add_02 -> black (0.19 m2), AMAT_Details_EXT1 -> trim (0.12 m2), AMAT_Details_MAT1 -> chrome (0.04 m2)"
+ ]
+}

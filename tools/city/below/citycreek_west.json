@@ -1,0 +1,23 @@
+{
+ "name": "City Creek Center, west ramp (West Temple)",
+ "open": [[-2022.35, -412.0], [-2014.15, -412.0], [-2014.15, -450.2], [-2022.35, -450.2]],
+ "floor": [
+  {"poly": [[-2022.35, -411.4], [-2014.15, -411.4], [-2014.15, -468.0], [-2022.35, -468.0]],
+   "line": [[-2018.3, -411.4, 21.26], [-2018.3, -413.0, 21.25], [-2018.3, -415.0, 21.18], [-2018.3, -417.0, 21.08], [-2018.3, -419.0, 20.96], [-2018.3, -423.0, 20.66], [-2018.3, -427.0, 20.32], [-2018.3, -431.0, 19.99], [-2018.3, -435.0, 19.66], [-2018.3, -439.0, 19.33], [-2018.3, -443.0, 19.0], [-2018.3, -449.6, 18.47], [-2018.3, -458.0, 17.79], [-2018.3, -462.0, 17.47], [-2018.3, -465.0, 17.26], [-2018.3, -468.0, 17.1]]},
+  {"poly": [[-2022.35, -468.0], [-2008.4, -468.0], [-2008.4, -482.2], [-2022.35, -482.2]],
+   "line": [[-2018.3, -468.0, 17.1], [-2018.3, -471.0, 17.02], [-2018.3, -482.2, 16.95]]}
+ ],
+ "walls": [
+  [[-2022.25, -411.6], [-2022.25, -482.1], [-2008.4, -482.1], [-2008.4, -467.9], [-2014.35, -467.9], [-2014.35, -411.6]]
+ ],
+ "roof": [
+  {"poly": [[-2022.35, -449.6], [-2014.15, -449.6], [-2014.15, -458.0], [-2022.35, -458.0]], "y": 20.9},
+  {"poly": [[-2022.35, -458.0], [-2014.15, -458.0], [-2014.15, -468.0], [-2008.4, -468.0], [-2008.4, -482.2], [-2022.35, -482.2]], "y": 20.3}
+ ],
+ "source": {
+  "open": "lidar 0.5 m (bare earth and surface) and the aerial photo of 0.4 m: inner faces of the trough at x -2022.15 and -2014.45, its mouth at z -411.6, the portal at z -449.3 to -449.75; the outline runs 0.2 to 0.3 m outside the inner faces, under the parapets, and 0.6 m behind the portal's face, under its cap",
+  "floor": "heights every 4 m down to z -447.8 from the lidar (middle over the width; the street's cross fall of 15 cm at the mouth is levelled out by z -415). Node 3701656330 of OpenStreetMap (parking entrance, maxheight 7'4\") lies on the portal, way 1030759145 (service, layer -1, tunnel) goes on to z -473.7: direction from there. Height behind the portal is an estimate: the same fall of 8 in 100 to z -462, then level",
+  "walls": "to the portal the trough's inner faces (lidar); behind it an estimate: straight on in the same width for 18 m, then a bay 13.65 m wide and 14 m deep to turn round in (widened to the east), closed at z -482. The real garage goes on from about there; no allowed source shows its inside",
+  "roof": "estimate: 2.43 m clear at the portal (sign: 7'-6\", OpenStreetMap: 7'4\"), at least 2.5 m further in; 0.8 to 1.9 m of cover under the crossing, the planter and the northbound lanes"
+ }
+}

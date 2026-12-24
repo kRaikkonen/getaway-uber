@@ -5,6 +5,7 @@ import type { Controls } from '../core/types.ts';
 import { clamp } from '../core/math.ts';
 import { U, addCss, bar, cls, el, q, style, text, wireScale } from '../ui/dom.ts';
 import { icon } from '../ui/icons.ts';
+import { Keys, Pedal } from './keys.ts';
 import css from './input.css?raw';
 import { startTips, type Device } from '../ui/controls.ts';
 
@@ -38,7 +39,7 @@ export class Input {
   onGesture: (() => void) | null = null;
   private keys = new Set<string>();
   private queued = new Set<Press>();
-  private kb = 0; private slide = 0; private steer = 0;
+  private wheel = new Keys(); private right = new Pedal(); private left = new Pedal(); private slide = 0; private steer = 0;
   private fingers = new Map<number, Finger>();
   private steerId = -1; private centre = 0;
   private held = new Set<PadId>();
@@ -55,7 +56,7 @@ export class Input {
     const ring = '<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30"/><circle class="v" cx="32" cy="32" r="30" pathLength="100"/></svg>';
     this.root = el(`<div id="touch">
       <div class="steer-zone"><div class="rocker">${icon('left')}${icon('right')}<i class="needle"></i></div></div>
-      <div class="pad-zone">${pad('nitro', T('氮气'), 'nitro', ring)}${pad('smoke', '', 'smoke', '<em>0</em>')}${pad('engine', T('熄火'), 'engine', '<u></u>')}${pad('camera', '', 'camera')}${pad('drift', T('漂移'), 'drift')}${pad('brake', T('刹车'), 'brake')}${pad('gas', T('油门'), 'gas')}</div>
+      <div class="pad-zone">${pad('nitro', T('氮气'), 'nitro', ring)}${pad('smoke', '', 'smoke', '<em>0</em>')}${pad('engine', T('关引擎'), 'engine', '<u></u>')}${pad('camera', '', 'camera')}${pad('drift', T('漂移'), 'drift')}${pad('brake', T('刹车'), 'brake')}${pad('gas', T('油门'), 'gas')}</div>
       <div class="ctx">
         <button class="cx gold" data-p="impound">${icon('unlock')}<span></span><kbd>G</kbd></button>
         <button class="cx" data-p="stash">${icon('safe')}<span></span><kbd>Q</kbd></button>
@@ -179,7 +180,7 @@ export class Input {
     style(q2(r, '.ring .v'), 'stroke-dashoffset', String(100 - Math.round(clamp(c.nitro, 0, 1) * 50) * 2));
     cls(this.pads[0].el, 'empty', c.nitro < 0.04);
     text(q2(r, '.smoke em'), String(c.smokes)); cls(this.pads[1].el, 'empty', c.smokes < 1);
-    text(q2(r, '.engine b'), c.stalled ? T('点火') : T('熄火')); bar(q2(r, '.engine u'), c.stalled ? c.crank : 0);
+    text(q2(r, '.engine b'), c.stalled ? T('点火') : T('关引擎')); bar(q2(r, '.engine u'), c.stalled ? c.crank : 0);
   }
   private told: Device | '' = '';
   /** The main keys, in the corner: a small tab that opens and folds (K, R3 or a click). Folded until the player opens it; what they chose stays. */
@@ -194,17 +195,17 @@ export class Input {
     cls(n, 'open', open); try { localStorage.setItem('getaway.tipsOpen', open ? '1' : '0'); } catch { /* private mode */ }
   }
   start() { this.told = ''; }
-  read(dt: number, playing: boolean): Controls {
+  read(dt: number, playing: boolean, speed = 0): Controls {
     const c = this.controls, k = this.keys;
     this.playing = playing;
     const dir = (k.has('KeyD') || k.has('ArrowRight') ? 1 : 0) - (k.has('KeyA') || k.has('ArrowLeft') ? 1 : 0);
-    this.kb = approach(this.kb, dir, (dir === 0 ? 7 : Math.sign(dir) !== Math.sign(this.kb) ? 9 : 3.6) * dt);
+    const kb = this.wheel.step(dt, playing ? dir : 0, speed);
     const s = this.slide, away = Math.abs(s) > Math.abs(this.steer) && Math.sign(s) === (Math.sign(this.steer) || Math.sign(s));
     this.steer = approach(this.steer, s, (away ? 5.5 : 11) * dt);
-    let steer = Math.abs(this.steer) > Math.abs(this.kb) ? this.steer : this.kb;
+    let steer = Math.abs(this.steer) > Math.abs(kb) ? this.steer : kb;
     const h = this.held;
-    let gas = k.has('KeyW') || k.has('ArrowUp') || h.has('gas') ? 1 : 0, brake = k.has('KeyS') || k.has('ArrowDown') || h.has('brake') ? 1 : 0;
-    let hand = k.has('Space') || h.has('drift') ? 1 : 0, nitro = k.has('ShiftLeft') || k.has('ShiftRight') || h.has('nitro');
+    let gas = this.right.step(dt, k.has('KeyW') || k.has('ArrowUp') || h.has('gas')), brake = this.left.step(dt, k.has('KeyS') || k.has('ArrowDown') || h.has('brake'));
+    let hand = k.has('Space') || h.has('drift') ? 1 : 0, nitro = k.has('ShiftLeft') || k.has('ShiftRight') || k.has('KeyX') || h.has('nitro');   // X: five quick presses of Shift bring up a Windows dialog
     const pads = navigator.getGamepads?.();
     if (pads) for (let i = 0; i < pads.length; i++) {
       const p = pads[i]; if (!p?.connected || p.buttons.length < 8 || (p.mapping !== 'standard' && p.buttons.length < 10)) continue;   // an unknown pad of that many buttons is numbered the same way as a rule

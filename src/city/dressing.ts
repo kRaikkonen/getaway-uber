@@ -16,7 +16,7 @@ import { flat } from './tsl';
 
 const f: any = float, v3: any = vec3, sel: any = select;
 type V = [number, number, number]; type P2 = [number, number];
-export interface Row { kind: string; p: P2[]; h?: number; size?: number[]; col?: string; edge?: string; edge_h?: number; plants?: string; flower?: string; mesh?: string; chain?: boolean; flag?: string; note?: string; form?: string; /** greens: plants one by one, four numbers each: x, z and size in tenths, kind (tools/city/campus_green.py) */ s?: number[] }
+export interface Row { kind: string; p: P2[]; h?: number; size?: number[]; col?: string; edge?: string; edge_h?: number; up?: number; plants?: string; flower?: string; mesh?: string; chain?: boolean; flag?: string; note?: string; form?: string; /** greens: plants one by one, four numbers each: x, z and size in tenths, kind (tools/city/campus_green.py) */ s?: number[] }
 const hex = (s: string | undefined, d: V): V => { const m = /^#([0-9a-f]{6})$/i.exec(s ?? ''); if (!m) return d; return [0, 2, 4].map((i) => ((parseInt(m[1].slice(i, i + 2), 16) / 255) ** 2.2) * 0.85) as V; };
 const rnd = (seed: number) => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
 
@@ -74,7 +74,7 @@ function looseProp(): Prop {
     c(C.paint, col).rod(v(0.38, 0.78), v(-0.06, 0.3), 0.022, 4).rod(v(-0.06, 0.3), v(-0.2, 0.82), 0.018, 4).rod(v(0.36, 0.84), v(-0.17, 0.74), 0.018, 4).rod(v(-0.52, 0.34), v(-0.06, 0.3), 0.012, 3).rod(v(-0.52, 0.34), v(-0.17, 0.74), 0.01, 3).rod(v(0.52, 0.34), v(0.34, 0.96), 0.016, 4); p.set(C.paint, 0.014).rod(v(0.36, 0.98, -0.25), v(0.36, 0.98, 0.25), 0.014, 4).rod(v(-0.33, 0.88), v(-0.08, 0.88), 0.045, 5);
   }
   p.id = K.cafe; p.set(C.metal, 0.14).pole(0, 0, 0, 0.25, 0.23, 0.03, 10, true).pole(0, 0, 0, 0.03, 0.03, 0.72, 6).pole(0, 0.72, 0, 0.42, 0.42, 0.025, 14, true); for (const a of [0.3, 1.9, 3.4, 5.1]) { const x = Math.cos(a), z = Math.sin(a), s = (r: number, o: number, y: number): V => [x * r - z * o, y, z * r + x * o]; p.set(C.metal, 0.12); for (const r of [0.6, 0.94]) for (const o of [-0.18, 0.18]) p.rod(s(r, o, 0), s(r, o, r > 0.7 ? 0.84 : 0.44), 0.012, 3); p.at(x * 0.77, 0.43, z * 0.77, 0.19, 0.2, 0.02, x, z).at(x * 0.94, 0.62, z * 0.94, 0.012, 0.19, 0.22, x, z); }
-  p.id = K.hydrant; p.set(C.paint, 0.42, 0.22, 0.02).pole(0, 0, 0, 0.17, 0.15, 0.08, 10, true).pole(0, 0.08, 0, 0.11, 0.105, 0.5, 10).pole(0, 0.58, 0, 0.145, 0.145, 0.04, 10, true).pole(0, 0.62, 0, 0.125, 0.04, 0.13, 10, true).pole(0, 0.75, 0, 0.03, 0.03, 0.05, 5, true); p.set(C.metal, 0.4).rod([-0.2, 0.42, 0], [0.2, 0.42, 0], 0.05, 8).rod([0, 0.38, 0], [0, 0.38, 0.2], 0.07, 8);
+  p.id = K.hydrant; p.set(C.paint, 0.72, 0.32, 0.018).pole(0, 0, 0, 0.18, 0.18, 0.05, 14, true).pole(0, 0.05, 0, 0.115, 0.11, 0.42, 14).pole(0, 0.47, 0, 0.17, 0.17, 0.045, 14, true).pole(0, 0.52, 0, 0.155, 0.155, 0.05, 14, true); p.set(C.paint, 0.018, 0.09, 0.045).pole(0, 0.57, 0, 0.14, 0.125, 0.05, 14, true).pole(0, 0.62, 0, 0.12, 0.05, 0.14, 14, true).pole(0, 0.76, 0, 0.032, 0.032, 0.06, 5, true); p.set(C.paint, 0.72, 0.32, 0.018).rod([-0.21, 0.34, 0], [0.21, 0.34, 0], 0.06, 10).rod([-0.24, 0.34, 0], [-0.2, 0.34, 0], 0.075, 10).rod([0.2, 0.34, 0], [0.24, 0.34, 0], 0.075, 10).rod([0, 0.3, 0], [0, 0.3, 0.2], 0.085, 10).rod([0, 0.3, 0.19], [0, 0.3, 0.23], 0.1, 10);
   p.id = K.bench; for (const x of [-0.8, 0.8]) p.set(C.paint, 0.016).at(x, 0, 0, 0.03, 0.26, 0.42).at(x, 0.42, -0.24, 0.03, 0.03, 0.42); for (const z of [-0.14, 0, 0.14]) p.set(C.wood, 0.2, 0.12, 0.06).at(0, 0.42, z, 0.95, 0.06, 0.04); for (const y of [0.56, 0.72]) p.at(0, y, -0.26, 0.95, 0.02, 0.12);
   return p;
 }
@@ -138,7 +138,7 @@ class Loose {
 }
 
 // ------------------------------------------------------------------ plants: every leaf two triangles, folded along its middle
-const PLANT = { shrub: 0, flowers: 1, tuft: 2, hedge: 3 } as const;
+const PLANT = { shrub: 0, flowers: 1, tuft: 2, hedge: 3, reed: 4 } as const;
 function plantGeometry(lod: number): THREE.InstancedBufferGeometry {
   const p: number[] = [], n: number[] = [], e: number[] = [], idx: number[] = [], R = rnd(7 + lod);
   const leaf = (o: V, d: V, up: V, l: number, w: number, kind: number, tone: number, petal = 0) => {   // from o along d, facing up
@@ -161,9 +161,15 @@ function plantGeometry(lod: number): THREE.InstancedBufferGeometry {
   const N = lod ? by(26, 44) : by(170, 300, 420), S = lod ? by(0.3, 0.25) : by(0.165, 0.135, 0.115); dome(PLANT.shrub, N, 0.48, 0.72, 0.48, 0.04, S); dome(PLANT.hedge, Math.round(N * 1.4), 0.5, 0.8, 0.34, 0.02, S, 2);
   const stems = lod ? by(7, 10) : by(16, 26); for (let i = 0; i < stems; i++) {   // a clump of tulips: two broad leaves and a cup each
     const a = R() * 6.2832, r = Math.sqrt(R()) * 0.42, x = Math.cos(a) * r, z = Math.sin(a) * r, h = 0.3 + R() * 0.12; for (const q of [0, 2.4]) { const b = a + q + R(); leaf([x, 0.01, z], [Math.cos(b) * 0.42, 0.9, Math.sin(b) * 0.42], [-Math.cos(b) * 0.6, 0.6, -Math.sin(b) * 0.6], 0.24, lod ? 0.11 : 0.06, PLANT.flowers, 0.8); }
-    if (!lod) leaf([x, 0, z], [0, 1, 0], [1, 0.1, 0], h, 0.012, PLANT.flowers, 0.7); const M = lod ? 2 : 5; for (let k = 0; k < M; k++) { const b = (k / M) * (lod ? 3.1416 : 6.2832), c = Math.cos(b), s = Math.sin(b); leaf([x - (lod ? 0 : 0) + c * 0.006, h - 0.01, z + s * 0.006], [c * 0.36, 0.93, s * 0.36], [c * 0.9, 0.35, s * 0.9], 0.085, lod ? 0.1 : 0.056, PLANT.flowers, 0.9 + R() * 0.2, 1); }
+    if (!lod) leaf([x, 0, z], [0, 1, 0], [1, 0.1, 0], h, 0.012, PLANT.flowers, 0.7); const M = lod ? 2 : 5; for (let k = 0; k < M; k++) { const b = (k / M) * (lod ? 3.1416 : 6.2832), c = Math.cos(b), s = Math.sin(b); leaf([x - (lod ? 0 : 0) + c * 0.006, h - 0.01, z + s * 0.006], [c * 0.36, 0.93, s * 0.36], [c * 0.9, 0.35, s * 0.9], 0.085, lod ? 0.062 : 0.056, PLANT.flowers, 0.9 + R() * 0.2, 1); }
   }
   for (let i = 0; i < (lod ? 14 : 70); i++) { const a = R() * 6.2832, l = 0.15 + R() * 0.7; leaf([Math.cos(a) * 0.05 * R(), 0, Math.sin(a) * 0.05 * R()], [Math.cos(a) * l, 1 - l * 0.4, Math.sin(a) * l], [-Math.cos(a) * 0.5, 0.6, -Math.sin(a) * 0.5], 0.75 + R() * 0.35, lod ? 0.05 : 0.018, PLANT.tuft, 0.6 + R() * 0.6); }
+  // feather reed grass in autumn: arching blades, and stiff stalks a man's chest high with their golden plumes
+  for (let i = 0; i < (lod ? 10 : 60); i++) { const a = R() * 6.2832, l = 0.35 + R() * 0.6; leaf([Math.cos(a) * 0.09 * R(), 0, Math.sin(a) * 0.09 * R()], [Math.cos(a) * l, 1 - l * 0.3, Math.sin(a) * l], [-Math.cos(a) * 0.5, 0.6, -Math.sin(a) * 0.5], 0.55 + R() * 0.35, lod ? 0.06 : 0.014, PLANT.reed, 0.75 + R() * 0.6); }
+  for (let i = 0; i < (lod ? 12 : by(48, 96)); i++) {
+    const a = R() * 6.2832, l = 0.03 + R() * 0.3, r = 0.16 * Math.sqrt(R()), h = 0.92 + R() * 0.36, d: V = [Math.cos(a) * l, 1, Math.sin(a) * l], o: V = [Math.cos(a) * r, 0, Math.sin(a) * r], at = (t: number): V => [o[0] + d[0] * t * h, t * h, o[2] + d[2] * t * h], face: V = [Math.cos(a + 1.3), 0.25, Math.sin(a + 1.3)], tone = 0.75 + R() * 0.45;
+    leaf(o, d, face, h * 0.8, lod ? 0.014 : 0.0045, PLANT.reed, tone * 0.8, 1); for (const q of lod ? [0] : [0, 1.6]) leaf(at(0.66), d, [Math.cos(a + 1.3 + q), 0.25, Math.sin(a + 1.3 + q)], h * 0.4, lod ? 0.036 : 0.0155, PLANT.reed, tone, 1);
+  }
   const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('leaf', new THREE.Float32BufferAttribute(e, 4)); g.setIndex(idx); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e5); g.instanceCount = 0; return g;
 }
 class Plants {
@@ -242,8 +248,8 @@ class Works {
     if (!r.p?.length) return; const [x, z] = r.p[0], p = this.cell(x, z), R = rnd(Math.round(Math.abs(x * 13 + z * 7)) + 1), H = ((r.h ?? 0) * Math.PI) / 180, y0 = this.y(x, z); p.id = 0;
     if (r.form && this.special(p, r, x, y0, z, H)) return;
     switch (r.kind) {
-      case 'greens': { const s = r.s ?? []; for (let i = 0; i + 3 < s.length; i += 4) { const a = s[i] / 10, b = s[i + 1] / 10, k = s[i + 3]; const S = s[i + 2] / 10, hue = k === PLANT.tuft ? 0.3 + R() * 0.45 : R() < 0.12 ? 0.75 + R() * 0.25 : R() * 0.5, y = this.y(a, b);
-        if (k !== PLANT.shrub || S <= 1.5) { this.plant(a, y, b, k, S, hue, [0, 0, 0], R); continue; }
+      case 'greens': { const s = r.s ?? []; for (let i = 0; i + 3 < s.length; i += 4) { const a = s[i] / 10, b = s[i + 1] / 10, k = s[i + 3]; const S = s[i + 2] / 10, hue = k === PLANT.tuft ? (r.form === 'dry' ? 0.62 + R() * 0.38 : 0.3 + R() * 0.45) : R() < 0.12 ? 0.75 + R() * 0.25 : R() * 0.5, y = this.y(a, b) + (r.up ?? 0);
+        if (k !== PLANT.shrub || S <= 1.5) { this.plant(a, y, b, k, S, k === PLANT.shrub && r.form === 'red' ? 1 : hue, k === PLANT.reed ? [0.6, 0.4, 0.11] : k === PLANT.flowers ? hex(r.flower, [0.5, 0.4, 0.25]) : [0, 0, 0], R); continue; }
         const t = R() * 6.2832; for (let j = 0; j < 5; j++) { const o = j < 4 ? S * 0.24 : 0, q = t + j * 1.5708; this.plant(a + Math.cos(q) * o, y + (j < 4 ? 0 : S * 0.32), b + Math.sin(q) * o, k, S * (j < 4 ? 0.52 + R() * 0.12 : 0.6), hue, [0, 0, 0], R); }   // a big bush is several small ones: its leaves stay leaves
       } return; }
       case 'jersey': return this.run([K.jersey], 3.06, r);
@@ -273,6 +279,15 @@ class Works {
       case 'awning_tables': return this.run([K.table], 2.6, r, 0.5);
       case 'bollards': this.run([K.bollard], r.chain ? 2.4 : 1.8, r); if (r.chain) { const q: V[] = []; this.along(r.p, 2.4, (a, b) => q.push([a, this.y(a, b) + 0.8, b])); p.set(C.metal, 0.5); for (let i = 1; i < q.length; i++) for (let k = 0; k < 6; k++) { const s = (t: number): V => [q[i - 1][0] + (q[i][0] - q[i - 1][0]) * t, q[i - 1][1] + (q[i][1] - q[i - 1][1]) * t - 0.8 * t * (1 - t), q[i - 1][2] + (q[i][2] - q[i - 1][2]) * t]; p.rod(s(k / 6), s((k + 1) / 6), 0.018, 3); } } return;
       case 'planter': { for (const [a, b] of r.p) { const big = (r.size?.[0] ?? 1) > 1.6, y = this.y(a, b), petal = hex(r.flower ?? r.col, [0.5, 0.06, 0.05]); this.loose.push([a, y, b, big ? K.box : K.pot, H + Math.PI]); if (big) for (const o of [-0.75, -0.4, 0, 0.4, 0.75]) this.plant(a + Math.cos(H) * o, y + 0.52, b + Math.sin(H) * o, o && Math.abs(o) < 0.7 ? PLANT.shrub : PLANT.flowers, 0.95, R() * 0.4, petal, R); else { this.plant(a, y + 0.62, b, PLANT.shrub, 0.95, R() * 0.5, petal, R); this.plant(a, y + 0.66, b, PLANT.flowers, 1.15, 0.2, petal, R); this.plant(a, y + 0.74, b, PLANT.flowers, 1.1, 0.3, petal, R); } } return; }
+      case 'low_wall': {   // a garden wall of concrete with a capping, stepping with the ground
+        const w = (r.size?.[0] ?? 0.3) / 2, h = r.size?.[1] ?? 1, k = hex(r.col, [0.33, 0.31, 0.27]);
+        for (let i = 0; i + 1 < r.p.length; i++) { const [a, b] = [r.p[i], r.p[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(l / 4)), tx = (b[0] - a[0]) / l, tz = (b[1] - a[1]) / l; for (let j = 0; j < n; j++) { const s = ((j + 0.5) * l) / n, X = a[0] + tx * s, Z = a[1] + tz * s, y = this.y(X, Z), e = l / n / 2; p.set(C.concrete, ...k).at(X, y - 0.35, Z, e, w, h + 0.35 - 0.09, tx, tz); p.set(C.concrete, k[0] * 1.2, k[1] * 1.2, k[2] * 1.2).at(X, y + h - 0.09, Z, e, w + 0.04, 0.09, tx, tz); } } return;
+      }
+      case 'cover': {   // what lies on the ground where the city's mesh has bare paving: a lawn strip, soil under shrubs, river stones; flat, laid on the slope in strips of two metres
+        const code = r.col === 'lawn' || r.col === 'dry' ? C.lawn : r.col === 'stones' || r.col === 'gravel' ? C.stones : C.bark, up = r.col === 'stones' || r.col === 'gravel' ? 0.06 : 0.045, c: V = r.col === 'dry' ? [0.185, 0.152, 0.062] : r.col === 'lawn' ? [0.066, 0.098, 0.034] : r.col === 'stones' ? [0.3, 0.28, 0.25] : r.col === 'gravel' ? [0.15, 0.155, 0.165] : [0.12, 0.085, 0.06]; p.set(code, ...c);
+        const at = (a: number, b: number): V => [a, this.y(a, b) + up, b], split = (A: P2, B: P2, D: P2, n: number) => { const l = [Math.hypot(A[0] - B[0], A[1] - B[1]), Math.hypot(B[0] - D[0], B[1] - D[1]), Math.hypot(D[0] - A[0], D[1] - A[1])], k = l.indexOf(Math.max(...l)); if (l[k] < 2.5 || n > 12) { const [a, b, e] = [at(...A), at(...B), at(...D)]; p.tri(a, b, e, [0, 1, 0], code, [a[0], a[2], b[0], b[2], e[0], e[2]]); return; } const T3: P2[] = [A, B, D], u = T3[k], v = T3[(k + 1) % 3], w = T3[(k + 2) % 3], m: P2 = [(u[0] + v[0]) / 2, (u[1] + v[1]) / 2]; split(u, m, w, n + 1); split(m, v, w, n + 1); };
+        for (const t of THREE.ShapeUtils.triangulateShape(r.p.map((q) => new THREE.Vector2(q[0], q[1])), [])) split(r.p[t[0]], r.p[t[1]], r.p[t[2]], 0); return;
+      }
       case 'bed': {
         const ring = r.p.length > 2 ? r.p : [[x - 2, z - 1], [x + 2, z - 1], [x + 2, z + 1], [x - 2, z + 1]] as P2[], n = ring.length, area = ring.reduce((s, q, i) => s + q[0] * ring[(i + 1) % n][1] - ring[(i + 1) % n][0] * q[1], 0), e = r.edge === 'none' ? 0 : r.edge_h ?? 0.4, w = 0.32;
         const inn = ring.map((q, i): P2 => { const a = ring[(i + n - 1) % n], b = ring[(i + 1) % n], u = (s: P2, t: P2): P2 => { const l = Math.hypot(t[0] - s[0], t[1] - s[1]) || 1; return [(-(t[1] - s[1]) / l) * Math.sign(area), ((t[0] - s[0]) / l) * Math.sign(area)]; }, m = u(a, q), o = u(q, b), k = w / Math.max(0.35, 1 + m[0] * o[0] + m[1] * o[1]); return [q[0] + (m[0] + o[0]) * k, q[1] + (m[1] + o[1]) * k]; });
@@ -282,6 +297,7 @@ class Works {
         }
         const top = (a: number, b: number) => this.y(a, b) + Math.max(0.05, e - 0.12); p.set(C.leafy, 0.062, 0.042, 0.03);   // bark mulch
         for (const t of THREE.ShapeUtils.triangulateShape(inn.map((q) => new THREE.Vector2(q[0], q[1])), [])) { const [a, b, c] = t.map((i): V => [inn[i][0], top(...inn[i]), inn[i][1]]); p.tri(a, b, c, [0, 1, 0], C.leafy, [a[0], a[2], b[0], b[2], c[0], c[2]]); }
+        if (r.plants === 'none') return;   // its plants are given one by one (greens)
         this.grow(inn, top, r.plants ?? 'mixed', hex(r.flower, R() < 0.5 ? [0.55, 0.05, 0.04] : [0.62, 0.36, 0.03]), R); return;
       }
       case 'fence': {   // site fence: 3 m panels, posts in blocks, chain-link or cloth
@@ -311,6 +327,11 @@ class Works {
           p.set(C.paint, 0.015); const hand = (t: number, l: number, W: number) => { const u = [Math.sin(t), Math.cos(t)], v = [u[1], -u[0]]; p.quad(at(-v[0] * W, -v[1] * W, 0.317), at(v[0] * W, v[1] * W, 0.317), at(u[0] * l + v[0] * W, u[1] * l + v[1] * W, 0.317), at(u[0] * l - v[0] * W, u[1] * l - v[1] * W, 0.317), [fx, 0, fz], C.paint, [0, 0, 1, 0, 1, 1, 0, 1]); }; hand(5.2, 0.17, 0.016); hand(1.05, 0.26, 0.011); for (let i = 0; i < 12; i++) { const t = (i / 12) * 6.2832, a0 = Math.sin(t), a1 = Math.cos(t); p.quad(at(a0 * 0.26 - a1 * 0.01, a1 * 0.26 + a0 * 0.01, 0.316), at(a0 * 0.26 + a1 * 0.01, a1 * 0.26 - a0 * 0.01, 0.316), at(a0 * 0.295 + a1 * 0.01, a1 * 0.295 - a0 * 0.01, 0.316), at(a0 * 0.295 - a1 * 0.01, a1 * 0.295 + a0 * 0.01, 0.316), [fx, 0, fz], C.paint, [0, 0, 1, 0, 1, 1, 0, 1]); } }
         return true;
       }
+      case 'pad': {   // a low transformer box of green sheet: a lid with a slight fall and a seam, on a concrete pad
+        const [a, b, e] = [w / 2, (S[1] ?? 0.8) / 2, h]; p.set(C.concrete, 0.34, 0.33, 0.31); box(0, -0.1, 0, a + 0.09, b + 0.09, 0.16); p.set(C.paint, ...col); box(0, 0.06, 0, a, b, e - 0.2); p.set(C.paint, col[0] * 1.12, col[1] * 1.12, col[2] * 1.12); box(-a * 0.42, e - 0.15, 0, a * 0.6 - 0.006, b + 0.035, 0.15); box(a * 0.6, e - 0.15, 0, a * 0.42 - 0.006, b + 0.035, 0.15);
+        p.set(C.paint, col[0] * 0.5, col[1] * 0.5, col[2] * 0.5); box(a * 0.18, 0.1, 0, 0.006, b + 0.004, e - 0.28); p.set(C.metal, 0.35); box(a * 0.62, e - 0.09, b + 0.036, 0.018, 0.006, 0.036); return true;
+      }
+      case 'plate_post': p.set(C.metal, 0.03); box(0, 0, 0, 0.028, 0.022, h); for (let k = 0; k < Math.floor(h / 0.16); k++) { p.set(C.paint, 0.004); box(0, 0.12 + k * 0.16, 0.0225, 0.007, 0.0012, 0.014); } p.set(C.metal, 0.42, 0.43, 0.44); box(0, h - 0.62, -0.03, w / 2, 0.004, 0.62); return true;   // a sign seen from behind: bare aluminium on a punched post
       case 'toilet': p.set(C.paint, ...col); box(0, 0.08, 0, 0.55, 0.55, 2.02); p.set(C.paint, 0.55); box(0, 2.1, 0, 0.58, 0.58, 0.05); box(0, 2.15, 0, 0.45, 0.45, 0.1); box(0, 0.16, 0.56, 0.4, 0.01, 1.85); p.set(C.paint, 0.05); box(0, 0, 0, 0.58, 0.58, 0.08); box(0.3, 1.05, 0.58, 0.05, 0.012, 0.06); for (const k of [0, 1, 2, 3]) box(0, 1.72 + k * 0.05, 0.573, 0.28, 0.004, 0.02); p.pole(...F(-0.4, 2.1, -0.4), 0.045, 0.045, 0.45, 6, true); return true;
       case 'booth': p.set(C.paint, ...col); box(0, 0, 0, w / 2, w / 2, 1.0); box(0, 2.1, 0, w / 2 + 0.12, w / 2 + 0.12, 0.14); for (const a of [-1, 1]) for (const b of [-1, 1]) box(a * (w / 2 - 0.05), 1, b * (w / 2 - 0.05), 0.05, 0.05, 1.1); p.set(C.glass, 0.2); box(0, 1, 0, w / 2 - 0.05, w / 2 - 0.05, 1.1); return true;
       case 'panel': {   // a board on posts, its two halves in two colours

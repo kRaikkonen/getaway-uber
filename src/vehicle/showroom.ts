@@ -5,6 +5,7 @@ import { Fn, abs, attribute, dot, float, floor, fract, mix, mx_fractal_noise_flo
 import type { CarModel } from '../core/types';
 import { by } from '../core/quality';
 import { damp, lerp, smooth } from '../core/math';
+import { wearsWide } from './wideBody';
 import { CarModel3 } from './carModel';
 
 const f: any = float, v2: any = vec2, v3: any = vec3, v4: any = vec4, noise: any = mx_noise_float, fbm: any = mx_fractal_noise_float;
@@ -107,9 +108,9 @@ export class Showroom {
   }
 
   /** Puts a car on the floor (the one before stays until this one is there). */
-  async show(model: CarModel, paint: number, livery: string): Promise<void> {
-    const n = ++this.want, old = this.car as (CarModel3 & { livery?: string }) | null, geared = (l: string) => l === 'police' || (l === 'legend' && model === 's4'); if (old && old.model === model && geared(old.livery ?? '') === geared(livery)) { old.setPaint(paint, livery); old.livery = livery; return; }
-    const car = (await CarModel3.load(model, paint, livery)) as CarModel3 & { livery?: string }; if (n !== this.want) { car.dispose(); return; } car.livery = livery; old?.dispose(); this.car = car; this.stage.add(car.root); this.fade = 0; car.front.value.set(0, 1, 0, 0); car.rear.value.set(1, 0, 0, 0); car.wheels(-0.38, ZERO);
+  async show(model: CarModel, paint: number, livery: string, rim = ''): Promise<void> {
+    const n = ++this.want, old = this.car as (CarModel3 & { livery?: string; rim?: string }) | null, geared = (l: string) => wearsWide(l, model) ? 'wide' : l === 'police' || (l === 'legend' && model === 's4') ? l : ''; if (old && old.model === model && old.rim === rim && geared(old.livery ?? '') === geared(livery)) { old.setPaint(paint, livery); old.livery = livery; return; }
+    const car = (await CarModel3.load(model, paint, livery, rim)) as CarModel3 & { livery?: string; rim?: string }; if (n !== this.want) { car.dispose(); return; } car.livery = livery; car.rim = rim; old?.dispose(); this.car = car; this.stage.add(car.root); this.fade = 0; car.front.value.set(0, 1, 0, 0); car.rear.value.set(1, 0, 0, 0); car.wheels(-0.38, ZERO);
   }
   update(dt: number): void {
     this.t += dt; const c = this.camera, a = c.aspect; this.fade = damp(this.fade, 1, 2.4, dt);

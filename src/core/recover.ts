@@ -29,7 +29,7 @@ export function recover(why: string, at: string): void {
   const mem = held(), L = [...read(), { t: Date.now(), why: why.slice(0, 160), at, mem }].slice(-6); put(KEY, L);
   const often = L.filter((l) => Date.now() - l.t < 4 * 60e3).length > 3, d = document.createElement('div');
   d.style.cssText = 'position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#05080df0;color:#fff;font:16px/1.6 system-ui;text-align:center;padding:24px';
-  d.innerHTML = `<b style="font-size:20px">${often ? T('显卡连续断开了几次') : T('显卡断开了，正在用更省的画面重新进入')}</b><span style="opacity:.75">${often ? T('请截图发给我，关掉其他应用和标签页，再点一下。车和钱都还在。') : T('车和钱都还在。')}</span>${phone() && !often ? `<b style="color:#ff9d2e">${T('手机内存不够：关掉后台的其他应用会更稳定。')}</b>` : ''}<small style="opacity:.6;max-width:36em">${`${at} · ${why.slice(0, 160)} · ${mem}`.replace(/[<&]/g, ' ')}</small>`;
+  d.innerHTML = `<b style="font-size:20px">${often ? T('画面连续中断了几次') : T('画面中断了，正在降低画质重新进入')}</b><span style="opacity:.75">${often ? T('请截图发给作者，关掉其他应用和标签页，再点屏幕。车和钱都在。') : T('车和钱都还在。')}</span>${phone() && !often ? `<b style="color:#ff9d2e">${T('手机内存不够：关掉后台的其他应用会更稳定。')}</b>` : ''}<small style="opacity:.6;max-width:36em">${`${at} · ${why.slice(0, 160)} · ${mem}`.replace(/[<&]/g, ' ')}</small>`;
   document.body.append(d); const go = () => location.reload();
   if (often) d.addEventListener('click', go); else if (document.hidden) document.addEventListener('visibilitychange', go, { once: true }); else setTimeout(go, 3500);
 }

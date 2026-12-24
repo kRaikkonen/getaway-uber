@@ -1,0 +1,62 @@
+{
+ "id": "r8",
+ "name": "2023 Audi R8 V10",
+ "file": "Audi_R8_V10_2023.glb",
+ "scale": 98.5476,
+ "length": 4.429,
+ "wheelbase": 2.6127,
+ "pivots": {
+  "FL": [
+   -0.8028,
+   0.3224,
+   -1.3063
+  ],
+  "FR": [
+   0.8028,
+   0.3224,
+   -1.3063
+  ],
+  "RL": [
+   -0.79,
+   0.3403,
+   1.3063
+  ],
+  "RR": [
+   0.79,
+   0.3403,
+   1.3063
+  ]
+ },
+ "radius": {
+  "F": 0.3224,
+  "R": 0.3403
+ },
+ "tyre_width": {
+  "F": 0.254,
+  "R": 0.313
+ },
+ "box": [
+  [
+   -1.0101,
+   0.1073,
+   -2.327
+  ],
+  [
+   0.9972,
+   1.2255,
+   2.102
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.67,
+  1.61
+ ],
+ "title": "2023 Audi R8 Coupe V10 GT RWD",
+ "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2023-audi-r8-coupe-v10-gt-rwd-0701d14ce550407f900df891316788f0",
+ "warnings": [
+  "guessed: untitledAudi_R8V10GTRewardRecycled_2023Coloured_Material1 -> trim (3.62 m2), untitledAudi_R8V10GTRewardRecycled_2023Textured2A_Material1 -> trim (0.44 m2)"
+ ]
+}

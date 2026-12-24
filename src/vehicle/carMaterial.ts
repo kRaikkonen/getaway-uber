@@ -6,7 +6,7 @@
 //   glass   coloured absorption plus a mirror that takes over at a grazing angle, laid over what is behind it
 import * as THREE from 'three/webgpu';
 import {
-  Fn, abs, atan, attribute, cameraPosition, cameraViewMatrix, clamp, cos, dot, exp, float, floor, fract, fwidth, length, max, min, mix, modelWorldMatrix, normalGeometry, normalLocal, normalView, normalWorld, normalize, output,
+  Fn, abs, atan, attribute, cameraPosition, cameraViewMatrix, clamp, cos, dFdx, dFdy, dot, exp, float, floor, fract, fwidth, length, max, min, mix, modelWorldMatrix, normalGeometry, normalLocal, normalView, normalWorld, normalize, output,
   positionGeometry, positionViewDirection, positionWorld, reflectVector, select, sin, smoothstep, step, texture, transformNormalToView, uniform, uniformArray, varying, vec2, vec3, vec4,
 } from 'three/tsl';
 import { U } from '../render/kit';
@@ -19,10 +19,12 @@ const f: any = float, v2: any = vec2, v3: any = vec3, v4: any = vec4, T: any = t
 export type Slot = 'paint' | 'solid' | 'glass';
 /** Everything about a car that changes while it drives, as shader values; the player's are uniforms, the others' instance attributes. */
 export interface Live {
-  part: (i: any) => { pivot: any; steer: any; spin: any };       // per wheel / caliper
-  paint: any; metal: any; livery: (uv: any) => any; liveryOn: any;
+  part: (i: any) => { pivot: any; steer: any; spin: any; /** radians about the car's long axis, where a wheel leans */ camber?: any };       // per wheel / caliper
+  paint: any; metal: any; livery: (uv: any, dx: any, dy: any) => any; liveryOn: any;
   /** lamp levels: low, daytime, high, fog | tail, brake, reverse, siren */
   front: any; rear: any; damage: any; phase: any; q: any;
+  /** the picture on the number plate */
+  plate?: (uv: any) => any;
 }
 export const LUM = [26, 6.5, 30, 1.9, 7.5, 5, 9];
 
@@ -34,6 +36,8 @@ export function lampMap(model: string, W: number): THREE.CanvasTexture | null {
   drawLamps(g, a.front, PANEL.front, PANEL.frontY0, 0, 0, W); drawLamps(g, a.rear, PANEL.rear, PANEL.y0, 0, h0, W);
   t = new THREE.CanvasTexture(c); t.flipY = false; t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; lampTex.set(key, t); return t;
 }
+/** A car has gone: its drawing with it (another of the same kind that still stands somewhere has the picture made again). */
+export function dropLamps(t: THREE.Texture | null) { for (const [k, v] of lampTex) if (v === t) lampTex.delete(k); t?.dispose(); }
 /** art: per lamp function its colour (linear, luminance 1) */
 export const lampColours = (a: LampArt) => [a.low, a.drl, a.high, a.tail, a.brake, a.reverse, a.fog ?? a.low].map((c, i) => new THREE.Vector3(...c).multiplyScalar(LUM[i]));
 /** Light leaving the drawn sources at car-frame point p, towards the eye (c: how straight it looks into the lamp). */
@@ -72,13 +76,15 @@ export interface CarMatOpts {
   pull?: any;
   /** brake discs glowing, 0..1 */
   heat?: any;
+  /** cut-glass reflectors behind the tail lamps' red cover, for a model whose own are flat */
+  crystal?: boolean;
 }
 const rotQ = (q: any, v: any): any => { const t: any = q.xyz.cross(v).mul(2); return v.add(t.mul(q.w)).add(q.xyz.cross(t)); };
 
 /** A material for one slot; slot 'all': LOD1, everything opaque in one draw. */
 export function carMaterial(slot: Slot | 'all', o: CarMatOpts): THREE.MeshPhysicalNodeMaterial | THREE.MeshStandardNodeMaterial {
   const L = o.live, coated = slot === 'paint' || slot === 'all', m: any = coated ? new THREE.MeshPhysicalNodeMaterial() : new THREE.MeshStandardNodeMaterial();
-  m.name = 'car_' + slot; m.shadowSide = THREE.DoubleSide; 
+  m.name = 'car_' + slot; m.userData.mirrors = true; m.shadowSide = THREE.DoubleSide; 
   let par: any, col: any, posG: any, nrmG: any;
   if (o.pull) {
     const w: any = o.pull, s16 = (v: any): any => f(v.shiftLeft(16).toInt().shiftRight(16)).div(32767), s8 = (v: any): any => f(v.toInt().shiftRight(24)).div(127), u8 = (v: any, k: number): any => f(v.shiftRight(k).bitAnd(255)).div(255);
@@ -88,12 +94,13 @@ export function carMaterial(slot: Slot | 'all', o: CarMatOpts): THREE.MeshPhysic
   const lp: any = posG.mul(L.q), id: any = par.w.mul(255).add(0.5).toInt();
   const pose: any = Fn(() => {
     const P = L.part(id), cs: any = P.spin, st: any = P.steer, n: any = nrmG;
-    const rot = (v: any): any => { const a: any = v3(v.x, v.y.mul(cs.x).sub(v.z.mul(cs.y)), v.y.mul(cs.y).add(v.z.mul(cs.x))); return v3(a.x.mul(st.x).add(a.z.mul(st.y)), a.y, a.z.mul(st.x).sub(a.x.mul(st.y))); };
+    const cc: any = P.camber && cos(P.camber), sc: any = P.camber && sin(P.camber);
+    const rot = (v: any): any => { let a: any = v3(v.x, v.y.mul(cs.x).sub(v.z.mul(cs.y)), v.y.mul(cs.y).add(v.z.mul(cs.x))); if (cc) a = v3(a.x.mul(cc).sub(a.y.mul(sc)), a.x.mul(sc).add(a.y.mul(cc)), a.z); return v3(a.x.mul(st.x).add(a.z.mul(st.y)), a.y, a.z.mul(st.x).sub(a.x.mul(st.y))); };
     const p: any = rot(lp).add(P.pivot), q: any = rot(n); normalLocal.assign(o.root ? rotQ(o.root.quat, q) : q); return o.root ? rotQ(o.root.quat, p).add(o.root.pos) : p;
   });
   m.positionNode = pose();
   // (at most 16 numbers of four go to the fragment, and three wants some of them: packed)
-  const V0: any = varying(v4(lp, par.z.mul(255))), V2: any = varying(v4(par.xy, step(0.5, par.w.mul(255)), o.radius)), V3: any = varying(nrmG), vp: any = V0.xyz, kind: any = V0.w, wheel: any = V2.z, radius: any = V2.w, ahead: any = varying(o.root ? rotQ(o.root.quat, v3(0, 0, -1)) : (modelWorldMatrix as any).mul(v4(0, 0, -1, 0)).xyz);
+  const V0: any = varying(v4(lp, par.z.mul(255))), V2: any = varying(v4(par.xy, step(0.5, par.w.mul(255)).mul(step(par.w.mul(255), 8.5)), o.radius)), V3: any = varying(nrmG), vp: any = V0.xyz, kind: any = V0.w, wheel: any = V2.z, radius: any = V2.w, ahead: any = varying(o.root ? rotQ(o.root.quat, v3(0, 0, -1)) : (modelWorldMatrix as any).mul(v4(0, 0, -1, 0)).xyz);
   const is = (k: number): any => abs(kind.sub(k)).lessThan(0.5);
   const vcol: any = varying(col), base: any = vcol.xyz.pow(2.2), nv: any = clamp(dot(normalView, positionViewDirection), 0, 1), vpar: any = V2.xy;
   const uvA: any = o.pull ? v2(0) : at('uv', 'vec2').toVarying(), toEye: any = normalize((cameraPosition as any).sub(positionWorld));
@@ -106,12 +113,13 @@ export function carMaterial(slot: Slot | 'all', o: CarMatOpts): THREE.MeshPhysic
 
   // snow lies on bonnet, roof and boot, not on wheels or in the cabin (where little sky is seen)
   const white: SnowOpts = { four: true, at: vp.mul(1.6).add(37), hold: smoothstep(0.5, 0.8, vcol.w).mul(wheel.oneMinus()).mul(0.92) };
-  // ---- liveries: film laid on from the sides and from above
+  // ---- liveries: film laid on from the sides and from above; nose and tail carry on what the side ends with, all the way round
   const film = (): any => {
-    const n: any = V3, side: any = abs(n.x).greaterThan(abs(n.y).mul(0.8)).or(vp.y.lessThan(1).and(abs(vp.x).greaterThan(0.66)).and(abs(n.z).lessThan(0.7))), left: any = vp.x.lessThan(0), k = 1 / SHEET.len, sh = SHEET.sideH * k;
+    const n: any = V3, side: any = length(n.xz).greaterThan(abs(n.y).mul(0.8)).or(vp.y.lessThan(0.62)).or(vp.y.lessThan(1).and(abs(vp.x).greaterThan(0.66))), left: any = vp.x.lessThan(0), k = 1 / SHEET.len, sh = SHEET.sideH * k;
     const x: any = select(left, vp.z, vp.z.negate()).mul(k).add(0.5), y: any = f(SHEET.y0 + SHEET.sideH).sub(vp.y).mul(k);
     const u: any = select(side, v2(x, select(left, y, y.add(sh))), v2(vp.z.mul(k).add(0.5), vp.x.add(SHEET.topW / 2).mul(k).add(2 * sh)));
-    const inside: any = select(side, step(0, y).mul(step(y, sh)), step(abs(vp.x), SHEET.topW / 2)).mul(L.liveryOn); const t: any = L.livery(u).toVar(); return v4(t.xyz, t.w.mul(inside).mul(select(side, step(abs(n.z), 0.92), step(0.4, n.y))));
+    const inside: any = select(side, step(0, y).mul(step(y, sh)), step(abs(vp.x), SHEET.topW / 2)).mul(L.liveryOn); const span = (d: any): any => select(side, d.zy, d.zx).mul(k), t: any = L.livery(u, span(dFdx(vp)), span(dFdy(vp))).toVar();   // (its own derivatives: the sheet jumps where two views meet)
+    return v4(t.xyz, t.w.mul(inside).mul(select(side, f(1), step(0.4, n.y))));
   };
   // knocks: long scratches and rubbed-through patches where a car gets hit, more of them the worse it is
   const scuffs = (): any => { const patch: any = noise3(vp.mul(v3(2.3, 3.1, 2.3)).add(7)), low: any = smoothstep(1.05, 0.35, vp.y).mul(0.12).add(smoothstep(1.2, 2.3, abs(vp.z)).mul(0.2)), where: any = smoothstep(0.02, 0.22, patch.add(low).sub(f(1.02).sub(L.damage.mul(0.42)))), lines: any = noise3(vp.mul(v3(14, 95, 9)).add(v3(0, vp.z.mul(30), 0))), rub: any = noise3(vp.mul(v3(38, 60, 38))); return where.mul(smoothstep(0.5, 0.62, lines).max(smoothstep(0.62, 0.74, rub.add(where.mul(0.12))))).mul(smoothstep(0.05, 0.3, L.damage)); };
@@ -147,15 +155,17 @@ export function carMaterial(slot: Slot | 'all', o: CarMatOpts): THREE.MeshPhysic
     // wet tyres and plastics shine a little; interiors sit behind dark glass
     rough = mix(rough, rough.mul(0.6), (U.wet as any).mul(select(tyre, f(1), f(0.35)))); 
     if (o.lamps) { const lf: any = is(K.lampF), lr: any = slot === 'all' ? is(K.lampR).or(is(K.redlens)) : is(K.lampR), dir: any = dot(normalize(ahead), toEye).mul(select(lf, f(1), f(-1))); e = e.add(select(lf.or(lr), emission(o.lamps, o.colours, L, vp, lf, dir, o.lampCell), v3(0))); }
+    if (L.plate && !o.pull) { const pl: any = is(K.plate); c = select(pl, L.plate(v2(vcol.x, vcol.y.oneMinus())).xyz.mul(0.92), c); rough = select(pl, f(0.34), rough); metal = select(pl, f(0), metal); e = e.add(select(pl, L.plate(v2(vcol.x, vcol.y.oneMinus())).xyz.mul(L.rear.x.mul(0.35)), v3(0))); }   // (two small lamps over it, with the tail lamps)
+    if (o.crystal) { const lr: any = is(K.lampR).and(vp.z.greaterThan(1.75)); metal = select(lr, f(0.92), metal); rough = select(lr, f(0.16), rough); c = select(lr, v3(0.85, 0.035, 0.022).mul(base.x.mul(0.5).add(0.6)), c); }
     // the bar's LED modules: the cell in par.x
     e = e.add(select(is(K.bar), base.mul(46).mul(strobeNode(L.phase, vpar.x.mul(255))).mul(L.rear.w), v3(0)));
     return { c, rough, metal, e, alpha: tx.w };
   };
 
   if (slot === 'glass') {
-    const window: any = is(K.window), red: any = is(K.redlens), fr: any = f(1).sub(nv).pow(5).mul(0.96).add(0.04), pass: any = select(window, f(0.52), select(red, f(0.38), f(0.92)));
+    const window: any = is(K.window), red: any = is(K.redlens), fr: any = f(1).sub(nv).pow(5).mul(0.96).add(0.04), pass: any = select(window, f(0.52), select(red, f(o.crystal ? 0.74 : 0.38), f(0.92)));
     const lt: any = o.atlas ? T(o.atlas, uvA).xyz : v3(1);
-    m.colorNode = v4(select(red, base.mul(lt).mul(1.4), v3(0.004, 0.005, 0.005)), 1); m.roughnessNode = f(0.03); m.metalnessNode = f(0); m.aoNode = vcol.w.max(0.35).mul(look);
+    m.colorNode = v4(select(red, base.mul(lt).mul(o.crystal ? 0.45 : 1.4), v3(0.004, 0.005, 0.005)), 1); m.roughnessNode = f(0.03); m.metalnessNode = f(0); m.aoNode = vcol.w.max(0.35).mul(look);
     if (o.lamps) { const dir: any = dot(normalize(ahead), toEye).negate(); m.emissiveNode = select(red.and(vp.z.greaterThan(1.2)), emission(o.lamps, o.colours, L, vp, f(0).greaterThan(1), dir), v3(0)); }
     // dirt and wiped arcs would go here; the edge of the glass is thicker, so darker
     const thru: any = pass.pow(f(1).div(nv.max(0.3))).mul(fr.oneMinus());
@@ -168,6 +178,11 @@ export function carMaterial(slot: Slot | 'all', o: CarMatOpts): THREE.MeshPhysic
   }
   const s = solidIn();
   if (slot === 'solid') {
+    if (o.crystal) {
+      // little pyramids, 11 mm wide, set 14 mm behind the cover: each throws a different piece of the surroundings back
+      const eye: any = toEye.sub(normalWorld.mul(dot(toEye, normalWorld))), q: any = vp.sub(eye.mul(0.014)).div(0.011), cell: any = fract(q).sub(0.5), ax: any = step(abs(cell.x), abs(cell.y)), tilt: any = v3(ax.oneMinus().mul(cell.x.sign()), ax.mul(cell.y.sign()), 0).mul(0.42).mul(smoothstep(1.1, 0.35, length(fwidth(q))));
+      m.normalNode = normalize(normalView.add(select(is(K.lampR).and(vp.z.greaterThan(1.75)), (transformNormalToView as any)(tilt), v3(0))));
+    }
     m.colorNode = v4(s.c, s.alpha); m.alphaTest = 0.5; m.metalnessNode = s.metal; m.roughnessNode = s.rough; m.emissiveNode = s.e; m.aoNode = ao.mul(mix(f(1), look, 0.6)); return snowOn(m, white);
   }
   const p = paintIn(), pt: any = is(K.paint), win: any = is(K.window);

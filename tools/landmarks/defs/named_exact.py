@@ -2,8 +2,8 @@
 from east_named import *
 from trolley_south import ltr
 # ---------------------------------------------------------------- The Other Place, 469 East 300 South (DvCjMCfwuxw 1640 to 1641.5 s, June 2022). East, north and rear walls are seen by nobody and stay plain; the western bays stand behind trees and carry on the rhythm of the three seen.
-en('optan', '#b1a18e', .9, 'plaster', 3.); en('optau', '#8f8070', .9, 'plaster', 3.); en('opbl', '#77756e', .8, 'none', 3., course=.075, block=60., joint=.012, js=.7); en('opaw', '#54373b', .85, grime=.35); en('opawl', '#75525a', .88, grime=.3); en('opawd', '#3c2227', .9); en('oplet', '#e6dccf', .7, grime=.1); en('opgold', '#cdb98f', .7, grime=.1)
-en('opwh', '#dedbd3', .6, grime=.15); en('opblk', '#1d1c1b', .5); en('opros', '#cfc3ab', .85, grime=.15); en('opcur', '#3f3d3a', .8); en('opmet', '#a9a69f', .5)
+en('optan', '#b1a18e', .9, 'plaster', 3.); en('optau', '#8f8070', .9, 'plaster', 3.); en('opbl', '#77756e', .8, 'none', 3., course=.075, block=60., joint=.012, js=.7); en('opaw', '#6b2433', .85, grime=.25); en('opawl', '#8a4552', .88, grime=.25); en('opawd', '#3c2227', .9); en('oplet', '#e6dccf', .7, grime=.1); en('opgold', '#cdb98f', .7, grime=.1)
+en('opbz', '#4a4238', .45); en('opwh', '#dedbd3', .6, grime=.15); en('opblk', '#1d1c1b', .5); en('opros', '#cfc3ab', .85, grime=.15); en('opcur', '#3f3d3a', .8); en('opmet', '#a9a69f', .5)
 AW = [(1., 3.), (.98, 3.56), (.9, 3.74), (.72, 3.87), (.42, 3.95), (0., 3.98)]
 def awning_op(b, w, a, c, g):
     """A long hood of burgundy cloth: upright front, rounded top, its east end rounded in plan, the west end against the neighbour."""
@@ -17,14 +17,9 @@ def awning_op(b, w, a, c, g):
     w.quad([(a, g + 3., 0), (a, g + 3., 1.), (a, g + 3.7, .92), (a, g + 3.98, 0)], w.N(-1, 0, 0), 'enopaw')
     if b.lod: return
     q = b.wall(*[(w.p(u, 0, 1.)[0], w.p(u, 0, 1.)[2]) for u in (w.L, 0)]); L, d = w.L, .008
-    f = 'Monotype Corsiva'; ltr(q, 'Restaurant', L - 3.78, g + 3.17, .36, .0, d, 'enoplet', None, f, 'normal', fit=1.85, tol=.012); ltr(q, 'The Other Place', L - 6.2, g + 3.17, .36, .0, d, 'enoplet', None, f, 'normal', fit=2.7, tol=.012)
-    ltr(q, 'Greek and American Food', L - 1.6, g + 3.2, .27, .0, d, 'enoplet', None, f, 'normal', fit=1.78, tol=.014)
-    # the long curl under the R, painted by hand
-    c0 = [(L - 4.06 - 0.42, 3.2), (L - 4.06 - 0.5, 3.13), (L - 4.06 - 0.62, 3.09), (L - 4.06 - 0.72, 3.12), (L - 4.06 - 0.72, 3.17), (L - 4.06 - 0.64, 3.19)]
-    for (x0, y0), (x1, y1) in zip(c0, c0[1:]): h = .014; l = math.hypot(x1 - x0, y1 - y0); nx, ny = -(y1 - y0) / l * h, (x1 - x0) / l * h; q.poly(ccw_([(x0 - nx, g + y0 - ny), (x1 - nx, g + y1 - ny), (x1 + nx, g + y1 + ny), (x0 + nx, g + y0 + ny)]), d, 'enoplet')
-    # a Greek column between the two lines, a small standing figure at the end
-    k = L - 2.68; [q.poly([(k - r, g + y0), (k + r, g + y0), (k + s, g + y1), (k - s, g + y1)], d, 'enopgold') for r, s, y0, y1 in ((.11, .11, 3.06, 3.1), (.085, .07, 3.1, 3.14), (.05, .04, 3.14, 3.5), (.07, .085, 3.5, 3.54), (.095, .095, 3.54, 3.57))]
-    k = L - .5; q.poly([(k - .05, g + 3.07), (k + .06, g + 3.07), (k + .03, g + 3.2), (k + .05, g + 3.34), (k + .02, g + 3.42), (k + .1, g + 3.5), (k + .08, g + 3.52), (k - .01, g + 3.45), (k - .06, g + 3.4), (k - .05, g + 3.3), (k - .02, g + 3.2)], d, 'enoplet'); q.disc(k - .015, g + 3.485, .035, 0, d, 'enoplet', 7)
+    f = 'Monotype Corsiva'; ltr(q, 'The Other Place Restaurant', 9.6, g + 3.15, .5, .0, d, 'enoplet', None, f, 'normal', fit=7.2, tol=.012); ltr(q, 'Breakfast Lunch Dinner', 2.85, g + 3.18, .4, .0, d, 'enoplet', None, f, 'normal', fit=4.3, tol=.014); ltr(q, 'Greek and American Food', 16.1, g + 3.2, .34, .0, d, 'enoplet', None, f, 'normal', fit=3.7, tol=.014)
+    for k in (5.56, 13.65): [q.poly([(k - r, g + y0), (k + r, g + y0), (k + s, g + y1), (k - s, g + y1)], d, 'enopgold') for r, s, y0, y1 in ((.15, .15, 3.05, 3.1), (.11, .09, 3.1, 3.15), (.075, .06, 3.15, 3.54), (.09, .11, 3.54, 3.59), (.14, .14, 3.59, 3.63))]
+    for k, e in ((.32, -1), (L - .32, 1)): q.poly(ccw_([(k + e * a_, g + y_) for a_, y_ in ((-.05, 3.07), (.06, 3.07), (.03, 3.2), (.05, 3.34), (.02, 3.42), (.1, 3.5), (.08, 3.52), (-.01, 3.45), (-.06, 3.4), (-.05, 3.3), (-.02, 3.2))]), d, 'enoplet'); q.disc(k - e * .015, g + 3.485, .035, 0, d, 'enoplet', 7)
 def ccw_(r): return r if sum(a[0] * c[1] - c[0] * a[1] for a, c in zip(r, r[1:] + r[:1])) > 0 else r[::-1]
 def rack_op(b, x, z, y):
     """The white bicycle rack of joined hexagons on the pavement."""
@@ -32,33 +27,36 @@ def rack_op(b, x, z, y):
     for cx, cy in C:
         p = [(round(cx + r * math.cos(math.pi / 3 * i), 3), round(cy + r * .866 / .866 * math.sin(math.pi / 3 * i), 3)) for i in range(6)]
         for i in range(6): S.add(tuple(sorted((p[i], p[(i + 1) % 6]))))
-    for (a, c), (e, f) in S: b.bar((x + a, y + c, z), (x + e, y + f, z), .022, 'enopwh', 3)
-    for k in (0, 2, 4): b.bar((x + C[k][0], y - .1, z), (x + C[k][0], y + .07, z), 0.03, 'enopwh', 3)
+    for (a, c), (e, f) in S: b.bar((x + a, y + c, z), (x + e, y + f, z), .022, 'enopbz', 3)
+    for k in (0, 2, 4): b.bar((x + C[k][0], y - .1, z), (x + C[k][0], y + .07, z), 0.03, 'enopbz', 3)
     b.free.append((i0, len(b.P)))
 def other_place(b):
-    b.m = 'enoptan'; b.small = .3; g, low, W, T = 20.4, 18.6, 'enoptan', 'enoptau'; q = (-630., 119.9, -611.6, 132.5); top = 27.35; w = b.side(*q, 's'); L = w.L; e = lambda v: L - v; n = 6; bay = L / n
+    b.m = 'enoptan'; b.small = .3; g, low, W, T = 20.4, 18.6, 'enoptan', 'enoptau'; q = (-630., 119.9, -611.6, 132.5); top = 27.35; w = b.side(*q, 's'); L = w.L; e = lambda v: L - v; n = 5; bay = 3.33; UX = [2.76 + bay * k for k in range(n)]; PX = [L * (k + .5) / 4 for k in range(4)]
     gl = dict(frame=(.03, .03, .033), glass=(.30, .34, .36), mirror=.2); HB = lambda a, h, px, bl=.75, room=2: win(a, h, px, 1, .045, lit=.55, **{**gl, 'blinds': bl, 'room': room})
     # ground floor from the east corner: shop window, recessed door, the long band of glass
-    y0, y1 = g + .75, g + 3.05; band = (.45, e(5.15)); H = [Hole(e(1.33), g + .35, 1.25, y1 - g - .35, 0, .14, HB(1.25, 2.7, 1), T), Hole(e(3.65), low + .4, 2., y1 - low - .4, 0, .75, None, T), Hole((band[0] + band[1]) / 2, y0, band[1] - band[0], y1 - y0, 0, .12, HB(band[1] - band[0], y1 - y0, 5, .33, 3), T)]
+    y0, y1 = g + .75, g + 3.05; band = (1.05, 10.27); H = [Hole(16.4, y0, 1.85, y1 - y0, 0, .14, HB(1.85, y1 - y0, 1), T), Hole(12.8, low + .4, 3.1, y1 - low - .4, 0, .75, None, T), Hole((band[0] + band[1]) / 2, y0, band[1] - band[0], y1 - y0, 0, .12, HB(band[1] - band[0], y1 - y0, 6, .33, 3), T)]
     # above: one window to a bay, in a taupe recess
-    up = [Hole(bay * (k + .5), g + 4.3, 1.75, 1.28, 0, .1, None, T, back=T) for k in range(n)]
-    if b.lod: w.face(0, L, low, top, 0, W); panes(w, [H[0], H[2]]); [w.face(h.x - .7, h.x + .7, h.y + .1, h.y + h.h - .05, .04, 'dark', win(1.4, 1.1, 4, 5, .04, WH_)) for h in up]; [w.face(bay * (k + .5) - 1.36, bay * (k + .5) + 1.36, g + 5.88, g + 6.6, .04, T) for k in range(n)]
+    up = [Hole(x_, g + 4.25, 2.5, 1.4, 0, .1, None, T, back=T) for x_ in UX]
+    if b.lod: w.face(0, L, low, top, 0, W); panes(w, [H[0], H[2]]); [w.face(h.x - .7, h.x + .7, h.y + .1, h.y + h.h - .05, .04, 'dark', win(1.4, 1.1, 4, 5, .04, WH_)) for h in up]; [w.face(x_ - 2.1, x_ + 2.1, g + 5.88, g + 6.6, .04, T) for x_ in PX]
     else:
         w.holes(0, L, low, top, H + up, W)
-        d = b.side(q[0], q[1], q[2], q[3] - .75, 's'); a = e(4.65); d.face(a, a + 2., low + .4, y1, .0, T); d.box(a, a + 2., low + .4, g + .06, 0, .75, T)
-        d.box(a + .08, a + 1.08, g + .06, g + 2.35, .0, .06, 'enopblk'); d.face(a + .17, a + .99, g + .3, g + 2.25, .065, 'dark', HB(.82, 1.95, 1, 0.)); d.box(a + .9, a + .94, g + 1., g + 1.3, .07, .12, 'enopmet')
-        d.box(a + 1.16, a + 1.94, g + .06, g + 2.75, .0, .05, 'enopblk'); d.face(a + 1.23, a + 1.87, g + .5, g + 2.68, .055, 'dark', HB(.64, 2.2, 1, .8)); d.face(a + 1.42, a + 1.7, g + 1.35, g + 1.72, .085, 'enopwh'); d.box(a + .08, a + 1.08, g + 2.38, g + 2.75, 0, .05, 'enopblk')
+        d = b.side(q[0], q[1], q[2], q[3] - .75, 's'); a, c = 11.25, 14.35; d.face(a, c, low + .4, y1, .0, 'enopblk'); d.box(a, c, low + .4, g + .06, 0, .75, T); m = (a + c) / 2   # two dark doors in a black frame, a light of glass on either side
+        for u0, u1, bl in ((a + .1, a + .62, .3), (c - .62, c - .1, .85)): d.box(u0 - .06, u1 + .06, g + .06, y1, 0, .05, 'enopblk'); d.face(u0, u1, g + .7, y1 - .1, .055, 'dark', HB(u1 - u0, y1 - g - .8, 1, bl))
+        for u0, u1 in ((m - .86, m - .03), (m + .03, m + .86)): d.box(u0, u1, g + .06, g + 2.3, 0, .06, 'enopblk'); d.face(u0 + .1, u1 - .1, g + .25, g + 2.18, .065, 'dark', HB(u1 - u0 - .2, 1.93, 1, 0.)); k = u1 - .13 if u1 < m else u0 + .09; d.box(k, k + .04, g + 1., g + 1.3, .07, .12, 'enopmet')
+        d.face(m - .82, m + .82, g + 2.36, y1 - .08, .03, 'dark', HB(1.64, y1 - g - 2.44, 2, 0.))
+        for k in (1, 2): x = band[0] + (band[1] - band[0]) * k / 3; w.box(x - .13, x + .13, y0, y1, -.12, -.02, 'enopblk')
         for k, h in enumerate(up):
-            x = h.x; y = h.y + .1; hh = h.h - .16; o = -.06; w.box(x - .8, x - .6, y, y + hh, -.1, o, 'enopcur')                                # the dark strip at the left, then the white sash: barred pane, plain side pane
-            w.box(x - .58, x + .82, y - .03, y + hh + .03, -.1, o, 'enopwh'); w.face(x - .52, x + .42, y + .03, y + hh - .03, o + .012, 'dark', win(.94, hh - .06, 4, 5, .022, WH_, glass=(.40, .45, .48), mirror=.3)); w.face(x + .48, x + .76, y + .03, y + hh - .03, o + .012, 'dark', win(.28, hh - .06, 1, 1, .01, WH_, glass=(.36, .42, .48), mirror=.25))
-            w.box(x - .98, x + .98, h.y - .12, h.y, 0, .06, T)
-        pw = (band[1] - band[0]) / 5; [w.face(band[0] + pw * k + .05, band[0] + pw * (k + 1) - .05, y1 - .8, y1 - .04, -.09, 'enopbl') for k in range(5)]; w.face(e(1.33) - .56, e(1.33) + .56, g + .75, y1 - .06, -.11, 'enopbl')
+            x = h.x; y = h.y + .1; hh = h.h - .16; o = -.06; w.box(x - 1.15, x + 1.15, y - .03, y + hh + .03, -.1, o, 'enopwh')                                # drawn curtains behind the outer panes, the barred pane between them
+            for e_ in (-1, 1): w.face(x + e_ * .86 - .25, x + e_ * .86 + .25, y + .03, y + hh - .03, o + .012, 'enopcur')
+            w.face(x - .55, x + .55, y + .03, y + hh - .03, o + .012, 'dark', win(1.1, hh - .06, 4, 4, .022, WH_, glass=(.40, .45, .48), mirror=.3))
+            w.box(x - 1.35, x + 1.35, h.y - .12, h.y, 0, .06, T)
+        pw = (band[1] - band[0]) / 6; [w.face(band[0] + pw * k + .09, band[0] + pw * (k + 1) - .09, y1 - .8, y1 - .04, -.09, 'enopbl') for k in range(6)]; w.face(16.4 - .86, 16.4 + .86, y1 - .8, y1 - .04, -.11, 'enopbl')
     # brow over the windows, plaques with a rosette, the metal edge
     w.box(0, L, g + 5.62, g + 5.72, 0, .09, T, always=True)
     if not b.lod:
         w.box(.04, L - .04, g + 5.72, g + 5.8, 0, .05, T)
-        for k in range(n):
-            x = bay * (k + .5); r, s = 1.38, .09; v0, v1 = g + 5.9, g + 6.62; p = [(x - r + 2 * s, v0), (x + r - 2 * s, v0), (x + r - 2 * s, v0 + s), (x + r - s, v0 + s), (x + r - s, v0 + 2 * s), (x + r, v0 + 2 * s), (x + r, v1 - 2 * s), (x + r - s, v1 - 2 * s), (x + r - s, v1 - s), (x + r - 2 * s, v1 - s), (x + r - 2 * s, v1), (x - r + 2 * s, v1), (x - r + 2 * s, v1 - s), (x - r + s, v1 - s), (x - r + s, v1 - 2 * s), (x - r, v1 - 2 * s), (x - r, v0 + 2 * s), (x - r + s, v0 + 2 * s), (x - r + s, v0 + s), (x - r + 2 * s, v0 + s)]
+        for x in PX:
+            r, s = 2.12, .09; v0, v1 = g + 5.9, g + 6.62; p = [(x - r + 2 * s, v0), (x + r - 2 * s, v0), (x + r - 2 * s, v0 + s), (x + r - s, v0 + s), (x + r - s, v0 + 2 * s), (x + r, v0 + 2 * s), (x + r, v1 - 2 * s), (x + r - s, v1 - 2 * s), (x + r - s, v1 - s), (x + r - 2 * s, v1 - s), (x + r - 2 * s, v1), (x - r + 2 * s, v1), (x - r + 2 * s, v1 - s), (x - r + s, v1 - s), (x - r + s, v1 - 2 * s), (x - r, v1 - 2 * s), (x - r, v0 + 2 * s), (x - r + s, v0 + 2 * s), (x - r + s, v0 + s), (x - r + 2 * s, v0 + s)]
             w.poly(p, .025, T); w.edge(p, 0, .025, T); m = (v0 + v1) / 2
             star = [(x + (.17 if i % 2 else .1) * math.cos(math.pi * i / 8), m + (.17 if i % 2 else .1) * math.sin(math.pi * i / 8)) for i in range(16)]; w.poly(star, .05, 'enopros'); w.edge(star, .025, .05, 'enopros'); w.disc(x, m, .05, .05, .075, 'enopros', 6)
         w.box(-.02, L + .02, top - .05, top + .02, -.06, .03, 'enopmet')
@@ -66,8 +64,11 @@ def other_place(b):
     # the walls nobody has seen, the flat roofs, the machines on them as the lidar has them
     [F(b.side(*q, d), W, low, top if d == 'w' else 27.15) for d in 'ew']; F(b.side(*q, 'n'), W, 23.4, 27.05); b.top(rect(*q), 27., 'roofwhite'); b.lod or w.quad([(L, 27., -.25), (0, 27., -.25), (0, top, -.25), (L, top, -.25)], w.N(0, 0, -1), W); w.quad([(0, top, 0), (L, top, 0), (L, top, -.25), (0, top, -.25)], (0, 1, 0), W)
     r = (-630., 109.4, -611.7, 119.9); [F(b.side(*r, d), W, low + .3, 23.85) for d in 'new']; b.top(rect(*r), 23.7, 'roofwhite')
+    if not b.lod:                                                                                               # the back, from the user's picture of the car park: a three-light window under the roof, a burgundy awning over the kitchen door, the steel store beside it
+        w = b.side(-630., 119.9, -611.6, 132.5, 'n'); w.box(1.5, 4.1, 24.75, 26.25, 0, .06, 'enopwh'); [w.face(1.58 + .83 * k, 2.36 + .83 * k, 24.83, 26.17, .07, 'dark', win(.78, 1.34, 1, 2, .03, WH_)) for k in range(3)]
+        w = b.side(-630., 109.4, -611.7, 119.9, 'n'); w.box(12., 13., low + .8, 23.1, 0, .05, 'enopblk'); w.box(3.4, 4.4, low + .8, 23.2, 0, .05, 'enopmet'); P0 = [w.p(u, y, o) for u, y, o in ((11.2, 23.7, 0), (13.8, 23.7, 0), (13.8, 23.1, .95), (11.2, 23.1, .95))]; skin(b, P0[::-1], 'enopaw', (0, 1, -1.)); skin(b, P0, 'enopaw', (0, -1, 1.)); w.box(11.2, 13.8, 22.95, 23.1, .92, .95, 'enopaw')
     units(b, [(-622., 121.4, 1.4, 1.1, 28.4), (-628., 127.5, 1.5, 1.3, 28.4), (-628.2, 123.6, 1., .9, 28.)], 27.); units(b, [(-626.8, 118., .8, .8, 25.), (-621.8, 117.7, 1.7, .9, 24.95), (-618., 118., 1.4, 1.2, 25.05), (-618.2, 109.9, 1., .8, 24.4)], 23.7)
-    b.lod or rack_op(b, -616.9, 134.7, g)
+    b.lod or rack_op(b, -629.9, 135.2, 20.12)
 WH_ = (.62, .61, .58)
 LANDMARKS = [L_('other_place', 'The Other Place', (-621., 121.), 20.6, other_place, [(-608.8, 118, 20.8), (-608.8, 131, 20.6), (-621, 134.5, 20.35), (-621, 107, 20.95)], [595951900, 595951106], [rect(-630., 119.9, -611.6, 132.5), rect(-630., 109.4, -611.7, 119.9)])]
 # ================================================================ The corner of 500 East and 300 South (docs/observed_named.md sections 1 and 2)
@@ -259,6 +260,44 @@ def phillips(b):
 en('q6o', '#c2673a', .8)
 # ---------------------------------------------------------------- Yoko Ramen, 473 East, and the corner house 477 to 479 (ways 595952064, 595951790, 595951843; DvCjMCfwuxw 1640.2 to 1642.6 s, June 2022). North, east and rear walls: not seen.
 en('q7o', '#8f4633', .85, 'brick', 1.2, alt=lin('#843d2c'), var=.25, grime=.25); en('q7w', '#6f3a35', .85, 'brick', 1.2, alt=lin('#63322e'), var=.25, grime=.3); en('q7t', '#94573c', .85, 'brick', 1.2, var=.2); en('q7g', '#565a5f', .7, 'plaster', 3., grime=.25); en('q7d', '#38211e', .9, 'brick', 1.2, grime=.3); en('q7s', '#8d8b86', .85, 'concrete', 2.); en('q7k', '#1d1d20', .8); en('q7l', '#dcdad3', .6)
+en('q7wd', '#6a3c25', .8, 'none', 3., grime=.2); en('q7la', '#b5b2a8', .8); en('q7sl', '#d9cfae', .9); en('q7st', '#24211f', .7); en('q7cn', '#9aa0a3', .6, 'none', 3., grime=.25)
+def patio7(b):
+    """The terrace by the kerb (the user's picture; its ring stands 1.2 m high in the lidar at x -608.2..-602.6, z 135.4..140.8): stained boards, white lattice between them, a pale sail on four posts."""
+    X0, X1, Z0, Z1 = -608.15, -602.65, 135.45, 140.75; y = lambda x, z: 20.5 + (x + 608) * .022 - (z - 136) * .043; C = [(X0, Z0), (X1, Z0), (X1, Z1), (X0, Z1)]
+    for k, (p, q) in enumerate(zip(C, C[1:] + C[:1])):
+        if k == 0: q = (p[0] + 3.4, p[1])                                                                      # open towards the house
+        n = max(2, round(math.dist(p, q) / 1.8)); P = [(p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n) for i in range(n + 1)]
+        for a, c in zip(P, P[1:]):
+            ya, yc = y(*a), y(*c)
+            for v0, v1, m in (((.05, 1.15, 'enq7wd'),) if b.lod else ((.08, .95, 'enq7la'), (.1, .22, 'enq7wd'), (.4, .52, 'enq7wd'), (.7, .82, 'enq7wd'), (1., 1.13, 'enq7wd'))):
+                t = .012 if m == 'enq7la' else .035; w = b.wall(a, c)
+                for e in (1, -1): skin(b, [w.p(0, ya + v0, e * t), w.p(w.L, yc + v0, e * t), w.p(w.L, yc + v1, e * t), w.p(0, ya + v1, e * t)], m, w.N(0, 0, e))
+                if t > .02: skin(b, [w.p(0, ya + v1, -t), w.p(w.L, yc + v1, -t), w.p(w.L, yc + v1, t), w.p(0, ya + v1, t)], m, (0, 1, 0))
+        if not b.lod: [b.box(a[0], y(*a) - .1, a[1], .1, 1.32, .1, 'enq7wd') for a in P[:-1]]
+    T = [(X0, Z0, 2.5), (X1, Z0, 2.95), (X1, Z1, 2.45), (X0, Z1, 2.9)]; [b.box(x, y(x, z) - .1, z, .13, h_ + .15, .13, 'enq7wd') for x, z, h_ in T]; m = ((X0 + X1) / 2, 23.02, (Z0 + Z1) / 2); S = [(x, y(x, z) + h_, z) for x, z, h_ in T]
+    for a, c in zip(S, S[1:] + S[:1]):                                                                          # each edge hangs in towards the middle
+        e = tuple((a[i] + c[i]) / 2 * (.86 if i != 1 else 1) + m[i] * (.14 if i != 1 else 0) for i in range(3))
+        for u, v in ((a, e), (e, c)): skin(b, [u, v, m, m], 'enq7sl', (0, 1, 0)) if b.lod else (skin(b, [u, v, m, m], 'enq7sl', (0, 1, 0)), b.quad([(q_[0], q_[1] - .02, q_[2]) for q_ in ((m, m, v, u) if np.cross(np.subtract(v, u), np.subtract(m, u))[1] > 0 else (u, v, m, m))], (0, .9, .4), 'enq7sl'))   # sunlight comes through the cloth: lit from below too
+def porch7(b, x0, x1, low, fl):
+    """Behind the house: a landing with a black rail under a lean-to roof, the stair down to the yard."""
+    z0, z1 = 110.0, 111.8; a, c = x0 + 3.2, x1 - .1; b.box((a + c) / 2, fl - .18, (z0 + z1) / 2, c - a, .18, z1 - z0, 'enq7st', bottom=True); skin(b, [(a - .2, 27.0, z0 - .25), (c + .2, 27.0, z0 - .25), (c + .2, 27.6, z1), (a - .2, 27.6, z1)], 'enq7s', (0, 1, -.3)); skin(b, [(a - .2, 27.0, z0 - .25), (c + .2, 27.0, z0 - .25), (c + .2, 27.6, z1), (a - .2, 27.6, z1)][::-1], 'enq7s', (0, -1, .3))
+    [b.box(x, low + 1., z0 + .06, .12, 27.05 - low - 1., .12, 'enq7l') for x in (a + .06, c - .06)]
+    if b.lod: return
+    rl(b, (a, z0 + .05), (c, z0 + .05), fl, .95, 'enq7st', .16, .04); rl(b, (c, z0 + .05), (c, z1), fl, .95, 'enq7st', .16, .04); w = b.side(x0, 111.8, x1, 128.3, 'n'); w.box(1.2, 2.2, fl, fl + 2.1, 0, .05, 'enq7l'); w.box(5.4, 6.4, 21.2, 23.3, 0, .05, 'enq7l'); [w.box(u - .55, u + .55, 25.3, 26.9, 0, .05, 'enq7l') for u in (3.6,)]; w.face(3.12, 4.08, 25.38, 26.82, .055, 'dark', win(.96, 1.44, 1, 2, .03, WH_))
+    n = 12; [b.box(a - .3 - .27 * k, fl - .2 - .265 * (k + 1), (z0 + z1) / 2 - .3, .3, .05, .95, 'enq7st', bottom=True) for k in range(n)]; [b.bar((a, fl - .1 + h_, z), (a - .27 * n - .3, 21.2 + h_, z), .035, 'enq7st', 4) for z in (z0 + .1, z0 + 1.1) for h_ in (0, .95)]
+    b.box(-606.1, 20.9, 108.2, 4.4, 2.4, 2.3, 'enq7cn', 'enq7cn')
+def lot500(b):
+    """The street side of the car park behind it, 500 East: four utility poles where the lidar has them, their cross-arms and wires, two transformers, the parking signs (the user's picture)."""
+    x = -581.75; P = [(81.2, 11.1, 0), (87.1, 12.1, 1), (115.7, 10.2, 0), (132.4, 9.8, 0)]; G0 = lambda z: 21.45 - (z - 84) * .012 if z < 110 else 21.1 - (z - 110) * .01
+    for z, h_, st in P: b.bar((x, G0(z) - .4, z), (x, G0(z) + h_, z), .24 if st else .16, 'enq7rs' if st else 'enq7pw', 5 if b.lod else 8); b.lod or st or (b.box(x, G0(z) + h_ - .75, z, 2.4, .12, .1, 'enq7pw', bottom=True), b.box(x, G0(z) + h_ - 1.9, z, 1.7, .1, .1, 'enq7pw', bottom=True), b.bar((x + .22, G0(z), z), (x + .22, G0(z) + 3.2, z), .045, 'enq7cn', 6))
+    if b.lod: return
+    y = G0(115.7) + 7.4; [b.bar((x + d_, y, 115.7), (x + d_, y + .95, 115.7), .24, 'enq7cn', 8) for d_ in (-.45, .45)]
+    for d_, t_ in ((-1.1, .66), (0, .66), (1.1, .66), (-.7, 1.8), (.7, 1.8)):
+        for (za, ha, _), (zc, hc, _) in zip(P, P[1:]):
+            N = 6; Q = [(x + d_, (G0(za) + ha) * (1 - k / N) + (G0(zc) + hc) * k / N - t_ - 4 * .022 * abs(zc - za) * (k / N) * (1 - k / N), za + (zc - za) * k / N) for k in range(N + 1)]; [b.bar(p, q, .012, 'enq7st', 3) for p, q in zip(Q, Q[1:])]
+    w = b.wall((x + .19, 81.2 + .24), (x + .19, 81.2 - .24)); y = G0(81.2); w.box(0, .48, y + 2.35, y + 2.95, 0, .012, 'enq7la'); w.poly(ell(.24, y + 2.7, .17, .17, 14), .014, 'enq7no'); w.poly(ell(.24, y + 2.7, .125, .125, 14), .016, 'enq7la'); ltr(w, 'P', .24, y + 2.63, .15, .016, .004, 'enq7st', None, 'Arial', 'bold', tol=.02)
+    w.box(0, .48, y + 1.65, y + 2.27, 0, .012, 'enq7gs'); w.box(.02, .46, y + 1.67, y + 2.25, 0, .015, 'enq7la'); ltr(w, '2 HOUR', .24, y + 2.1, .09, .015, .004, 'enq7gs', None, 'Arial', 'bold', tol=.01, fit=.38); ltr(w, 'PARKING', .24, y + 1.97, .07, .015, .004, 'enq7gs', None, 'Arial', 'bold', tol=.01, fit=.38); ltr(w, '9 AM TO 6 PM', .24, y + 1.83, .06, .015, .004, 'enq7gs', None, 'Arial', 'bold', tol=.01, fit=.38)
+en('q7pw', '#6d5137', .95, 'none', 3., grime=.35); en('q7rs', '#5b3324', .8, 'none', 3., grime=.3); en('q7no', '#b3202a', .6); en('q7gs', '#1f6b45', .6)
 def yoko(b):
     b.m = 'enq7w'; b.small = .3; O, V, G_, DB, S, K, WT = 'enq7o', 'enq7w', 'enq7g', 'enq7d', 'enq7s', 'enq7k', 'enq7l'; low, g, fl = 18.9, 20.9, 24.45; gl = dict(glass=(.36, .42, .40), lit=.45, blinds=.55)
     Q = cw([(-600.3, 122.6), (-598.4, 122.6), (-598.4, 111.6), (-591.3, 111.6), (-591.3, 130.5), (-593.4, 132.6), (-598.1, 132.6), (-600.3, 130.4)])
@@ -283,13 +322,17 @@ def yoko(b):
         if px == 1: w.face(a, c, g + .05, 23.9, .02, K); b.lod or door(w, (a + c) / 2, g + .08, 1, .95, 2.2, .03, KF); continue
         pane3(w, a, c, g + .45, 23.9, .02, px, (.78,), KF, .07, .09, lit=.7); w.face(a, c, low, g + .45, .02, K)
     # 473: an open porch above, dark wall behind it; the glazed slate-grey front below comes forward to the pavement
-    x0, x1 = -608.3, -600.3; q = (x0, 111.8, x1, 128.3); b.extrude(rect(*q), low, 28.9, DB, 'roofwhite'); w = b.side(*q, 's'); hs = [(2.1, 25.35, .95, 1.85), (4.1, fl + .05, .95, 2.3), (6.6, fl + .05, .95, 2.3)]
+    x0, x1 = -608.3, -600.3; q = (x0, 111.8, x1, 128.3); b.extrude(rect(*q), low, 28.9, V, 'roofwhite'); w = b.side(*q, 's'); hs = [(2.1, 25.35, .95, 1.85), (4.1, fl + .05, .95, 2.3), (6.6, fl + .05, .95, 2.3)]
     if not b.lod:
         sash(w, hs[:1], WT, .08, 1, 2, WH); [w.box(u - a / 2 - .08, u + a / 2 + .08, y, y + h + .08, 0, .04, WT, bottom=False) for u, y, a, h in hs[1:]]; [w.box(u - a / 2 + .12, u + a / 2 - .12, y + v, y + v + .85, .04, .055, 'enwhfr') for u, y, a, h in hs[1:] for v in (.2, 1.25)]
     else: [w.face(u - a / 2, u + a / 2, y, y + h, .04, WT) for u, y, a, h in hs[1:]]
     zf = 132.5; q = (x0, 128.3, x1 + .1, zf); b.extrude(rect(*q), low, fl - .02, G_, 'roofgrey' if 'roofgrey' in kit.MAT else 'roof'); w = b.side(*q, 's'); w.box(-.05, w.L + .05, fl - .3, fl, 0, .16, WT, always=True)
-    pane3(w, .35, 3.0, g + .1, 23.7, .02, 2, (), KF, .08, .08, lit=.6); w.box(3.12, 3.27, low, fl - .3, 0, .06, WT); [pane3(w, u, u + 1.12, g + .85, 23.55, .02, 1, (), KF, .06, .07, lit=.7) for u in (3.6, 5.0, 6.4)]
-    if not b.lod: ftext(w, 'OPEN', 5.56, 22.75, .17, .06, 'greenglow' if 'greenglow' in kit.MAT else 'enq4al')
+    L = w.L; [w.box(u - .09, u + .09, low, fl - .3, 0, .06, WT) for u in (.1, L - .1)]; [w.box(u - .07, u + .07, g + 1.42, fl - .3, 0, .05, WT) for u in (L / 3, L * 2 / 3)]; w.box(0, L, g + 1.36, g + 1.46, 0, .09, WT)
+    [pane3(w, L * k / 3 + .17, L * (k + 1) / 3 - .17, g + 1.5, 23.85, .02, 1, (), KF, .06, .07, lit=.7) for k in range(3)]; v = b.side(*q, 'w'); [pane3(v, u, u + 1.35, g + 1.5, 23.85, .02, 1, (), KF, .06, .07, lit=.6) for u in (.5, 2.3)]
+    if not b.lod:                                                                                               # painted large on the grey wall below: YO, the bear in its oval, KO
+        c = L / 2; [ltr(w, t_, c + e_ * 1.15, g + .42, .62, .0, .014, SW, None, 'Arial Black', 'normal', tol=.03, fit=1.15) for t_, e_ in (('YO', -1), ('KO', 1))]; w.poly(ell(c, g + .74, .4, .52, 16), .008, SW)
+        w.poly(ccw_([(c + a_ * 1.25, g + .74 + (y_ - 25.23) * 1.25) for a_, y_ in ((-.16, 24.92), (-.04, 24.92), (-.01, 25.08), (.04, 24.92), (.17, 24.92), (.14, 25.12), (.16, 25.32), (.06, 25.44), (.04, 25.54), (-.07, 25.54), (-.1, 25.42), (-.17, 25.3), (-.15, 25.1))]), .016, 'enq7k'); ftext(w, 'OPEN', L * 5 / 6, 22.75, .17, .06, 'greenglow' if 'greenglow' in kit.MAT else 'enq4al')
+    patio7(b); porch7(b, x0, x1, low, fl)
     q = (x0 - .12, 128.3, x1 + .1, 131.35); skin(b, [(q[0], 28.8, q[1]), (q[2], 28.8, q[1]), (q[2], 28.42, q[3]), (q[0], 28.42, q[3])], 'enq7s'); F(b.side(*q, 's'), WT, 28.08, 28.44); w = b.side(*q, 'w'); w.poly([(0, 28.08), (w.L, 28.08), (w.L, 28.44), (0, 28.82)], 0, WT); b.top(rect(*q), 28.08, WT, down=True)
     for x in (x0 + .1, -604.3, x1 - .1): b.box(x, fl, 131.2, .15, 3.64, .15, WT)
     if b.lod: b.side(x0, 128.3, x1, 131.3, 's').face(0, 8., fl + .1, fl + .95, 0, WT)
@@ -331,6 +374,7 @@ LANDMARKS += [
     L_('fire_station_1', 'Salt Lake City Fire Station 1', (-524., -43.), 25.3, fire, [(-514, -66, 25.8), (-514, -40, 25.6), (-550, -22, 24.3)], [595951838], [rect(-546., -63., -527., -22.4), rect(-527., -62., -501., -42.8)]),
     L_('phillips_gallery', 'Phillips Gallery', (-679.6, -58.), 22.0, phillips, [(-690, -71, 21.8), (-669, -71, 22.2)], [595952130], [rect(-688.6, -68.5, -670.6, -44.)]),
     L_('yoko_ramen', 'Yoko Ramen and corner house', (-600., 122.), 20.9, yoko, [(-600, 136, 20.7), (-589, 112, 21.1)], [595952064, 595951790, 595951843], [rect(-608.6, 111.4, -591., 132.8)]),
+    L_('lot_500e', 'Car park on 500 East', (-581.8, 106.), 21.2, lot500, [(-583.5, 81, 21.45), (-583.5, 116, 21.0)], [], [rect(-582.1, 80.8, -581.4, 81.6)]),
     L_('steel_encounters', 'Steel Encounters', (-488., 110.3), 23.4, steel, [(-488, 134, 23.1), (-476, 90, 24.2)], [595951276], [rect(-497., 89.2, -478.9, 131.4)]),
     L_('midtown_plaza', 'Midtown Plaza', (-627., -36.), 22.6, midtown, [(-663, -70, 22.2), (-588, -1, 22.5)], [595951397], [rect(-659.6, -67.3, -632., -21.8), rect(-632., -44., -591.5, -1.)]),
     L_('bnai_israel', "Salt Lake Art Museum (former B'nai Israel Temple)", (-760., 44.), 19.4, temple, [(-783, 35, 19.0), (-783, 53, 18.9), (-745, 56, 19.4)], [595951282], [rect(-782., 35.6, -716.5, 53.3)]),

@@ -134,7 +134,7 @@ def pyl_smiths(b):                                                            # 
         (24.02, 24.9, 'enpylr', lambda w, m, y, o: [ftext(w, t, m, y + .64 - .175 * k, .135, o + .01, SW, F_, 'normal', .11) for k, t in enumerate(('FOOD · DELI · BAKERY', 'APPAREL · JEWELRY', 'HOME & GARDEN', 'ELECTRONICS · PHARMACY'))])], .95, 'enpyltan')
 # ---------------------------------------------------------------- shops at 600 East: hardware store, small shops, Trader Joe's (way/595951877; KdmJR_MbSto 1251 to 1430 s; "TJ wall loop bicycle parking.jpg", Will Patrol Tonight, CC0, 2024, for the brick)
 en('fbr', '#6b473d', .88, course=.1, block=.4, joint=.014, js=.8, alt=lin('#5e3d35'), var=.35, grime=.2); en('fpier', '#553830', .88, course=.1, block=.4, joint=.012, js=.6, grime=.2); en('fbase', '#c4b795', .9, 'concrete', 3., grime=.45); en('fstone', '#c2b392', .9, 'concrete', 2.); en('tjcr', '#ddd6c4', .8, 'plaster', 3.)
-en('tjfr', '#8c7a65', .85, 'plaster', 3., grime=.2); en('tjcor', '#b8a98c', .8, 'plaster', 3.); en('tjrf', '#6d6a5f', .92, 'slate', 2.); en('tjred', '#a3222a', .5); en('tjrd2', '#5e1418', .6)
+en('tjgrey', '#97928a', .9, course=.2, block=.4, joint=.012, js=.35, grime=.3); en('tjfr', '#7d6655', .85, 'plaster', 3., grime=.2); en('tjcor', '#b8a98c', .8, 'plaster', 3.); en('tjrf', '#73665c', .6, 'metal', 2., course=99., block=.45, joint=.03, js=.6); en('tjred', '#a3222a', .5); en('tjblue', '#20407e', .7); en('tjrd2', '#5e1418', .6)
 def shops6(b):
     b.m = B = 'enfbr'; b.small = .5; x0, x1, zn, zs, R, low = -308.9, -210.8, 473., 511.2, 30.0, 22.; T = 30.35; X = lambda x: x1 - x
     P = cw([(-305., zn), (x1, zn), (x1, 521.2), (-216.8, 527.9), (-228.9, 527.9), (-228.9, 537.), (-259.8, 537.), (-259.8, zs), (x0, zs), (x0, 488.6), (-305., 488.6)]); b.top(P, R, 'roofwhite'); b.parapet(P, R, T - R, .3, ST)
@@ -157,6 +157,7 @@ def shops6(b):
     wall3(w, 0, L, low, bd, hs, B)
     w.box(-.12, L + .12, bd, T, -.2, .12, ST, 0, always=True); w.box(-.2, L + .2, T, T + .25, -.3, .3, ST, always=True); b.lod or (w.box(-.16, L + .16, bd - .06, bd + .12, 0, .2, 'entjcor'), w.box(-.16, L + .16, T - .14, T, .1, .22, 'entjcor', 0))
     for x in (-304.4, -295.6, -286.8, -278., -269.2, -259.3, -253.1, -238.1, -234.): w.box(X(x) - .55, X(x) + .55, low, bd + .3, 0, .45, B, 0 if b.lod else ST, always=not b.lod or x > -270); b.lod or (w.box(X(x) - .62, X(x) + .62, bd + .3, bd + .46, 0, .53, ST), w.box(X(x) - .6, X(x) + .6, low, 24.6, .4, .5, 'enfpier', bottom=False))
+    w.box(-.14, X(-245.), bd + .12, T - .14, .1, .135, 'entjgrey', 0, always=True)   # grey block above Trader Joe's (the user's photograph)
     # raised pieces of the parapet, gables and one low arch: lidar, and their shadows in the air picture
     for a, c, y, m in ((-291.4, -281.2, 31.35, 0), (-281.8, -273.4, 31., 0), (-272.2, -260.4, 30.95, 1), (-254.8, -245.2, 31.3, 0)):
         u0, u1 = X(c), X(a); q = [((u0 + u1) / 2 + (u1 - u0) / 2 * math.cos(k * math.pi / 6), 30.1 + (y - 30.1) * math.sin(k * math.pi / 6)) for k in range(0, 7, 2 if b.lod else 1)] if m else [(u1, 30.1), ((u0 + u1) / 2, y), (u0, 30.1)]
@@ -167,6 +168,10 @@ def shops6(b):
         for u0, u1, y0, y1 in ((X(-263.6) - .12, X(-263.6), 23.5, 26.7), (X(-268.2), X(-268.2) + .12, 23.5, 26.7), (X(-263.6), X(-268.2), 26.62, 26.72)): w.box(u0, u1, y0, y1, 0, .05, 'blueglow')
         u0, u1 = X(-245.9), X(-243.1); [w.box(a, a + .3, 23.3, 27.2, 0, .5, SR) for a in (u1, u0 - .3)]; w.box(u1 - .0, u0, 26.8, 27.2, 0, .5, SR); pane3(w, u1 + .3, u0 - .3, 23.3, 26.8, .02, 2, (.68,), 'enlzrd', .08, .08); door(w, (u0 + u1) / 2, 23.4, 2, .98, 2.25, .1, 'enlzrd')
         w.box(X(-253.1) - .3, X(-253.1) + .3, 25., 26., .45, .49, 'dark'); w.box(X(-259.4), X(-269.), 26.9, 27.02, 0, 1.7, SA); [w.box(X(-269.) - k * .6 - .3, X(-269.) - k * .6, 26.78, 26.9, .1, 1.65, SK, bottom=True) for k in range(0, 16, 2)]; [b.bar(w.p(X(x), 27., 1.6), w.p(X(x), 28.2, .05), .02, SK, 3) for x in (-260., -264.2, -268.4)]
+        for a, c in ((-271.2, -266.6), (-265.8, -261.4)):                                          # blue and white awnings under the arch, its name on it, the hardware shop's letters on the last gable
+            u0, u1 = X(c), X(a); k = 9
+            for i in range(k): p, q = u0 + (u1 - u0) * i / k, u0 + (u1 - u0) * (i + 1) / k; w.quad([(p, 26.35, 1.35), (q, 26.35, 1.35), (q, 27.3, .5), (p, 27.3, .5)], w.N(0, .8, .6), 'entjblue' if i % 2 == 0 else SW); w.quad([(p, 26.1, 1.35), (q, 26.1, 1.35), (q, 26.35, 1.35), (p, 26.35, 1.35)], w.N(), 'entjblue' if i % 2 == 0 else SW)
+        ltr(w, 'TAKUMI', X(-266.3), 28.75, .8, .34, .1, SW, font='Arial', weight='black', sx=.9); ltr(w, 'ACE', X(-286.3), 28.9, 1.1, .34, .12, 'entjred', font='Franklin Gothic Heavy', weight='normal', sx=1.1)
         [(w.box(X(x) - .14, X(x) + .14, 26., 26.5, .45, .6, SK), w.box(X(x) - .1, X(x) + .1, 26.04, 26.4, .6, .605, 'lampglow')) for x in (-259.3, -238.1)]
     # Trader Joe's entrance (April 2025 from the north-west; place and shape: lidar): a block with a tiled saddle roof standing forward of the shops, low hipped wings on tan posts beside it
     m = (-225.6, 466., -216.4, zn); xr = -221.; ye, yr = 30.35, 31.45; TF, TC = 'entjfr', 'entjcor'
@@ -189,7 +194,7 @@ def shops6(b):
         for z, k in ((465.4, -1), (475.6, 1))[:1 if b.lod else 2]: b.quad([(xe, ya - .3, z), (xr, yb_ - .3, z), (xr, yb_, z), (xe, ya, z)], (0, 0, k), TC)
         if not b.lod: b.quad([(xe, ya - .3, 465.4), (xr, yb_ - .3, 465.4), (xr, yb_ - .3, 475.6), (xe, ya - .3, 475.6)], (0, -1, 0), TC); xi = xr + s * (W_ / 2 + .22); b.quad([(xi, ye - .5, 465.8), (xi, ye - .5, zn), (xi, ye - .1, zn), (xi, ye - .1, 465.8)], (s, 0, 0), TC); [b.bar((xe - s * .02, ya + .02, 465.5 + k * .45), (xr, yb_ + .02, 465.5 + k * .45), .035, 'entjrf', 3) for k in range(0, 23, 2)]
     b.quad([(m[0], 30., zn), (m[0], ye, zn), (m[0], ye, 475.4), (m[0], 30., 475.4)], (-1, 0, 0), TF); b.quad([(m[2], 30., zn), (m[2], ye, zn), (m[2], ye, 475.4), (m[2], 30., 475.4)], (1, 0, 0), TF); b.lod or b.bar((xr, yr + .2, 465.4), (xr, yr + .2, 475.6), .09, 'entjrf', 4)
-    for x in (-230., -225.2, -216.8, -212.8): b.box(x, low + 1.2, 466.5, .62, 27.15 - low - 1.2, .62, ST); b.box(x, low + 1.2, 466.5, .9, 1.9, .9, 'enfstone'); b.lod or (b.box(x, low + 3.1, 466.5, 1., .1, 1., ST), b.box(x, 26.85, 466.5, .8, .3, .8, ST))
+    for x in (-230., -225.2, -216.8, -212.8): b.box(x, low + 1.2, 466.5, .62, 27.15 - low - 1.2, .62, TF); b.box(x, low + 1.2, 466.5, .9, 1.9, .9, 'enfstone'); b.lod or (b.box(x, low + 3.1, 466.5, 1., .1, 1., 'enfstone'), b.box(x, 26.85, 466.5, .8, .3, .8, TF))
     b.lod or b.box(-227.6, low + 1.2, 466.5, 4., 1.75, .3, B, 'enfstone'); b.lod or b.box(-214.8, low + 1.2, 466.5, 3.4, 1.75, .3, B, 'enfstone'); pane3(w, X(-215.5), X(-226.5), 23.8, 26.9, .05, 6, (.72,), ZF, .09, .1); door(w, X(-221.), 23.8, 2, 1.1, 2.15, .14, ZF)
     b.lod or [b.top(circle(x, 469.5, .14, 8), 27.16, 'lampglow', down=True) for x in (-224., -221., -218.)]
     rtu(b, [(-252, 484, 3.2, 2.2, 31.7), (-235, 482, 3.2, 2.2, 31.7), (-217, 511.5, 5.4, 3.6, 31.4), (-242, 521, 1.8, 1.8, 31.3), (-225.6, 525, 1.8, 1.8, 31.3), (-299.8, 511.2 - 1.2, 5., 1.6, 30.8), (-306, 498.2, 1.6, 2., 31.3), (-282, 492, 3.2, 2.2, 31.5)], R); pyl_family(b)

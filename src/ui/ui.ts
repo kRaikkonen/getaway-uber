@@ -40,6 +40,8 @@ export class Ui {
   }
   /** The car the garage's 3D showroom should show now (the dealer's choice, a rival's car, a colour being tried). */
   get showroom(): Showroom { return this.garage.showroom; }
+  get coming(): Showroom[] { return this.garage.coming; }
+  waiting(p: number) { this.garage.waiting(p); }
   private get driving() { const p = this.game.view.phase; return p === 'raid' || p === 'race'; }
   private pause(on: boolean) { if (this.driving && this.game.view.paused !== on) this.game.cmd({ t: 'pause', on }); }
 

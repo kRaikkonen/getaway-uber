@@ -1,0 +1,62 @@
+{
+ "id": "s580",
+ "name": "Mercedes-Maybach S 580",
+ "file": "Mercedes_Maybach_S580_W223.glb",
+ "scale": 99.938988,
+ "length": 5.469,
+ "wheelbase": 3.3841,
+ "pivots": {
+  "FL": [
+   -0.8147,
+   0.3673,
+   -1.692
+  ],
+  "FR": [
+   0.8147,
+   0.3673,
+   -1.692
+  ],
+  "RL": [
+   -0.8147,
+   0.3673,
+   1.692
+  ],
+  "RR": [
+   0.8147,
+   0.3673,
+   1.692
+  ]
+ },
+ "radius": {
+  "F": 0.3673,
+  "R": 0.3673
+ },
+ "tyre_width": {
+  "F": 0.285,
+  "R": 0.285
+ },
+ "box": [
+  [
+   -1.063,
+   0.1495,
+   -2.5835
+  ],
+  [
+   1.0424,
+   1.5432,
+   2.8855
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.52,
+  2.36
+ ],
+ "title": "Mercedes-Benz S 580 Maybach (W223)",
+ "author": "GT Cars: Hyperspeed (https://sketchfab.com/Car2022)",
+ "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "source": "https://sketchfab.com/3d-models/mercedes-benz-s-580-maybach-w223-6125a32ee10048ca96eee0c28b9c8b6c",
+ "warnings": [
+  "guessed: Mphong7SG1 -> chrome (4.78 m2), Mphong8SG1 -> black (1.41 m2), Mphong5SG1 -> glossy (1.11 m2), Mphong9SG1 -> glossy (1.09 m2), Mphong12SG1 -> black (0.68 m2), Mphong15SG1 -> badge (0.42 m2), Mphong10SG1 -> glossy (0.25 m2), Mphong17SG1 -> black (0.17 m2)"
+ ]
+}

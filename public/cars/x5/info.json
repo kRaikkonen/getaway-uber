@@ -1,0 +1,62 @@
+{
+ "id": "x5",
+ "name": "2024 BMW X5",
+ "file": "BMW_X5_2024.glb",
+ "scale": 100.224921,
+ "length": 4.935,
+ "wheelbase": 2.9806,
+ "pivots": {
+  "FL": [
+   -0.8368,
+   0.3776,
+   -1.4903
+  ],
+  "FR": [
+   0.8368,
+   0.3776,
+   -1.4903
+  ],
+  "RL": [
+   -0.8307,
+   0.3778,
+   1.4903
+  ],
+  "RR": [
+   0.8307,
+   0.3778,
+   1.4903
+  ]
+ },
+ "radius": {
+  "F": 0.3776,
+  "R": 0.3778
+ },
+ "tyre_width": {
+  "F": 0.276,
+  "R": 0.316
+ },
+ "box": [
+  [
+   -1.1231,
+   0.1333,
+   -2.3715
+  ],
+  [
+   1.1228,
+   1.751,
+   2.5635
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.52,
+  2.52
+ ],
+ "title": "2024 Bmw X5 xDrive40i",
+ "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2024-bmw-x5-xdrive40i-b453ba441ff04f9290955d09c3d46b9f",
+ "warnings": [
+  "guessed: x5dummy_material_7 -> trim (6.56 m2), x5dummy_material_7 -> chrome (0.21 m2)"
+ ]
+}

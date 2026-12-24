@@ -1,0 +1,60 @@
+{
+ "id": "ek9",
+ "name": "Honda Civic Type R (EK9)",
+ "file": "Honda_Civic_TypeR_EK9.glb",
+ "scale": 1.063678,
+ "length": 4.185,
+ "wheelbase": 2.6354,
+ "pivots": {
+  "FL": [
+   -0.7205,
+   0.3079,
+   -1.3177
+  ],
+  "FR": [
+   0.7205,
+   0.3079,
+   -1.3177
+  ],
+  "RL": [
+   -0.7544,
+   0.3079,
+   1.3177
+  ],
+  "RR": [
+   0.7544,
+   0.3079,
+   1.3177
+  ]
+ },
+ "radius": {
+  "F": 0.3079,
+  "R": 0.3079
+ },
+ "tyre_width": {
+  "F": 0.26,
+  "R": 0.26
+ },
+ "box": [
+  [
+   -0.968,
+   0.1134,
+   -2.1852
+  ],
+  [
+   0.9879,
+   1.3592,
+   1.9998
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.37,
+  1.95
+ ],
+ "title": "Honda Civic Type R (EK9)",
+ "author": "GT Cars: Hyperspeed (https://sketchfab.com/Car2022)",
+ "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "source": "https://sketchfab.com/3d-models/honda-civic-type-r-ek9-4df76c1974cd4173a7a941bfec7714ab",
+ "warnings": []
+}

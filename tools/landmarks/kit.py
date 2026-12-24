@@ -174,6 +174,12 @@ class Wall:
         """An oval shield: raised rim, sunk field, boss."""
         if w.s.lod: return
         R = [(u + ru * math.cos(k * 2 * math.pi / n), v + rv * math.sin(k * 2 * math.pi / n)) for k in range(n)]; Q = [(u + (a - u) * .74, v + (c - v) * .74) for a, c in R]; w.edge(R, o0, o1, mat); w.band(Q, R, o1, mat, closed=True); w.edge(Q, o0 + (o1 - o0) * .5, o1, mat, True, .6); w.boss(u, v, ru * .72, rv * .72, o0 + (o1 - o0) * .5, o1 + .04, mat, 8)
+    def words(w, parts, u, gap, o0, o1, width=0.):
+        """Several words of their own size, colour and face side by side, never over one another: parts (text, v, h, mat, font, weight), centred on u; width: made smaller to fit into it."""
+        if w.s.lod: return
+        from matplotlib.textpath import TextPath; from matplotlib.font_manager import FontProperties
+        W = [TextPath((0, 0), t, size=h * 1.37, prop=FontProperties(family=f, weight=k)).get_extents().width for t, v, h, m, f, k in parts]; q = min(1., (width - gap * (len(W) - 1)) / sum(W)) if width else 1.; a = u - (sum(W) * q + gap * (len(W) - 1)) / 2
+        for x, (t, v, h, m, f, k) in zip(W, parts): w.text(t, a + x * q / 2, v, h * q, o0, o1, m, f, k); a += x * q + gap
     def text(w, txt, u, v, h, o0, o1, mat, font='DejaVu Sans', weight='bold', simp=.02):
         """Raised letters, centred on u, foot at v."""
         if w.s.lod: return

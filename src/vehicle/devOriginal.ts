@@ -3,7 +3,7 @@ import * as THREE from 'three/webgpu';
 import { texture, uv } from 'three/tsl';
 
 export async function originalCar(dir: string): Promise<THREE.Group> {
-  const base = `/cars/${dir}/`, j: any = await (await fetch(base + 'car.json')).json();
+  const base = `/public/cars/${dir}/`, j: any = await (await fetch(base + 'car.json')).json();
   const buf = await new Response((await fetch(base + 'mesh.binz')).body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const loader = new THREE.TextureLoader(), S = new THREE.Matrix4().makeScale(1, 1, -1);
   const tex = (f: string, srgb: boolean) => { const t = loader.load(base + 'tex/' + f); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };

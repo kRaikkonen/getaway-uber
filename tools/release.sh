@@ -2,7 +2,7 @@
 # Builds, tries both tiers in a headless browser, and only then copies into dist (served at 5182). Run: bash tools/release.sh
 set -e; cd "$(dirname "$0")/.."; npx tsc --noEmit -p .
 rm -rf dist_next; VITE_GOOGLE_MAPS_KEY= npx vite build --outDir dist_next --emptyOutDir > /dev/null 2>&1
-(cd dist_next && rm -rf tex props veg enginesim puddles rain city/ground.r16 city/roofs.r16)
+(cd dist_next && rm -rf tex props veg enginesim puddles rain city/ground.r16 city/roofs.r16 cars/index.json cars/*/*.json cars/*/*.binz vehicle/cars.json.* vehicle/suv.*)   # of the whole car models the game takes the textures only; the rest is in cabins/ (tools/vehicle/cabin_slim.mjs)
 # only the landmarks the last bake made room for: in later ones the plain houses still stand
 # KEEP=1: a release of code only, while models are being changed: the last release's models and dressing stay
 # (a bake that is still running, or not copied to public yet: the list of the last release goes with the city of the last release)

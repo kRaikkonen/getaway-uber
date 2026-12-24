@@ -20,7 +20,7 @@ export interface CityQuery {
   bounds: { x0: number; z0: number; x1: number; z1: number };
   graph: RoadGraph; pois: Poi[];
   height(x: number, z: number): number;
-  /** refY: the caller's height (nothing overlaps today; kept for bridges). */
+  /** refY: the caller's height: below a street it chooses the floor down there. */
   ground(x: number, z: number, refY: number, out: Ground): Ground;
   nearestRoad(x: number, z: number, maxDist?: number): NearRoad | null;
   /** A circle touches a building or a solid prop. */
@@ -33,14 +33,17 @@ export interface CityQuery {
 }
 
 // ------------------------------------------------------------------ cars
-export type CarModel = 'altima' | 'bmw' | 's4' | 'mazda3' | 's3' | 'wrx' | 'a3rally';
+/** The game's own nine by name; the imported ones (src/vehicle/more.ts) by their key. */
+export type CarModel = string;
+export type OwnModel = 'altima' | 'bmw' | 's4' | 'mazda3' | 's3' | 'wrx' | 'm5' | 'a7l' | 'a3rally';
 /** The folder of each in public/cars. */
-export const CAR_DIR: Record<CarModel, string> = { altima: 'Altima', bmw: 'BMW325i', s4: 'S4', mazda3: 'Mazda3', s3: 'S3', wrx: 'Impreza', a3rally: 'A3SP3' };
+const DIRS: Record<OwnModel, string> = { altima: 'Altima', bmw: 'BMW325i', s4: 'S4', mazda3: 'Mazda3', s3: 'S3', wrx: 'Impreza', m5: 'M5', a7l: 'A7L', a3rally: 'A3SP3' };
+export const CAR_DIR: Record<CarModel, string> = new Proxy(DIRS as Record<string, string>, { get: (t, k: string) => t[k] ?? k });
 export type CarRole = 'player' | 'cop' | 'interceptor' | 'suv' | 'rival' | 'boss' | 'civ';
 /** Every car in the world, whoever simulates it. pos: on the ground under its middle. */
 export interface CarBody {
   id: number; role: CarRole; model: CarModel;
-  /** sRGB hex; livery: '' or a named one ('police', 'boss1'..'boss4', 'legend'). */
+  /** sRGB hex; livery: '' or a named one ('police', 'boss1'..'boss6', 'legend'). */
   paint: number; livery: string;
   pos: V3; heading: number; pitch: number; roll: number;
   vel: V3; yawRate: number;
@@ -63,7 +66,7 @@ export const NEUTRAL_MODS: VehicleMods = { maxSpeedMult: 1, torqueMult: 1, gripM
 /** The player's car: src/vehicle/playerCar.ts (rally physics) implements it; the game only sees this. */
 export interface PlayerVehicle extends CarBody {
   readonly speed: number; readonly forwardSpeed: number; readonly rpm: number; readonly redline: number; readonly gear: number; readonly airborne: boolean;
-  setModel(m: CarModel, paint: number, livery: string): void;
+  setModel(m: CarModel, paint: number, livery: string, rim?: string): void; /** other wheels: "design.finish" */ rim?: string;
   place(x: number, z: number, heading: number): void;
   step(dt: number, c: Controls, mods: VehicleMods): void;
 }
@@ -84,24 +87,25 @@ export type TurfKey = 'bodyshop' | 'tank' | 'scanner' | 'stash' | 'museum';
 export type TierId = 'day' | 'midnight' | 'redalert';
 export interface OwnedCar {
   uid: string; model: CarModel; loaner: boolean; legendary: boolean; name: string; /** a free trial car: whole before every run, never lost */ trial?: boolean;
-  paint: number; livery: string; upgrades: Record<UpgradeKey, number>; parts: PartId[];
+  paint: number; livery: string; /** other wheels, "design.finish" */ rim?: string; upgrades: Record<UpgradeKey, number>; parts: PartId[];
   durability: number; fuel: number; reliability: number; raids: number;
 }
 export interface Profile {
   version: number; cash: number; cars: OwnedCar[]; selected: string; chose?: boolean;   // chose: has picked a car by hand
   stashParts: Partial<Record<PartId, number>>; turf: Record<TurfKey, number>; museum: Partial<Record<RelicId, number>>;
-  bosses: number;                       // how many beaten (0..4)
+  beaten: string[];                     // the liveries of the bosses beaten
   market: { part: PartId; price: number; sold: boolean }[];
   stats: { raids: number; extracted: number; busted: number; wrecked: number; earned: number; bestStreak: number };
-  settings: { muted: boolean; camera: number; kmh: boolean; weather: WeatherSetting };
+  settings: { muted: boolean; camera: number; kmh: boolean; gforce: boolean; weather: WeatherSetting; /** day runs: 0 noon and evening in turn, 1 noon, 2 evening */ hour: number };
 }
 export interface CarSpecRow {
-  model: CarModel; name: string; tag: string; blurb: string; drive: 'FWD' | 'RWD' | 'AWD'; price: number; buyable: boolean;
+  model: CarModel; name: string; tag: string; blurb: string; drive: 'FWD' | 'RWD' | 'AWD'; price: number; buyable: boolean; make?: string;
   topKmh: number; accel: number; handling: number; durability: number; tank: number; burn: number; reliability: number; nitro: number; smoke: number;
 }
 export type LootItem = { uid: number; kind: 'relic'; id: RelicId; name: string; value: number } | { uid: number; kind: 'part'; id: PartId; name: string; value: number };
 
 // ------------------------------------------------------------------ a raid / a race as the UI and the renderer see it
+import type { Person } from '../game/boarding.ts';
 export type JobState = 'waiting' | 'carrying' | 'done' | 'taken';
 export interface Job {
   id: number; legal: boolean; tier: number; title: string; pay: number; tip: number; heat: number;
@@ -109,15 +113,21 @@ export interface Job {
 }
 export interface Roadblock { id: number; x: number; y: number; z: number; heading: number; half: number; spikes: boolean; age: number }
 export interface SmokeCloud { x: number; y: number; z: number; r: number; age: number; life: number }
+/** A gas station at work on the player's car (src/game/workshop.ts). offer: he rolls past the pump; work; wait: begun, but the car moves; broke: the money is gone. */
+export type RepairPart = 'tyre' | 'body' | 'engine';
+/** progress 0..1 of this stop's work; cost: all of it, $; paid: so far; left: what the rest costs. */
+export interface RepairView { state: 'offer' | 'work' | 'wait' | 'broke'; part: RepairPart; progress: number; cost: number; paid: number; left: number }
 export interface BreakerState { poi: Poi; fallen: number }              // 0 standing .. 1 down
 export type Pursuit = 'CLEAR' | 'CHASE' | 'COOLDOWN';
 export interface RaidState {
+  /** those who wait, get in, get out (src/game/boarding.ts), and the player's rear doors, 0 shut .. 1 open */
+  people: Person[]; doors: [number, number];
   tier: TierId; time: number; heat: number; pursuit: Pursuit; cooldown: number; bust: number;
   hidden: boolean; earned: number; streak: number; mult: number;
   jobs: Job[]; active: Job | null; trunk: LootItem[]; safe: LootItem[]; safeSlots: number;
   canExtract: boolean; atGarage: number;                                // atGarage 0..1: the hold in a green garage
   impound: { poi: Poi; model: CarModel; name: string; paint: number; livery: string; cost: number; taken: boolean; near: boolean } | null;
-  breakers: BreakerState[]; roadblocks: Roadblock[]; smokes: SmokeCloud[];
+  breakers: BreakerState[]; roadblocks: Roadblock[]; smokes: SmokeCloud[]; /** at a gas station with something to mend */ repair: RepairView | null;
   objective: string;
 }
 /** The way over the streets from the player through the next checkpoint to the one after it: a point every `step` metres (x, z).
@@ -139,13 +149,13 @@ export type Phase = 'garage' | 'raid' | 'race' | 'result';
 export interface GameView {
   phase: Phase; profile: Profile; raid: RaidState | null; race: RaceState | null; survival: Survival | null; result: RunResult | null;
   /** Every car but the player's. */
-  cars: CarBody[]; player: PlayerVehicle; paused: boolean; weather: WeatherView;
+  cars: CarBody[]; player: PlayerVehicle; paused: boolean; weather: WeatherView; /** this day run is driven after sunset */ evening: boolean;
 }
 export type Command =
-  | { t: 'select'; uid: string } | { t: 'buy'; model: CarModel } | { t: 'upgrade'; uid: string; key: UpgradeKey } | { t: 'paint'; uid: string; color: number }
+  | { t: 'select'; uid: string } | { t: 'buy'; model: CarModel } | { t: 'upgrade'; uid: string; key: UpgradeKey } | { t: 'paint'; uid: string; color: number } | { t: 'body'; uid: string; wide: boolean } | { t: 'wheels'; uid: string; rim: string }
   | { t: 'repair' | 'refuel' | 'service' | 'scrap'; uid: string } | { t: 'fit' | 'unfit'; uid: string; part: PartId }
   | { t: 'turf'; key: TurfKey } | { t: 'sellPart'; part: PartId } | { t: 'buyOffer'; i: number }
-  | { t: 'start'; tier: TierId } | { t: 'race'; boss: number } | { t: 'continue' } | { t: 'stash'; uid: number } | { t: 'pause'; on: boolean } | { t: 'abandon' } | { t: 'setting'; key: 'muted' | 'camera' | 'kmh'; value: boolean | number } | { t: 'setting'; key: 'weather'; value: WeatherSetting } | { t: 'reset' };
+  | { t: 'start'; tier: TierId } | { t: 'race'; boss: number } | { t: 'continue' } | { t: 'stash'; uid: number } | { t: 'pause'; on: boolean } | { t: 'abandon' } | { t: 'setting'; key: 'muted' | 'camera' | 'kmh' | 'gforce' | 'hour'; value: boolean | number } | { t: 'setting'; key: 'weather'; value: WeatherSetting } | { t: 'reset' };
 /** ok: done; else why not (shown to the player, Chinese). */
 export type CommandResult = { ok: true } | { ok: false; why: string };
 

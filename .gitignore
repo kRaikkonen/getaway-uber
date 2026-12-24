@@ -26,3 +26,10 @@ public/city/roofs.r16
 
 # an early trial with paths of one machine
 tools/blender/
+*.blend
+*.blend1
+
+# imported cars: the whole models and what is between them and the bake (760 MB; only needed to bake such a car again. The game has public/vehicle and public/cabins)
+tools/vehicle/imports/out/
+public/cars/*/mesh.binz
+public/vehicle/cars.json.*

@@ -1,0 +1,62 @@
+{
+ "id": "s13",
+ "name": "1990 Nissan Silvia K's (S13)",
+ "file": "Nissan_Silvia_S13_Ks_1990.glb",
+ "scale": 1.000229,
+ "length": 4.47,
+ "wheelbase": 2.4814,
+ "pivots": {
+  "FL": [
+   -0.7288,
+   0.3099,
+   -1.2407
+  ],
+  "FR": [
+   0.7288,
+   0.3099,
+   -1.2407
+  ],
+  "RL": [
+   -0.7288,
+   0.3099,
+   1.2407
+  ],
+  "RR": [
+   0.7288,
+   0.3099,
+   1.2407
+  ]
+ },
+ "radius": {
+  "F": 0.3099,
+  "R": 0.3099
+ },
+ "tyre_width": {
+  "F": 0.21,
+  "R": 0.21
+ },
+ "box": [
+  [
+   -0.9472,
+   0.1389,
+   -2.1781
+  ],
+  [
+   0.9472,
+   1.2933,
+   2.2919
+  ]
+ ],
+ "drive": "right",
+ "cabin": [
+  -1.29,
+  1.69
+ ],
+ "title": "1990 Nissan Silvia K's Diamond Selection (S13)",
+ "author": "OUTPISTON (https://sketchfab.com/outpiston)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/1990-nissan-silvia-ks-diamond-selection-s13-a544d0fa26e241fa8e0b27dcb627afd1",
+ "warnings": [
+  "guessed: material -> black (4.30 m2), Shn_Blk -> glossy (0.61 m2), Material.008 -> black (0.14 m2), Material -> trim (0.07 m2)"
+ ]
+}

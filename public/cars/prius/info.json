@@ -1,0 +1,62 @@
+{
+ "id": "prius",
+ "name": "2020 Toyota Prius",
+ "file": "Toyota_Prius_2020.glb",
+ "scale": 1.000712,
+ "length": 4.575,
+ "wheelbase": 2.6962,
+ "pivots": {
+  "FL": [
+   -0.7781,
+   0.3171,
+   -1.3481
+  ],
+  "FR": [
+   0.7781,
+   0.3171,
+   -1.3481
+  ],
+  "RL": [
+   -0.7783,
+   0.3171,
+   1.3481
+  ],
+  "RR": [
+   0.7783,
+   0.3171,
+   1.3481
+  ]
+ },
+ "radius": {
+  "F": 0.3171,
+  "R": 0.3171
+ },
+ "tyre_width": {
+  "F": 0.211,
+  "R": 0.211
+ },
+ "box": [
+  [
+   -1.0555,
+   0.1662,
+   -2.2995
+  ],
+  [
+   1.0552,
+   1.4919,
+   2.2755
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.8,
+  2.25
+ ],
+ "title": "Toyota Prius 2020",
+ "author": "ItsDiyor (https://sketchfab.com/ItsDiyor)",
+ "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "source": "https://sketchfab.com/3d-models/toyota-prius-2020-ad0d925cb51040798d96f166db8c7f80",
+ "warnings": [
+  "guessed: Index_0_1 -> trim (7.92 m2), Index_0_1 -> chrome (0.05 m2)"
+ ]
+}

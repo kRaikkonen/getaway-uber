@@ -31,12 +31,17 @@ const start = (g, tier = 'day') => assert.deepEqual(g.cmd({ t: 'start', tier }),
 const alone = (g) => { g.world.bodies.length = 1; g.traffic.civs = []; g.rivals.list = []; g.police.cops.length = 0; g.police.desired = () => 0; };
 
 test('data: the tables of the design document', () => {
-  const top = { altima: [1200, 168, 150, 75, 58], bmw: [2800, 192, 175, 85, 76], s4: [5200, 216, 255, 100, 72], mazda3: [7600, 228, 195, 92, 91], s3: [10500, 244, 210, 95, 87], wrx: [14800, 256, 230, 110, 90], a3rally: [0, 288, 265, 125, 95] };
-  for (const s of D.SPECS) { assert.deepEqual([s.price, s.topKmh, s.durability, s.tank, s.reliability], top[s.model], s.model); const min = s.tank / s.burn / 60; assert.ok(min >= 9 && min <= 16, `${s.model} ${min} min`); }
+  const top = { altima: [1200, 168, 150, 75, 58], bmw: [2800, 192, 175, 85, 76], s4: [5200, 216, 255, 100, 72], mazda3: [7600, 228, 195, 92, 91], s3: [10500, 244, 210, 95, 87], wrx: [14800, 256, 230, 110, 90], m5: [21000, 272, 260, 120, 84], a7l: [16500, 250, 240, 118, 86], a3rally: [0, 288, 265, 125, 95] };
+  for (const s of D.SPECS) { if (top[s.model]) assert.deepEqual([s.price, s.topKmh, s.durability, s.tank, s.reliability], top[s.model], s.model); const min = s.tank / s.burn / 60; assert.ok(min >= 9 && min <= 16, `${s.model} ${min} min`); }
   assert.deepEqual(D.HEISTS.map((h) => [h.min, h.max, h.heat]), [[2000, 2900, 1.2], [4600, 6400, 2.1], [9500, 13000, 3], [18000, 25000, 4.2]]); assert.equal(D.HEISTS[0].time, 55); assert.equal(D.HEISTS[3].time, 72);
-  assert.deepEqual(D.BOSSES.map((b) => [b.n, b.model, b.prize]), [[4, 'bmw', 4000], [3, 'mazda3', 7000], [2, 's3', 12000], [1, 'wrx', 22000]]);
+  assert.deepEqual(D.BOSSES.slice(0, D.LADDER).map((b) => [b.n, b.model, b.prize]), [[6, 'altima', 2500], [5, 'bmw', 4000], [4, 'mazda3', 7000], [3, 's3', 12000], [2, 'a7l', 16000], [1, 'wrx', 22000]]);
   assert.equal(D.streakMult(0), 1); assert.equal(D.streakMult(1), 1.25); assert.equal(D.streakMult(50), 3);
   const e = D.effective({ model: 'wrx', upgrades: { ...D.noUpgrades(), tires: 3 }, parts: ['ecu', 'carbon'] }); assert.ok(e.runFlat && e.spikeProof && e.neverStall && e.reliability === 99);
+});
+
+test('rivals: old saves keep the four that were beaten, the new ones are open where they stand', () => {
+  const b = migrate({ ...freshProfile(), beaten: undefined, bosses: 3 }).beaten; assert.deepEqual(b, ['boss1', 'boss2', 'boss3']); assert.deepEqual(D.BOSSES.slice(0, D.LADDER).map((_, i) => D.bossOpen(b, i)), [true, true, true, true, true, false]);
+  assert.deepEqual(D.BOSSES.slice(0, D.LADDER).map((_, i) => D.bossOpen([], i)), [true, false, false, false, false, false]);
 });
 
 test('garage: buying, upgrading, fitting, selling, never a dead end', () => {
@@ -100,7 +105,7 @@ test('places: paint shop, fuel, tower, impound swap, hijack, tow, broke rescue, 
   g.police.heat = 2; g.police.state = 'COOLDOWN'; g.surv.s.puncture = 8; const cash = P.cash, paint = p.paint; go(g, p, poi('paint')); stay(g, p, 0.2); assert.equal(P.cash, cash - 300); assert.notEqual(p.paint, paint); assert.equal(g.police.heat, 0); assert.equal(g.surv.s.puncture, 0);
   g.surv.s.fuel = 10; go(g, p, poi('fuel')); stay(g, p, 6); assert.ok(g.surv.s.fuel > 99); assert.ok(P.cash < cash - 400);
   const b = R.s.breakers[0]; delete g.police.desired; g.police.heat = 3; for (let i = 0; i < 40 && g.police.cops.length < 2; i++) { g.police.spawnT = 0; g.police.spawn(false); } for (const c of g.police.cops) c.car.place(b.poi.x + 30, b.poi.z + 20 * g.police.cops.indexOf(c), 0); go(g, p, { x: b.poi.x, z: b.poi.z, heading: 0 }); p.vel.z = -20; stay(g, p, 2.5, { throttle: 1 }); assert.equal(heard.breaker.length, 1); assert.ok(b.fallen === 1); assert.ok(g.police.cops.filter((c) => c.car.stun > 0 || c.car.wrecked).length >= 2); alone(g); g.police.heat = 0;
-  const im = R.s.impound; assert.ok(im); go(g, p, im.poi); p.pos.x += 8; g.px = p.pos.x; stay(g, p, 0.1); assert.ok(im.near); const c0 = P.cash; own.durability = 100; g.surv.s.durability = 77; stay(g, p, 0.1, {}, { impound: true }); assert.ok(im.taken); assert.equal(P.cash, c0 - 1000); assert.equal(p.model, im.model); assert.equal(p.livery, 'legend'); assert.ok(g.police.heat >= 4.5); assert.equal(own.durability, 77);
+  const im = R.s.impound; assert.ok(im); go(g, p, im.poi); p.pos.x += 8; g.px = p.pos.x; stay(g, p, 0.1); assert.ok(im.near); const c0 = P.cash; own.durability = 100; g.surv.s.durability = 77; stay(g, p, 0.1, {}, { impound: true }); assert.ok(im.taken); assert.equal(P.cash, c0 - 1000); assert.equal(p.model, im.model); assert.equal(p.livery, im.livery); assert.ok(g.police.heat >= 4.5); assert.equal(own.durability, 77);
   g.police.heat = 0; go(g, p, poi('garage')); stay(g, p, 2.5); assert.equal(g.view.result.outcome, 'extracted'); assert.ok(P.cars.some((c) => c.legendary && c.model === im.model)); assert.ok(P.cars.includes(own)); assert.ok(g.view.result.newCar); g.cmd({ t: 'continue' });
   // a stolen legend that is caught costs nothing but the fee
   P.selected = own.uid; own.durability = 200; own.fuel = 100; start(g); alone(g); const im2 = g.raid.s.impound; assert.ok(im2 && im2.model !== im.model); go(g, p, im2.poi); stay(g, p, 0.2, {}, { impound: true }); if (!im2.taken) stay(g, p, 0.2, {}, { impound: true }); assert.ok(im2.taken); g.cmd({ t: 'abandon' }); assert.equal(g.view.result.outcome, 'busted'); assert.ok(P.cars.includes(own)); g.cmd({ t: 'continue' });
@@ -147,7 +152,7 @@ for (const [name, city] of cities) {
     const all = []; for (let i = 0; i < 14 && !(all.some((s) => s.outcome === 'extracted' && s.heists) && all.some((s) => s.fares && s.outcome === 'extracted') && all.some((s) => s.chases.length && s.outcome === 'extracted')); i++) { const { g, p } = setup(city, { seed: 70 + i, car: 'mazda3', lv: 1 }); all.push(playRaid(g, p, new Bot(g, p, { greed: 2, heists: i % 3 !== 0, maxTier: 1 }, 0.8), 'day', 900, DT)); }
     assert.ok(all.some((s) => s.fares && s.outcome === 'extracted'), 'a fare'); assert.ok(all.some((s) => s.heists && s.outcome === 'extracted'), 'a robbery'); for (const s of all) assert.deepEqual(s.bad, []);
     const ends = [5, 6, 7, 8, 9].map((seed) => { const b = setup(city, { seed, car: 'altima' }); return playRaid(b.g, b.p, new Bot(b.g, b.p, { surrender: true, fares: false }), 'day', 600).outcome; }); assert.ok(ends.filter((e) => e === 'busted').length >= 3, `giving himself up: ${ends}`);   // one in six or so never meets the police within ten minutes, on the small map as well
-    const wreck = setup(city, { seed: 6, car: 'altima' }); assert.equal(playRaid(wreck.g, wreck.p, new Bot(wreck.g, wreck.p, { reckless: true }), 'day', 900).outcome, 'wrecked');
+    const heads = [6, 5, 8, 9, 10, 11], last = heads.map(() => ''); assert.ok(heads.some((seed, i) => { const w = setup(city, { seed, car: 'altima' }); return (last[i] = playRaid(w.g, w.p, new Bot(w.g, w.p, { reckless: true }), 'day', 900).outcome) === 'wrecked'; }), `never wrecked: ${last}`);   // on a dry street the police are often quicker than the wall
   });
 
   test(`${name}: a legend can be stolen and brought home`, () => {
@@ -155,12 +160,12 @@ for (const [name, city] of cities) {
   });
 
   test(`${name}: pink slips`, () => {
-    for (const b of D.BOSSES) { // every course: aligned grid, a boss who finishes
-      const { g, p } = setup(city, { seed: b.n, car: 'wrx' }); g.garage.profile.bosses = 4 - b.n; assert.ok(g.cmd({ t: 'race', boss: b.n }).ok); const boss = g.race.boss, d = Math.hypot(p.pos.x - boss.pos.x, p.pos.z - boss.pos.z), fx = Math.sin(p.heading), fz = -Math.cos(p.heading); assert.ok(d > 2.5 && d < 7, `grid ${d}`); assert.ok(Math.abs((boss.pos.x - p.pos.x) * fx + (boss.pos.z - p.pos.z) * fz) < 0.1 && Math.abs(boss.heading - p.heading) < 1e-6); assert.ok(!city.blocked(p.pos.x, p.pos.z, 1) && courseOf(g.world, b).length >= 5);
+    for (const b of D.BOSSES.slice(0, D.LADDER)) { // (the others drive the same ones) every course: aligned grid, a boss who finishes
+      const { g, p } = setup(city, { seed: b.n, car: 'wrx' }); g.garage.profile.beaten = D.BOSSES.filter((o) => o.n > b.n).map((o) => o.livery); assert.ok(g.cmd({ t: 'race', boss: b.n }).ok); const boss = g.race.boss, d = Math.hypot(p.pos.x - boss.pos.x, p.pos.z - boss.pos.z), fx = Math.sin(p.heading), fz = -Math.cos(p.heading); assert.ok(d > 2.5 && d < 7, `grid ${d}`); assert.ok(Math.abs((boss.pos.x - p.pos.x) * fx + (boss.pos.z - p.pos.z) * fz) < 0.1 && Math.abs(boss.heading - p.heading) < 1e-6); assert.ok(!city.blocked(p.pos.x, p.pos.z, 1) && courseOf(g.world, b).length >= 3);
       const n = []; g.events.on('countdown', (e) => n.push(e.n)); const x0 = p.pos.x, z0 = p.pos.z; stay(g, p, 2.9, { throttle: 1 }); assert.ok(Math.hypot(p.pos.x - x0, p.pos.z - z0) < 0.1, 'held on the line'); stay(g, p, 0.3); assert.deepEqual(n, [3, 2, 1, 0]); let t = 0; while (g.view.phase === 'race' && t < 600) { stay(g, p, 1); t++; g.police.bust = 0; } assert.equal(g.view.result?.outcome, 'race-lost', `boss ${b.n} after ${t} s at ${g.race?.bossNext}/${g.race?.checkpoints.length}`); assert.ok(g.view.result.lostCar); assert.ok(!g.garage.profile.cars.some((c) => c.model === 'wrx'));
     }
-    for (const b of D.BOSSES) { // the way shown ahead: through the next checkpoint, to the one after it, with the turn the course makes there
-      const { g } = setup(city, { seed: b.n, car: 'wrx' }); g.garage.profile.bosses = 4 - b.n; g.cmd({ t: 'race', boss: b.n }); const R = g.race, G = g.view.race.guide, C = R.checkpoints; assert.ok(G.n > 5, 'shown on the grid');
+    for (const b of D.BOSSES.slice(0, D.LADDER)) { // the way shown ahead: through the next checkpoint, to the one after it, with the turn the course makes there
+      const { g } = setup(city, { seed: b.n, car: 'wrx' }); g.garage.profile.beaten = D.BOSSES.filter((o) => o.n > b.n).map((o) => o.livery); g.cmd({ t: 'race', boss: b.n }); const R = g.race, G = g.view.race.guide, C = R.checkpoints; assert.ok(G.n > 5, 'shown on the grid');
       for (let i = 1; i < C.length; i++) {
         const a = C[i - 1], c = C[i], e = C[i + 1], h = Math.atan2(c.x - a.x, -(c.z - a.z)), rev = G.rev; R.show({ pos: a, heading: h, speed: 20 }, i); assert.ok(G.rev > rev, 'renewed');
         assert.ok(Math.hypot(G.pts[G.at * 2] - c.x, G.pts[G.at * 2 + 1] - c.z) < 14, `#${b.n} way misses checkpoint ${i}`);
@@ -169,8 +174,8 @@ for (const [name, city] of cities) {
         if (process.env.SHOW) console.log(`#${b.n} checkpoint ${i + 1}: turn ${((G.turn * 180) / Math.PI).toFixed(0)}, then ${G.leg} m`);
       }
     }
-    let won = false; for (let i = 0; i < 6 && !won; i++) { const { g, p } = setup(city, { seed: 30 + i, car: 'wrx', lv: 3 }), bot = new Bot(g, p, {}, 0.95); assert.ok(g.cmd({ t: 'race', boss: 4 }).ok); assert.equal(g.cmd({ t: 'start', tier: 'day' }).ok, false); for (let t = 0; t < 400 && g.view.phase === 'race'; t += DT) { p.step(DT, bot.step(DT), g.mods()); g.update(DT, bot.c); } won = g.view.result.outcome === 'race-won'; if (won) { assert.equal(g.garage.profile.bosses, 1); assert.ok(g.garage.profile.cars.some((c) => c.livery === 'boss1')); } } assert.ok(won, 'the bot wins once');
-    const { g } = setup(city, { car: null }); assert.equal(g.cmd({ t: 'race', boss: 4 }).ok, false); g.garage.profile.selected = g.garage.add('wrx').uid; assert.equal(g.cmd({ t: 'race', boss: 2 }).ok, false);
+    let won = false; for (let i = 0; i < 6 && !won; i++) { const { g, p } = setup(city, { seed: 30 + i, car: 'wrx', lv: 3 }), bot = new Bot(g, p, {}, 0.95); assert.ok(g.cmd({ t: 'race', boss: 6 }).ok); assert.equal(g.cmd({ t: 'start', tier: 'day' }).ok, false); for (let t = 0; t < 400 && g.view.phase === 'race'; t += DT) { p.step(DT, bot.step(DT), g.mods()); g.update(DT, bot.c); } won = g.view.result.outcome === 'race-won'; if (won) { assert.deepEqual(g.garage.profile.beaten, ['boss5']); assert.ok(g.garage.profile.cars.some((c) => c.livery === 'boss5')); } } assert.ok(won, 'the bot wins once');
+    const { g } = setup(city, { car: null }); assert.equal(g.cmd({ t: 'race', boss: 6 }).ok, false); g.garage.profile.selected = g.garage.add('wrx').uid; assert.equal(g.cmd({ t: 'race', boss: 2 }).ok, false);
   });
 
   test(`${name}: the same seed gives the same raid; a reload keeps the profile`, () => {

@@ -28,13 +28,13 @@ const body = (id: number, role: CarRole, x: number, z: number, heading: number):
 });
 const owned = (uid: string, model: OwnedCar['model'], o: Partial<OwnedCar> = {}): OwnedCar => { const c: OwnedCar = { uid, model, loaner: false, legendary: false, name: spec(model).name, paint: 0x1f3f77, livery: '', upgrades: noUpgrades(), parts: [], durability: 1, fuel: 1, reliability: 1, raids: 3, ...o }, e = effective(c); c.durability *= e.durability; c.fuel *= e.tank; c.reliability *= e.reliability; return c; };
 export const freshProfile = (): Profile => ({
-  version: 1, cash: 600, cars: [owned('loan', 'altima', { loaner: true, paint: 0x8f979c, raids: 0 })], selected: 'loan', stashParts: {}, turf: { bodyshop: 0, tank: 0, scanner: 0, stash: 0, museum: 0 }, museum: {}, bosses: 0, market: [{ part: 'ecu', price: 3150, sold: false }, { part: 'smokeKit', price: 2390, sold: false }],
-  stats: { raids: 0, extracted: 0, busted: 0, wrecked: 0, earned: 0, bestStreak: 0 }, settings: { muted: false, camera: 0, kmh: true, weather: 'random' },
+  version: 1, cash: 600, cars: [owned('loan', 'altima', { loaner: true, paint: 0x8f979c, raids: 0 })], selected: 'loan', stashParts: {}, turf: { bodyshop: 0, tank: 0, scanner: 0, stash: 0, museum: 0 }, museum: {}, beaten: [], market: [{ part: 'ecu', price: 3150, sold: false }, { part: 'smokeKit', price: 2390, sold: false }],
+  stats: { raids: 0, extracted: 0, busted: 0, wrecked: 0, earned: 0, bestStreak: 0 }, settings: { muted: false, camera: 0, kmh: true, gforce: false, weather: 'random', hour: 0 },
 });
 const richProfile = (): Profile => ({
   ...freshProfile(), cash: 18460, selected: 'a',
   cars: [owned('loan', 'altima', { loaner: true, paint: 0x8f979c, raids: 0 }), owned('a', 'mazda3', { paint: 0x8c1320, upgrades: { engine: 2, tires: 3, armor: 1, reliability: 4, fuel: 0, gadgets: 1 }, parts: ['turbo'], durability: 0.72, fuel: 0.41, reliability: 0.93, raids: 12 }), owned('b', 'bmw', { durability: 0.34, fuel: 0.9, reliability: 0.6, raids: 19 }), owned('c', 's4', { legendary: true, name: LEGENDS[1].name, paint: 0x17181b, livery: 'legend', upgrades: { ...LEGENDS[1].upgrades } }), owned('d', 's3', { paint: 0x2c5b9e })],
-  stashParts: { carbon: 2, titanium: 1, smokeKit: 1 }, turf: { bodyshop: 2, tank: 1, scanner: 1, stash: 1, museum: 1 }, museum: { watch: 4, gold: 1 }, bosses: 1, stats: { raids: 31, extracted: 22, busted: 5, wrecked: 4, earned: 96400, bestStreak: 6 },
+  stashParts: { carbon: 2, titanium: 1, smokeKit: 1 }, turf: { bodyshop: 2, tank: 1, scanner: 1, stash: 1, museum: 1 }, museum: { watch: 4, gold: 1 }, beaten: ['boss5'], stats: { raids: 31, extracted: 22, busted: 5, wrecked: 4, earned: 96400, bestStreak: 6 },
 });
 export const loot = (k: string, uid = 1): LootItem => { const r = RELICS.find((x) => x.id === k); if (r) return { uid, kind: 'relic', id: r.id, name: r.name, value: r.value }; const p = PARTS.find((x) => x.id === k)!; return { uid, kind: 'part', id: p.id, name: p.name, value: p.value }; };
 
@@ -42,7 +42,7 @@ export class FakeGame {
   readonly events = new Bus<GameEvents>(); readonly specs = SPECS; readonly view: GameView; readonly city = fakeCity();
   constructor() {
     const p = body(1, 'player', 40, 160, 0.35) as any; Object.assign(p, { speed: 36, forwardSpeed: 36, rpm: 5200, redline: 6500, gear: 4, airborne: false, throttle: 1, setModel() {}, place() {}, step() {} });
-    this.view = { phase: 'garage', profile: richProfile(), raid: null, race: null, survival: null, result: null, cars: [], player: p as PlayerVehicle, paused: false, weather: { kind: 'clear', rain: 0, wet: 0, snow: 0, water: 0, flakes: 0, cloud: 0 } };
+    this.view = { phase: 'garage', profile: richProfile(), raid: null, race: null, survival: null, result: null, cars: [], player: p as PlayerVehicle, paused: false, evening: false, weather: { kind: 'clear', rain: 0, wet: 0, snow: 0, water: 0, flakes: 0, cloud: 0 } };
   }
   job(id: number, legal: boolean, poi: number, title: string, pay: number): Job { const P = this.city.pois; return { id, legal, tier: legal ? 0 : 2, title, pay, tip: legal ? 120 : 0, heat: legal ? 0 : 2.1, pickup: P[poi], dropoff: P[(poi + 5) % P.length], state: 'waiting', hold: 0, timeLeft: 48, timeMax: 60, stars: 5, by: 0 }; }
   /** A run in the middle of things; the scenes change what they need. */
@@ -50,8 +50,8 @@ export class FakeGame {
     const v = this.view, P = this.city.pois, im = P.find((p) => p.kind === 'impound')!, J = (k: Poi['kind']) => P.filter((p) => p.kind === k), stops = P.findIndex((p) => p.kind === 'stop');
     v.phase = 'raid'; v.race = null; v.result = null; v.paused = false;
     v.survival = { fuel: 58, tank: 92, durability: 171, durabilityMax: 224, reliability: 93, stalled: false, cranks: 0, cranksNeeded: 4, misfire: 0, puncture: 0, nitro: 74, nitroMax: 125, smokes: 3, refuel: 0, canRescue: false, canTow: false };
-    v.raid = { tier: 'day', time: 95, heat, pursuit: heat ? 'CHASE' : 'CLEAR', cooldown: 0, bust: 0, hidden: false, earned: 2480, streak: 3, mult: 1.75, jobs: [this.job(1, true, stops + 5, '市中心通勤白领', 240), this.job(2, true, stops + 7, '城溪商务专车', 390), this.job(3, false, stops + 6, '珠宝行洗劫', 1720), this.job(4, false, stops + 3, '便利店抢劫', 800)], active: null, trunk: [], safe: [], safeSlots: 1, canExtract: false, atGarage: 0,
-      impound: { poi: im, model: 'a3rally', name: LEGENDS[0].name, paint: 0xe9ebec, livery: 'legend', cost: 1000, taken: false, near: false }, breakers: J('breaker').map((poi) => ({ poi, fallen: 0 })), roadblocks: [], smokes: [], objective: '接单：白点乘客，橙点劫案' };
+    v.raid = { people: [], doors: [0, 0], tier: 'day', time: 95, heat, pursuit: heat ? 'CHASE' : 'CLEAR', cooldown: 0, bust: 0, hidden: false, earned: 2480, streak: 3, mult: 1.75, jobs: [this.job(1, true, stops + 5, '市中心通勤白领', 240), this.job(2, true, stops + 7, '城溪商务专车', 390), this.job(3, false, stops + 6, '珠宝行洗劫', 1720), this.job(4, false, stops + 3, '便利店抢劫', 800)], active: null, trunk: [], safe: [], safeSlots: 1, canExtract: false, atGarage: 0,
+      impound: { poi: im, model: 'a3rally', name: LEGENDS[0].name, paint: 0xe9ebec, livery: 'legend', cost: 1000, taken: false, near: false }, breakers: J('breaker').map((poi) => ({ poi, fallen: 0 })), roadblocks: [], smokes: [], repair: null, objective: '接单：白点乘客，橙点劫案' };
     v.cars = [body(9, 'rival', -40, 40, 1.2), body(10, 'rival', 210, -40, 3), ...Array.from({ length: 14 }, (_, i) => body(20 + i, 'civ', -200 + i * 40, 165 * (i % 3), i))];
   }
   chase(n: number) { const p = this.view.player.pos; for (let i = 0; i < n; i++) { const a = i * 1.9 + 2.6, d = 34 + i * 26; this.view.cars.push(body(50 + i, i === 3 ? 'suv' : i === 2 ? 'interceptor' : 'cop', p.x + Math.sin(a) * d, p.z - Math.cos(a) * d, a + Math.PI)); } }
@@ -68,6 +68,7 @@ export class FakeGame {
       case 'buy': return pay(spec(c.model).price, () => p.cars.push(owned('n' + p.cars.length, c.model, { raids: 0 })));
       case 'upgrade': return pay(upgradeCost(c.key, car!.upgrades[c.key]), () => { car!.upgrades[c.key]++; });
       case 'paint': return pay(120, () => { car!.paint = c.color; });
+      case 'wheels': return pay(c.rim ? 600 : 0, () => { car!.rim = c.rim; });
       case 'repair': return pay(repairCost(p, car!), () => { car!.durability = effective(car!).durability; });
       case 'refuel': return pay(refuelCost(p, car!), () => { car!.fuel = effective(car!).tank; });
       case 'service': return pay(serviceCost(p, car!), () => { car!.reliability = effective(car!).reliability; });

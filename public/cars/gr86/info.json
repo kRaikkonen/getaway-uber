@@ -1,0 +1,62 @@
+{
+ "id": "gr86",
+ "name": "2022 Toyota GR86",
+ "file": "Toyota_GR86_2022.glb",
+ "scale": 100.171951,
+ "length": 4.265,
+ "wheelbase": 2.5363,
+ "pivots": {
+  "FL": [
+   -0.7742,
+   0.3154,
+   -1.2681
+  ],
+  "FR": [
+   0.7742,
+   0.3154,
+   -1.2681
+  ],
+  "RL": [
+   -0.7824,
+   0.3154,
+   1.2681
+  ],
+  "RR": [
+   0.7824,
+   0.3154,
+   1.2681
+  ]
+ },
+ "radius": {
+  "F": 0.3154,
+  "R": 0.3154
+ },
+ "tyre_width": {
+  "F": 0.212,
+  "R": 0.212
+ },
+ "box": [
+  [
+   -0.9967,
+   0.1391,
+   -2.1446
+  ],
+  [
+   0.998,
+   1.2958,
+   2.1204
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.26,
+  1.74
+ ],
+ "title": "2022 Toyota GR86 - EU",
+ "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2022-toyota-gr86-eu-2724aadbf88b4706a26cf7d1b2332d0c",
+ "warnings": [
+  "guessed: Pastic_Ext -> trim (4.20 m2)"
+ ]
+}

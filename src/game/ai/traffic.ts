@@ -7,7 +7,7 @@ import { Driver } from './driver.ts';
 import { newLoc, signalGreen, type Path, type Pt } from './roadnet.ts';
 import { free, wouldBeSeen, type World } from './world.ts';
 
-const MODELS: CarModel[] = ['altima', 'altima', 'altima', 'bmw', 'mazda3', 'mazda3', 's4', 's3', 'wrx'];
+const MODELS: CarModel[] = ['altima', 'altima', 'altima', 'bmw', 'mazda3', 'mazda3', 's4', 's3', 'wrx', 'rav4', 'rav4', 'rav4', 'q5', 'q5'];
 const PAINT = [0xd9dadb, 0x17181a, 0x7d8286, 0x9aa0a4, 0x2b3a52, 0x6d1a1e, 0x3c4a3f, 0x8a7f6b, 0xc8c4ba, 0x20466f];
 const loc = newLoc(), pt: Pt = { x: 0, z: 0, dx: 0, dz: 0 };
 export interface Civ { car: ArcadeCar; drv: Driver; cruise: number; fast: boolean; wait: number; scared: number }

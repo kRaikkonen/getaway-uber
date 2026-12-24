@@ -1,0 +1,63 @@
+{
+ "id": "r32",
+ "name": "1989 Nissan Skyline GT-R (R32)",
+ "file": "Nissan_Skyline_GTR_R32_1989.glb",
+ "scale": 100.002843,
+ "length": 4.545,
+ "wheelbase": 2.6119,
+ "pivots": {
+  "FL": [
+   -0.7361,
+   0.3205,
+   -1.306
+  ],
+  "FR": [
+   0.7361,
+   0.3205,
+   -1.306
+  ],
+  "RL": [
+   -0.7363,
+   0.3205,
+   1.306
+  ],
+  "RR": [
+   0.7363,
+   0.3205,
+   1.306
+  ]
+ },
+ "radius": {
+  "F": 0.3205,
+  "R": 0.3205
+ },
+ "tyre_width": {
+  "F": 0.231,
+  "R": 0.229
+ },
+ "box": [
+  [
+   -0.9525,
+   0.171,
+   -2.2644
+  ],
+  [
+   0.9539,
+   1.326,
+   2.2806
+  ]
+ ],
+ "drive": "right",
+ "cabin": [
+  -1.34,
+  1.75
+ ],
+ "title": "1989 Nissan Skyline GT-R (R32)",
+ "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/1989-nissan-skyline-gt-r-r32-ba48a6529b8e47eeb43a6e19c227abfd",
+ "warnings": [
+  "no material is called paint: took R32MI_1221010001_004 (13.4 m2 seen)",
+  "guessed: R32MI_Exhaust1 -> trim (1.96 m2)"
+ ]
+}

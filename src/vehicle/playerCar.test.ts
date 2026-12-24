@@ -1,5 +1,6 @@
 // node --test --experimental-strip-types src/vehicle/playerCar.test.ts     (PRINT=1 for the table)
 // @ts-nocheck: Node types are not installed here
+import { MORE } from './more.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { CarModel, CityQuery, Controls, Ground, VehicleMods } from '../core/types.ts';
@@ -17,7 +18,8 @@ const C = (throttle = 0, steer = 0, brake = 0, handbrake = 0): Controls => ({ th
 const make = (m: CarModel, q = flat) => { const p = new PlayerCar(q); p.setModel(m, 0, ''); p.place(0, 0, 0); return p; };
 const runTo = (p: PlayerCar, kmh: number) => { let t = 0; while (p.forwardSpeed * 3.6 < kmh && t < 90) { p.step(DT, C(1), NEUTRAL); t += DT; } return t; };
 const deg = (r: number) => (r * 180) / Math.PI, turned = (h: number) => Math.abs(deg(Math.atan2(Math.sin(h), Math.cos(h))));
-const MODELS = Object.keys(CHARACTER) as CarModel[], T100: Record<CarModel, [number, number]> = { altima: [5.8, 8.6], bmw: [5, 7.6], s4: [4.4, 6.4], mazda3: [4.4, 6.4], s3: [3.8, 5.4], wrx: [3.4, 5.2], a3rally: [2.4, 3.9] };
+const span = (m: string): number[] => T100[m] ?? [MORE[m].t100 * 0.78, MORE[m].t100 * 1.24];
+const MODELS = Object.keys(CHARACTER) as CarModel[], T100: Record<CarModel, [number, number]> = { altima: [5.8, 8.6], bmw: [5, 7.6], s4: [4.4, 6.4], mazda3: [4.4, 6.4], s3: [3.8, 5.4], wrx: [3.4, 5.2], m5: [3.0, 4.6], a7l: [4.0, 5.9], a3rally: [2.4, 3.9] };
 const rows: Record<string, unknown>[] = [];
 
 /** 80 km/h, handbrake and full lock until the car points 82 degrees round, then throttle and hands off. */
@@ -33,7 +35,7 @@ for (const m of MODELS) {
     const q = make(m); runTo(q, 100); const z = q.pos.z; let tb = 0; while (q.forwardSpeed > 0.3 && tb < 9) { q.step(DT, C(0, 0, 1), NEUTRAL); tb += DT; } const stop = z - q.pos.z;
     const h = handbrakeTurn(m), corner = (() => { const c = make(m); runTo(c, 70); let g = 0; for (let t = 0; t < 2.5; t += DT) { c.step(DT, C(0.45, 1), NEUTRAL); if (t > 1) g = Math.max(g, c.speed * Math.abs(c.yawRate)); } return g / 9.81; })();
     rows.push({ car: m, '0-100 s': +t100.toFixed(2), 'top km/h': Math.round(top), 'stop 100-0 m': +stop.toFixed(1), 'corner g': +corner.toFixed(2), 'turn 90 s': +h.t90.toFixed(2), 'exit km/h': Math.round(h.v90), 'runs on m': +h.ahead.toFixed(1), 'max slide': Math.round(h.maxB), 'end heading': Math.round(h.end), 'end slide': +h.endBeta.toFixed(1) });
-    assert.ok(t100 > T100[m][0] && t100 < T100[m][1], `0-100 in ${t100}`); assert.ok(Math.abs(top - CHARACTER[m].topKmh) < CHARACTER[m].topKmh * 0.03, `top ${top}`); assert.ok(stop > 22 && stop < 42, `stop ${stop}`);
+    assert.ok(t100 > span(m)[0] && t100 < span(m)[1], `0-100 in ${t100}`); assert.ok(Math.abs(top - CHARACTER[m].topKmh) < CHARACTER[m].topKmh * 0.03, `top ${top}`); assert.ok(stop > 22 && stop < 42, `stop ${stop}`);
     assert.ok(h.t90 > 0.5 && h.t90 < 2.6, `90 degrees in ${h.t90}`); assert.ok(h.v90 > 32, `exit speed ${h.v90}`); assert.ok(h.maxB > 16 && h.maxB < 75, `slide ${h.maxB}`); assert.ok(h.endBeta < 6, `did not catch itself: ${h.endBeta}`); assert.ok(h.end > 70 && h.end < 115, `heading ${h.end}`); assert.ok(h.ahead < 30, `ran on ${h.ahead}`);
   });
 }

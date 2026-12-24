@@ -1,0 +1,64 @@
+{
+ "id": "m3g80",
+ "name": "2025 BMW M3 (G80)",
+ "file": "BMW_M3_G80_2025.glb",
+ "scale": 99.561197,
+ "length": 4.791,
+ "wheelbase": 2.8445,
+ "pivots": {
+  "FL": [
+   -0.8073,
+   0.3327,
+   -1.4222
+  ],
+  "FR": [
+   0.8073,
+   0.3327,
+   -1.4222
+  ],
+  "RL": [
+   -0.7957,
+   0.3352,
+   1.4222
+  ],
+  "RR": [
+   0.7957,
+   0.3352,
+   1.4222
+  ]
+ },
+ "radius": {
+  "F": 0.3327,
+  "R": 0.3352
+ },
+ "tyre_width": {
+  "F": 0.268,
+  "R": 0.283
+ },
+ "box": [
+  [
+   -1.0448,
+   0.1056,
+   -2.2961
+  ],
+  [
+   1.04,
+   1.4235,
+   2.4953
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.35,
+  2.09
+ ],
+ "title": "BMW M3 G80 2025",
+ "author": "Drifter Models✨ (https://sketchfab.com/Golden-Models)",
+ "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "source": "https://sketchfab.com/3d-models/bmw-m3-g80-2025-bb30c32dc0624ca89bd865aed5214ca3",
+ "warnings": [
+  "the axles stand 25 mm apart in height",
+  "no material is called paint: took mat_237_41 (10.0 m2 seen)",
+  "guessed: mat_237_60 -> black (1.29 m2), mat_237_14 -> black (0.98 m2), mat_237_56 -> trim (0.96 m2), mat_237_96 -> black (0.92 m2), mat_237_51 -> trim (0.80 m2), mat_237_6 -> trim (0.77 m2), mat_237_61 -> trim (0.58 m2), mat_237_63 -> trim (0.46 m2)"
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "id": "chaser",
+ "name": "Toyota Chaser Tourer V (JZX100)",
+ "file": "Toyota_Chaser_JZX100_TourerV.glb",
+ "scale": 0.231591,
+ "length": 4.715,
+ "wheelbase": 2.7314,
+ "pivots": {
+  "FL": [
+   -0.7529,
+   0.3161,
+   -1.3657
+  ],
+  "FR": [
+   0.7529,
+   0.3161,
+   -1.3657
+  ],
+  "RL": [
+   -0.7703,
+   0.3161,
+   1.3657
+  ],
+  "RR": [
+   0.7703,
+   0.3161,
+   1.3657
+  ]
+ },
+ "radius": {
+  "F": 0.3161,
+  "R": 0.3161
+ },
+ "tyre_width": {
+  "F": 0.234,
+  "R": 0.234
+ },
+ "box": [
+  [
+   -0.958,
+   0.1005,
+   -2.2067
+  ],
+  [
+   0.957,
+   1.3351,
+   2.5084
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.45,
+  1.93
+ ],
+ "title": "Toyota Chaser Tourer V (JZX100)",
+ "author": "GT Cars: Hyperspeed (https://sketchfab.com/Car2022)",
+ "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "source": "https://sketchfab.com/3d-models/toyota-chaser-tourer-v-jzx100-d52227ff4f034942a86dfcefe44deeac",
+ "warnings": [
+  "no material is called paint: took Meshesdoor1Mtl (15.3 m2 seen)",
+  "guessed: Meshesuntihgjjtled1Mtl -> black (1.19 m2), Part2Mtl -> black (0.90 m2), Exhaust1Mtl -> chrome (0.23 m2)",
+  "nothing became disc"
+ ]
+}

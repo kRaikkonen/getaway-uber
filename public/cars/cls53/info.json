@@ -1,0 +1,60 @@
+{
+ "id": "cls53",
+ "name": "2022 Mercedes-AMG CLS 53",
+ "file": "Mercedes_CLS53_2022.glb",
+ "scale": 0.972095,
+ "length": 4.997,
+ "wheelbase": 2.9525,
+ "pivots": {
+  "FL": [
+   -0.8091,
+   0.345,
+   -1.4762
+  ],
+  "FR": [
+   0.8091,
+   0.345,
+   -1.4762
+  ],
+  "RL": [
+   -0.8133,
+   0.345,
+   1.4762
+  ],
+  "RR": [
+   0.8133,
+   0.345,
+   1.4762
+  ]
+ },
+ "radius": {
+  "F": 0.345,
+  "R": 0.345
+ },
+ "tyre_width": {
+  "F": 0.273,
+  "R": 0.273
+ },
+ "box": [
+  [
+   -1.0352,
+   0.1155,
+   -2.3619
+  ],
+  [
+   1.0352,
+   1.4396,
+   2.635
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.47,
+  2.19
+ ],
+ "title": "Mercedes-Benz CLS53 AMG 2022",
+ "author": "ceron_alex (https://sketchfab.com/ceron_alex)",
+ "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "source": "https://sketchfab.com/3d-models/mercedes-benz-cls53-amg-2022-a1fec16bcc9d4d3c89ac0da2bb048a8b",
+ "warnings": []
+}

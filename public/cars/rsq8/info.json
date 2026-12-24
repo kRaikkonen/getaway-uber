@@ -1,0 +1,65 @@
+{
+ "id": "rsq8",
+ "name": "2023 Audi RS Q8",
+ "file": "Audi_RSQ8_2023.glb",
+ "scale": 0.249037,
+ "length": 5.012,
+ "wheelbase": 3.0474,
+ "pivots": {
+  "FL": [
+   -0.8313,
+   0.395,
+   -1.5237
+  ],
+  "FR": [
+   0.8313,
+   0.395,
+   -1.5237
+  ],
+  "RL": [
+   -0.8475,
+   0.3883,
+   1.5237
+  ],
+  "RR": [
+   0.8475,
+   0.3883,
+   1.5237
+  ]
+ },
+ "radius": {
+  "F": 0.395,
+  "R": 0.3883
+ },
+ "tyre_width": {
+  "F": 0.26,
+  "R": 0.256
+ },
+ "box": [
+  [
+   -1.1314,
+   0.2318,
+   -2.4624
+  ],
+  [
+   1.1314,
+   1.7183,
+   2.5498
+  ]
+ ],
+ "drive": "right",
+ "cabin": [
+  -1.63,
+  2.41
+ ],
+ "title": "2023 Audi RS Q8",
+ "author": "DisneyCars (https://sketchfab.com/supercarmodels)",
+ "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2023-audi-rs-q8-c30b4a6ec479473a814d030da10e97a8",
+ "warnings": [
+  "rim and tyre are one piece: parted at 0.74 of the radius (rim_radius)",
+  "no material is called paint: took Metallic (14.8 m2 seen)",
+  "guessed: material_0 -> trim (5.50 m2), material_5 -> glossy (4.51 m2), material_1 -> trim (0.13 m2), material_4 -> chrome (0.03 m2)",
+  "nothing became disc"
+ ]
+}

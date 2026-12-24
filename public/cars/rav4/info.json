@@ -1,0 +1,62 @@
+{
+ "id": "rav4",
+ "name": "2023 Toyota RAV4",
+ "file": "Toyota_RAV4_2023.glb",
+ "scale": 100.078781,
+ "length": 4.6,
+ "wheelbase": 2.6918,
+ "pivots": {
+  "FL": [
+   -0.7973,
+   0.371,
+   -1.3459
+  ],
+  "FR": [
+   0.7973,
+   0.371,
+   -1.3459
+  ],
+  "RL": [
+   -0.7973,
+   0.371,
+   1.3459
+  ],
+  "RR": [
+   0.7973,
+   0.371,
+   1.3459
+  ]
+ },
+ "radius": {
+  "F": 0.371,
+  "R": 0.371
+ },
+ "tyre_width": {
+  "F": 0.241,
+  "R": 0.241
+ },
+ "box": [
+  [
+   -1.0646,
+   0.1942,
+   -2.2587
+  ],
+  [
+   1.0646,
+   1.6965,
+   2.3413
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.58,
+  2.34
+ ],
+ "title": "2023 Toyota RAV4 Hybrid",
+ "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2023-toyota-rav4-hybrid-ed155ad0cb7d447085a519eaff9aa2df",
+ "warnings": [
+  "guessed: Tdummy_material_0_055 -> trim (8.43 m2), Tdummy_material_5_005 -> badge (0.75 m2), Tdummy_material_2_027 -> trim (0.13 m2)"
+ ]
+}

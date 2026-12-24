@@ -1,0 +1,63 @@
+{
+ "id": "rs3",
+ "name": "2023 Audi RS3",
+ "file": "Audi_RS3_8Y_Sedan_2023.glb",
+ "scale": 100.030834,
+ "length": 4.542,
+ "wheelbase": 2.6368,
+ "pivots": {
+  "FL": [
+   -0.7896,
+   0.321,
+   -1.3184
+  ],
+  "FR": [
+   0.7896,
+   0.321,
+   -1.3184
+  ],
+  "RL": [
+   -0.7554,
+   0.3268,
+   1.3184
+  ],
+  "RR": [
+   0.7554,
+   0.3268,
+   1.3184
+  ]
+ },
+ "radius": {
+  "F": 0.321,
+  "R": 0.3268
+ },
+ "tyre_width": {
+  "F": 0.278,
+  "R": 0.257
+ },
+ "box": [
+  [
+   -0.9955,
+   0.1026,
+   -2.2302
+  ],
+  [
+   0.9955,
+   1.3958,
+   2.3118
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.43,
+  1.89
+ ],
+ "title": "2023 Audi RS3 Sedan performance",
+ "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2023-audi-rs3-sedan-performance-baeb16a9d4234577a0a2ebea8a9e380e",
+ "warnings": [
+  "rim and tyre are one piece: parted at 0.74 of the radius (rim_radius)",
+  "guessed: RS3Audi_RS3SedanRewardRecycled_2023Coloured_Material1 -> trim (3.65 m2)"
+ ]
+}

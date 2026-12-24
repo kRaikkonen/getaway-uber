@@ -12,14 +12,15 @@
 import * as THREE from 'three/webgpu';
 import { dressCabin, isCabin, loadCabinDetail } from './cabinMaterials';
 import { LITE } from '../../core/quality';
+import { come } from '../../core/net';
+import { unpack, type PackedMesh, type Unpacked } from './pack';
 import { texture as tslTexture, uv as tslUv, vec2 } from 'three/tsl';
 
-export interface MeshInfo { name: string; off: number; vc: number; n: number; t: number; uv: number; uv1: number; col: number; subs: [number, number][] }
 export interface TexRef { f: string; src: string; st: [number, number, number, number] }
 export interface MatInfo { name: string; shader: string; queue: number; kw: string; p: Record<string, number | number[] | TexRef> }
 export interface RendererInfo { path: string; mesh: number; mats: number[]; m: number[]; en: number; shadow: number }
-export interface CarJson { renderers: RendererInfo[]; meshes: MeshInfo[]; materials: MatInfo[] }
-export interface CompsJson { ids: Record<string, string>; comps: Record<string, any>; tex: Record<string, string> }
+/** bytes, raw: length of mesh.binz packed (for the bar) and unpacked */
+export interface CarJson { renderers: RendererInfo[]; meshes: PackedMesh[]; materials: MatInfo[]; bytes: number; raw: number }
 
 export interface ModelPart {
   info: RendererInfo;
@@ -31,7 +32,6 @@ export interface ModelPart {
 export interface LoadedCar {
   name: string;
   json: CarJson;
-  comps: CompsJson;
   /** the sub-mesh geometries of every mesh (json.meshes order) */
   geometries: THREE.BufferGeometry[][];
   parts: ModelPart[];
@@ -61,61 +61,30 @@ export interface SteerJson { centre: number[]; axis: number[]; radius: number; r
 const S = new THREE.Matrix4().makeScale(1, 1, -1);
 export const srgbToLinear = (c: number) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
 
-async function gunzipOnce(url: string): Promise<ArrayBuffer> {
-  const r = await fetch(url);
-  if (!r.ok || !r.body) throw new Error(`${url}: ${r.status}`);
-  return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-}
-/** A gzipped file, at least need(bytes) long: a short one (a download or a decompression cut off, seen on iPhone
- *  Safari as "Range consisting of offset and length are out of bounds") is fetched once more, then named in the error. */
-export async function gunzip(url: string, need?: (buf: ArrayBuffer) => number): Promise<ArrayBuffer> {
-  for (let attempt = 0; ; attempt++) {
-    let buf: ArrayBuffer | null = null, err: unknown = null;
-    try { buf = await gunzipOnce(url); } catch (e) { err = e; }
-    const want = buf && need ? need(buf) : 0;
-    if (buf && buf.byteLength >= want) return buf;
-    if (attempt >= 1) throw err ?? new RangeError(`${url}: ${buf!.byteLength} bytes after gunzip, needs ${want}`);
-    await new Promise((r) => setTimeout(r, 500));
+/** A gzipped file that must have need bytes unpacked: a short one (a download or a decompression cut off, seen on iPhone Safari) is fetched once more. */
+async function gunzip(url: string, need: Promise<number>): Promise<ArrayBuffer> {
+  for (let n = 0; ; n++) {
+    try { const r = await fetch(url); if (!r.ok || !r.body) throw new Error(`${url}: ${r.status}`); const b = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), want = await need; if (b.byteLength !== want) throw new RangeError(`${url}: ${b.byteLength} of ${want} bytes`); return b; }
+    catch (e) { if (n) throw e; await new Promise((go) => setTimeout(go, 500)); }
   }
 }
-/** The bytes the meshes of a car.json read from mesh.binz. */
-function meshBytes(meshes: MeshInfo[]): number {
-  let end = 0;
-  for (const mi of meshes) {
-    const f = 3 + (mi.n ? 3 : 0) + (mi.t ? 4 : 0) + (mi.uv ? 2 : 0) + (mi.uv1 ? 2 : 0) + (mi.col ? 4 : 0);
-    end = Math.max(end, mi.off + mi.vc * f * 4);
-    for (const [off, count] of mi.subs) end = Math.max(end, off + count * 4);
-  }
-  return end;
-}
-
 /** Unity column-major root-local matrix -> three. */
 export function unityMatrix(m: number[]): THREE.Matrix4 {
   const u = new THREE.Matrix4().fromArray(m);
   return new THREE.Matrix4().multiplyMatrices(S, u).multiply(S);
 }
 
-function buildGeometry(buf: ArrayBuffer, mi: MeshInfo): THREE.BufferGeometry[] {
-  const vc = mi.vc;
-  let o = mi.off;
-  const take = (n: number) => { const a = new Float32Array(buf, o, n); o += n * 4; return a; };
-  const pos = take(vc * 3).slice();
-  for (let i = 0; i < vc; i++) pos[3 * i + 2] = -pos[3 * i + 2];
-  const nrm = mi.n ? take(vc * 3).slice() : null;
-  if (nrm) for (let i = 0; i < vc; i++) nrm[3 * i + 2] = -nrm[3 * i + 2];
-  const tan = mi.t ? take(vc * 4).slice() : null;
-  if (tan) for (let i = 0; i < vc; i++) { tan[4 * i + 2] = -tan[4 * i + 2]; tan[4 * i + 3] = -tan[4 * i + 3]; }
-  const uv = mi.uv ? take(vc * 2) : null;
-  const uv1 = mi.uv1 ? take(vc * 2) : null;
-  const col = mi.col ? take(vc * 4) : null;
+function buildGeometry(g: Unpacked): THREE.BufferGeometry[] {
+  const { pos, nrm, tan, uv, uv1, col } = g, vc = pos.length / 3;
+  for (let i = 0; i < vc; i++) { pos[3 * i + 2] = -pos[3 * i + 2]; if (nrm) nrm[3 * i + 2] = -nrm[3 * i + 2]; if (tan) { tan[4 * i + 2] = -tan[4 * i + 2]; tan[4 * i + 3] = -tan[4 * i + 3]; } }
   const shared: Record<string, THREE.BufferAttribute> = { position: new THREE.BufferAttribute(pos, 3) };
   if (nrm) shared.normal = new THREE.BufferAttribute(nrm, 3);
   if (tan) shared.tangent = new THREE.BufferAttribute(tan, 4);
   if (uv) shared.uv = new THREE.BufferAttribute(uv, 2);
   if (uv1) shared.uv1 = new THREE.BufferAttribute(uv1, 2);
   if (col) shared.color = new THREE.BufferAttribute(col, 4);
-  return mi.subs.map(([off, count]) => {
-    const src = new Int32Array(buf, off, count);
+  return g.subs.map((src) => {
+    const count = src.length;
     const idx = vc > 65535 ? new Uint32Array(count) : new Uint16Array(count);
     for (let i = 0; i < count; i += 3) { idx[i] = src[i]; idx[i + 1] = src[i + 2]; idx[i + 2] = src[i + 1]; }
     const g = new THREE.BufferGeometry();
@@ -219,19 +188,24 @@ export function urpMaterial(mi: MatInfo, base: string): THREE.MeshStandardNodeMa
 
 function texNode(t: THREE.Texture): any { return (tslTexture as any)(t, (tslUv as any)().mul(vec2(t.repeat.x, t.repeat.y)).add(vec2(t.offset.x, t.offset.y))); }
 
+/** What has been asked for before it is needed: the files of the car that stands in the garage. */
+let ahead: { name: string; files: Promise<Files> } | null = null;
+type Files = [CarJson, ArrayBuffer, SteerJson | null, WipersJson | null];
+const files = (name: string): Promise<Files> => {
+  const base = `/cabins/${name}/`, json = <T>(f: string) => fetch(base + f).then((r) => { if (!r.ok) throw new Error(`${base}${f}: ${r.status}`); return r.json() as Promise<T>; });
+  const car = json<CarJson>('car.json').then((j) => { size.set(name, j.bytes); return j; }), raw = car.then((j) => j.raw); raw.catch(() => {});   // told once, by car
+  return Promise.all([car, gunzip(base + 'mesh.binz', raw), json<SteerJson>('steer.json').catch(() => null), json<WipersJson>('wipers.json').catch(() => null)]);   // a car without them
+};
+const size = new Map<string, number>();
+export function fetchAhead(name: string): void { if (ahead?.name === name) return; const f = files(name); f.catch(() => { if (ahead?.files === f) ahead = null; }); ahead = { name, files: f }; }
+/** How much of a car's files is here, 0..1. */
+export const fetched = (name: string): number => Math.min(1, (come.get(`/cabins/${name}/mesh.binz`) ?? 0) / (size.get(name) ?? 1e7));
+/** A car from inside: what tools/vehicle/cabin_slim.mjs left of the whole model (public/cars, which stays at home but for its textures). */
 export async function loadCar(name: string, makeOther?: (mi: MatInfo, id: number) => THREE.Material | null): Promise<LoadedCar> {
-  const base = `/cars/${name}/`;
-  const [json, comps, steer, wipers] = await Promise.all([
-    fetch(base + 'car.json').then((r) => r.json() as Promise<CarJson>),
-    fetch(base + 'comps.json').then((r) => r.json() as Promise<CompsJson>),
-    fetch(base + 'steer.json').then((r) => r.json() as Promise<SteerJson>).catch(() => null),   // a car without one
-    fetch(base + 'wipers.json').then((r) => r.json() as Promise<WipersJson>).catch(() => null),
-  ]);
-  // wheels and brakes cannot be seen from the seats
-  for (const r of json.renderers) if (/^(Wheel|Caliper)_/.test(r.path)) r.en = 0;
-  const used = new Set(json.renderers.filter((r) => r.en).map((r) => r.mesh)), worn = new Set(json.renderers.filter((r) => r.en).flatMap((r) => r.mats));
-  const buf = await gunzip(base + 'mesh.binz', () => meshBytes(json.meshes));
-  const geos = json.meshes.map((mi, i) => (used.has(i) ? buildGeometry(buf, mi) : []));
+  const base = `/cars/${name}/`, had = ahead?.name === name ? ahead.files : null; if (had) ahead = null;
+  const [json, buf, steer, wipers] = await (had?.catch(() => files(name)) ?? files(name));
+  const worn = new Set(json.renderers.filter((r) => r.en).flatMap((r) => r.mats));
+  const geos = unpack(buf, json.meshes).map((g) => (g ? buildGeometry(g) : []));
   await loadCabinDetail(name);
   // cabin materials are laid on by the position in the car (car/cabinMaterials): x, y, z of the Unity car frame, metres
   for (const r of json.renderers) {
@@ -282,7 +256,7 @@ export async function loadCar(name: string, makeOther?: (mi: MatInfo, id: number
     parts.push(part);
     byPath.set(r.path, part);
   }
-  return { name, json, comps, geometries: geos, parts, byPath, materials, dirtSlots, steer, wipers };
+  return { name, json, geometries: geos, parts, byPath, materials, dirtSlots, steer, wipers };
 }
 
 /** Once everything is built from it (CarVisual.merge, lamps, dirt, wipers, camera anchors): the model's own meshes and

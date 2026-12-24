@@ -1,0 +1,63 @@
+{
+ "id": "supra5",
+ "name": "Toyota GR Supra (A90)",
+ "file": "Toyota_GR_Supra_A90.glb",
+ "scale": 100.148797,
+ "length": 4.379,
+ "wheelbase": 2.4698,
+ "pivots": {
+  "FL": [
+   -0.7802,
+   0.3309,
+   -1.2349
+  ],
+  "FR": [
+   0.7802,
+   0.3309,
+   -1.2349
+  ],
+  "RL": [
+   -0.7852,
+   0.3369,
+   1.2349
+  ],
+  "RR": [
+   0.7852,
+   0.3369,
+   1.2349
+  ]
+ },
+ "radius": {
+  "F": 0.3309,
+  "R": 0.3369
+ },
+ "tyre_width": {
+  "F": 0.268,
+  "R": 0.288
+ },
+ "box": [
+  [
+   -1.0171,
+   0.105,
+   -2.207
+  ],
+  [
+   1.0171,
+   1.3106,
+   2.172
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -0.99,
+  1.89
+ ],
+ "title": "Toyota GR Supra",
+ "author": "J5nnym1r™ (https://sketchfab.com/Wekfest23)",
+ "licence": "CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)",
+ "source": "https://sketchfab.com/3d-models/toyota-gr-supra-371c9c1ded6440699b7c261c0fb82a2c",
+ "warnings": [
+  "rim and tyre are one piece: parted at 0.74 of the radius (rim_radius)",
+  "guessed: Coloured -> black (3.45 m2)"
+ ]
+}

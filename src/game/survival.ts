@@ -1,6 +1,6 @@
 // The car as a machine that fails: fuel, body, reliability, tyres, nitro. Turns all of it into the player's VehicleMods.
 import { T } from '../core/lang.ts';
-import type { Controls, GameEvents, PlayerVehicle, Survival, VehicleMods } from '../core/types.ts';
+import type { Controls, GameEvents, PlayerVehicle, RepairPart, Survival, VehicleMods } from '../core/types.ts';
 import type { Bus } from '../core/events.ts';
 import type { Rng } from '../core/math.ts';
 import { STALLS, type Effective } from './data.ts';
@@ -29,6 +29,14 @@ export class SurvivalSim {
   /** false: these tyres do not care. */
   spikes(): boolean { if (this.e.spikeProof) return false; this.s.puncture = this.e.runFlat ? RUNFLAT_TIME : FLAT_TIME; this.events.emit('puncture', {}); return true; }
   nearMiss() { this.s.nitro = Math.min(this.s.nitroMax, this.s.nitro + this.s.nitroMax * 0.22); }
+  /** Points short of whole: seconds of a flat, body, reliability. */
+  missing(k: RepairPart): number { const s = this.s; return k === 'tyre' ? s.puncture : Math.max(0, k === 'body' ? s.durabilityMax - s.durability : this.e.reliability - s.reliability); }
+  /** n points of work on it. An engine made whole runs again. */
+  mend(k: RepairPart, n: number) {
+    const s = this.s, left = this.missing(k) - n, done = left < 1e-6;
+    if (k === 'tyre') s.puncture = done ? 0 : left; else if (k === 'body') s.durability = done ? Math.max(s.durability, s.durabilityMax) : s.durabilityMax - left;
+    else { s.reliability = done ? Math.max(s.reliability, this.e.reliability) : this.e.reliability - left; if (done) { s.misfire = 0; s.stalled = false; s.cranks = 0; this.quiet = Math.max(this.quiet, 4); } }
+  }
   addFuel(l: number) { this.s.fuel = Math.min(this.s.tank, this.s.fuel + l); this.outTold = false; }
 
   /** wet: grip factor of the weather on the surface under the car; rescue pays and returns litres. */
@@ -38,11 +46,11 @@ export class SurvivalSim {
     // the starter
     if (s.stalled) {
       s.cranksNeeded = s.reliability < 45 ? 4 : 3;
-      if ((c.press.crank || c.press.engine || tap) && this.crankWait <= 0 && s.fuel > 0) { this.crankWait = 0.12; s.cranks++; const ok = s.cranks >= s.cranksNeeded; this.events.emit('crank', { ok }); if (ok) { s.stalled = false; s.cranks = 0; this.quiet = 5.5; say(T('点着了，走！'), 'good'); } }
-    } else if (c.press.engine) { this.engineOff = !this.engineOff; say(this.engineOff ? T('熄火潜伏') : T('引擎启动'), 'info'); if (!this.engineOff) this.events.emit('crank', { ok: true }); }
+      if ((c.press.crank || c.press.engine || tap) && this.crankWait <= 0 && s.fuel > 0) { this.crankWait = 0.12; s.cranks++; const ok = s.cranks >= s.cranksNeeded; this.events.emit('crank', { ok }); if (ok) { s.stalled = false; s.cranks = 0; this.quiet = 5.5; say(T('打着火了，走！'), 'good'); } }
+    } else if (c.press.engine) { this.engineOff = !this.engineOff; say(this.engineOff ? T('已熄火') : T('已点火'), 'info'); if (!this.engineOff) this.events.emit('crank', { ok: true }); }
     else if (this.engineOff && tap) { this.engineOff = false; this.events.emit('crank', { ok: true }); }
     // fuel
-    if (s.fuel <= 0 && !this.outTold) { this.outTold = true; say(T('没油了！呼叫应急送油'), 'bad'); }
+    if (s.fuel <= 0 && !this.outTold) { this.outTold = true; say(T('没油了！快叫应急送油'), 'bad'); }
     const nitroAsk = c.nitro && c.throttle > 0.1 && this.running && s.misfire <= 0; if (s.nitro < 1) this.nitroLock = true; else if (!c.nitro || s.nitro > s.nitroMax * 0.12) this.nitroLock = false; const nitro = nitroAsk && !this.nitroLock;
     if (this.running) s.fuel = Math.max(0, s.fuel - e.burn * Math.max(0.02, c.throttle) * (nitro ? 1.45 : 1) * (ratio < LEAK_AT ? 1.35 : 1) * dt);
     s.nitro = nitro ? Math.max(0, s.nitro - NITRO_BURN * dt) : Math.min(s.nitroMax, s.nitro + NITRO_FILL * dt);
@@ -53,13 +61,13 @@ export class SurvivalSim {
     if (!e.neverStall && this.running && this.quiet <= 0 && s.misfire <= 0 && (c.throttle > 0.75 || nitro) && s.reliability < 92) {
       const u = (92 - s.reliability) / 100, rate = u * u * 0.42 * (nitro ? 2.3 : 1) * (ratio < 0.4 ? 1.8 : 1) * (tap ? 12 : 1);
       if (this.rng.next() < rate * dt) {
-        if (this.rng.next() < (s.reliability < 60 ? 0.38 : 0.2)) { if (this.stalls) { s.stalled = true; s.cranks = 0; s.cranksNeeded = s.reliability < 45 ? 4 : 3; this.quiet = 7.5; this.events.emit('stall', {}); say(T('引擎熄火！连点打火'), 'bad'); } }
+        if (this.rng.next() < (s.reliability < 60 ? 0.38 : 0.2)) { if (this.stalls) { s.stalled = true; s.cranks = 0; s.cranksNeeded = s.reliability < 45 ? 4 : 3; this.quiet = 7.5; this.events.emit('stall', {}); say(T('熄火了！连续点火'), 'bad'); } }
         else { s.misfire = 0.7; this.quiet = 4.2; this.events.emit('misfire', {}); }
       }
     }
     // help on the road
     const low = s.fuel < s.tank * LOW_FUEL; s.canRescue = low && this.refuelling <= 0; s.canTow = low && heat < 0.05 && tow;
-    if (c.press.refuel && !this.refuelling) { if (low) { this.refuelling = 2.5; say(v > 2 ? T('停稳，送油的马上到') : T('送油的来了，别动'), 'info'); } else say(T('油还够，别浪费'), 'info'); }
+    if (c.press.refuel && !this.refuelling) { if (low) { this.refuelling = 2.5; say(v > 2 ? T('先停稳，才能加油') : T('送油的来了，别动'), 'info'); } else say(T('油还够，不用送油'), 'info'); }
     if (this.refuelling > 0) { if (v < 2) this.refuelling -= dt; else this.refuelling = Math.min(2.5, this.refuelling + dt * 0.5); if (!low) this.refuelling = 0; else if (this.refuelling <= 0) { this.refuelling = 0; const l = rescue(); this.addFuel(l); s.stalled = false; this.engineOff = false; this.quiet = 4; this.events.emit('refuelled', {}); } }
     s.refuel = this.refuelling > 0 ? 1 - this.refuelling / 2.5 : 0;
     // what the car feels

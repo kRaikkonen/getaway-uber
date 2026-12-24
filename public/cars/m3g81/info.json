@@ -1,0 +1,63 @@
+{
+ "id": "m3g81",
+ "name": "BMW M3 Touring (G81)",
+ "file": "BMW_M3_Touring_G81.glb",
+ "scale": 0.996465,
+ "length": 4.794,
+ "wheelbase": 2.8599,
+ "pivots": {
+  "FL": [
+   -0.7858,
+   0.3615,
+   -1.4299
+  ],
+  "FR": [
+   0.7858,
+   0.3615,
+   -1.4299
+  ],
+  "RL": [
+   -0.7858,
+   0.3615,
+   1.4299
+  ],
+  "RR": [
+   0.7858,
+   0.3615,
+   1.4299
+  ]
+ },
+ "radius": {
+  "F": 0.3615,
+  "R": 0.3615
+ },
+ "tyre_width": {
+  "F": 0.308,
+  "R": 0.308
+ },
+ "box": [
+  [
+   -1.0345,
+   0.1087,
+   -2.2826
+  ],
+  [
+   1.0385,
+   1.4757,
+   2.5114
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.24,
+  2.44
+ ],
+ "title": "BMW m3 Competition Tourning [g81]",
+ "author": "Black Snow (https://sketchfab.com/BlackSnow02)",
+ "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "source": "https://sketchfab.com/3d-models/bmw-m3-competition-tourning-g81-e2a4d608b2034e639c7eb6a2ef8dbfa1",
+ "warnings": [
+  "no material is called paint: took m3g81law (12.5 m2 seen)",
+  "guessed: m3g81law_Windshield_frit -> glossy (0.57 m2), m3g81law_detail -> black (0.28 m2)"
+ ]
+}

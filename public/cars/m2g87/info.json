@@ -1,0 +1,62 @@
+{
+ "id": "m2g87",
+ "name": "BMW M2 (G87)",
+ "file": "BMW_M2_G87.glb",
+ "scale": 1.000762,
+ "length": 4.58,
+ "wheelbase": 2.7513,
+ "pivots": {
+  "FL": [
+   -0.7777,
+   0.3567,
+   -1.3756
+  ],
+  "FR": [
+   0.7777,
+   0.3567,
+   -1.3756
+  ],
+  "RL": [
+   -0.7777,
+   0.3567,
+   1.3756
+  ],
+  "RR": [
+   0.7777,
+   0.3567,
+   1.3756
+  ]
+ },
+ "radius": {
+  "F": 0.3567,
+  "R": 0.3567
+ },
+ "tyre_width": {
+  "F": 0.324,
+  "R": 0.324
+ },
+ "box": [
+  [
+   -1.04,
+   0.1048,
+   -2.2211
+  ],
+  [
+   1.042,
+   1.4281,
+   2.3589
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.21,
+  1.88
+ ],
+ "title": "BMW M2 g87 [Free]",
+ "author": "Black Snow (https://sketchfab.com/BlackSnow02)",
+ "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "source": "https://sketchfab.com/3d-models/bmw-m2-g87-free-125412579b244790b27b2a7839527c6e",
+ "warnings": [
+  "guessed: m2g87undg_Windshield_frit -> glossy (0.50 m2)"
+ ]
+}

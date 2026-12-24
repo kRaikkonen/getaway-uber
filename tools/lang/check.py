@@ -9,5 +9,5 @@ print('places', [n for n in {p.get('name', '') for p in c['pois']} if re.search(
 for f in open('tools/lang/files.txt').read().split():
     for i, l in enumerate(open(f, encoding='utf8'), 1):
         l = re.sub(r'(^|\s)//.*$', '', l); l = re.sub(r'/\*.*?\*/', '', l)
-        l = re.sub(r"T\('(?:[^'\\]|\\.)*'\)|T`[^`]*`", '', l)
+        l = re.sub(r"(?:T|say)\('(?:[^'\\]|\\.)*'\)|(?:T|say)`[^`]*`", '', l)
         if re.search('[一-鿿]', l): print(f, i, re.findall('.{0,30}[一-鿿]+.{0,20}', l)[:3])

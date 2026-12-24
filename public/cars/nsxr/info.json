@@ -1,0 +1,62 @@
+{
+ "id": "nsxr",
+ "name": "1992 Honda NSX-R",
+ "file": "Honda_NSXR_NA1_1992.glb",
+ "scale": 100.653228,
+ "length": 4.43,
+ "wheelbase": 2.5323,
+ "pivots": {
+  "FL": [
+   -0.7623,
+   0.2946,
+   -1.2662
+  ],
+  "FR": [
+   0.7623,
+   0.2946,
+   -1.2662
+  ],
+  "RL": [
+   -0.7789,
+   0.3172,
+   1.2662
+  ],
+  "RR": [
+   0.7789,
+   0.3172,
+   1.2662
+  ]
+ },
+ "radius": {
+  "F": 0.2946,
+  "R": 0.3172
+ },
+ "tyre_width": {
+  "F": 0.207,
+  "R": 0.228
+ },
+ "box": [
+  [
+   -0.978,
+   0.1079,
+   -2.1964
+  ],
+  [
+   0.978,
+   1.1676,
+   2.2336
+  ]
+ ],
+ "drive": "right",
+ "cabin": [
+  -1.58,
+  2.23
+ ],
+ "title": "1992 Honda NSX-R",
+ "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+ "licence": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+ "source": "https://sketchfab.com/3d-models/1992-honda-nsx-r-a21edb35a7714774a10b74642e815ca2",
+ "warnings": [
+  "guessed: untitledMI_Exhaust1 -> trim (3.35 m2), untitledMI_1213010002 -> glossy (1.31 m2)"
+ ]
+}

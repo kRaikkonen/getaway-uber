@@ -1,9 +1,10 @@
 // The garage: save file, cars, workshop, market. Raids and races only touch it through the methods here.
+import { MORE } from '../vehicle/more.ts';
 import { T } from '../core/lang.ts';
 import type { CarModel, Command, CommandResult, OwnedCar, PartId, Profile, RelicId, TurfKey, UpgradeKey } from '../core/types.ts';
 import type { Rng } from '../core/math.ts';
 import { WEATHER_KINDS } from '../render/weather.ts';
-import { DIMS, FACTORY_PAINT, LEGENDS, MAX_PARTS, PAINT_COST, PARTS, RELICS, SPECS, TURF, UPGRADES, effective, garageSlots, noUpgrades, part, refuelCost, repairCost, scrapValue, sellPrice, serviceCost, spec, turfRow, upgradeCost, upgradeRow } from './data.ts';
+import { BOSSES, DIMS, FACTORY_PAINT, LEGENDS, MAX_PARTS, PAINT_COST, RIM_COST, isRim, PARTS, RELICS, SPECS, TURF, UPGRADES, effective, garageSlots, noUpgrades, part, refuelCost, repairCost, scrapValue, sellPrice, serviceCost, spec, turfRow, upgradeCost, upgradeRow } from './data.ts';
 
 export const SAVE_KEY = 'getaway_uber_save';
 export const SAVE_VERSION = 2;
@@ -24,7 +25,7 @@ export function trialCars(): OwnedCar[] {
 export function freshProfile(): Profile {
   return {
     version: SAVE_VERSION, cash: 950, cars: [loaner()], selected: 'loaner', stashParts: {}, turf: { bodyshop: 0, tank: 0, scanner: 0, stash: 0, museum: 0 }, museum: {},
-    bosses: 0, market: [], stats: { raids: 0, extracted: 0, busted: 0, wrecked: 0, earned: 0, bestStreak: 0 }, settings: { muted: false, camera: 0, kmh: true, weather: 'random' },
+    beaten: [], market: [], stats: { raids: 0, extracted: 0, busted: 0, wrecked: 0, earned: 0, bestStreak: 0 }, settings: { muted: false, camera: 0, kmh: true, gforce: false, weather: 'random', hour: 0 },
   };
 }
 /** Any earlier or damaged save becomes a valid profile of today; what cannot be read falls back to a new game's value. */
@@ -43,20 +44,22 @@ export function migrate(raw: any): Profile {
     const upgrades = noUpgrades();
     for (const u of UPGRADES) upgrades[u.key] = Math.floor(num(c.upgrades?.[u.key], 0, 0, u.max));
     const parts = (Array.isArray(c.parts) ? c.parts : []).filter((x: PartId, i: number, a: PartId[]) => PARTS.some((q) => q.id === x) && a.indexOf(x) === i).slice(0, MAX_PARTS);
-    const car: OwnedCar = { uid, model, loaner: false, legendary: !!c.legendary, name: typeof c.name === 'string' ? T(c.name) : spec(model).name, paint: num(c.paint, FACTORY_PAINT[model], 0, 0xffffff), livery: typeof c.livery === 'string' ? c.livery : '', upgrades, parts, durability: 0, fuel: 0, reliability: 0, raids: Math.floor(num(c.raids, 0)) };
+    const car: OwnedCar = { uid, model, loaner: false, legendary: !!c.legendary, name: typeof c.name === 'string' ? T(c.name) : spec(model).name, paint: num(c.paint, FACTORY_PAINT[model], 0, 0xffffff), livery: typeof c.livery === 'string' ? c.livery : '', ...(isRim(c.rim) ? { rim: c.rim } : {}), upgrades, parts, durability: 0, fuel: 0, reliability: 0, raids: Math.floor(num(c.raids, 0)) };
     const e = effective(car);
     car.durability = num(c.durability, e.durability, 1, e.durability); car.fuel = num(c.fuel, e.tank, 0, e.tank); car.reliability = num(c.reliability, e.reliability, 15, e.reliability);
     p.cars.push(car);
   }
   if (raw.chose === true) p.chose = true;
+  if ((raw.cars ?? []).some?.((c: any) => c?.loaner && c.livery === 'wide')) { const l = p.cars.find((c) => c.loaner); if (l) l.livery = 'wide'; }
   p.selected = seen.has(raw.selected) ? raw.selected : p.cars[p.cars.length - 1].uid;
   for (const q of PARTS) { const n = Math.floor(num(raw.stashParts?.[q.id], 0, 0, 99)); if (n) p.stashParts[q.id] = n; }
   for (const t of TURF) p.turf[t.key] = Math.floor(num(raw.turf?.[t.key], 0, 0, t.costs.length));
   for (const r of RELICS) { const n = Math.floor(num(raw.museum?.[r.id], 0, 0, 9999)); if (n) p.museum[r.id] = n; }
-  p.bosses = Math.floor(num(raw.bosses, 0, 0, 4));
+  // before the two new ones came there was only a count of the four
+  p.beaten = Array.isArray(raw.beaten) ? BOSSES.map((b) => b.livery).filter((l) => raw.beaten.includes(l)) : ['boss1', 'boss2', 'boss3', 'boss4'].slice(0, Math.floor(num(raw.bosses, 0, 0, 4)));
   if (Array.isArray(raw.market)) p.market = raw.market.filter((m: any) => m && PARTS.some((q) => q.id === m.part)).slice(0, 2).map((m: any) => ({ part: m.part, price: Math.round(num(m.price, part(m.part).value)), sold: !!m.sold }));
   for (const k of Object.keys(p.stats) as (keyof Profile['stats'])[]) p.stats[k] = num(raw.stats?.[k], 0);
-  p.settings = { muted: !!raw.settings?.muted, camera: Math.floor(num(raw.settings?.camera, 0, 0, 4)), kmh: raw.settings?.kmh !== false, weather: WEATHER_KINDS.includes(raw.settings?.weather) ? raw.settings.weather : 'random' };
+  p.settings = { muted: !!raw.settings?.muted, camera: Math.floor(num(raw.settings?.camera, 0, 0, 4)), kmh: raw.settings?.kmh !== false, gforce: raw.settings?.gforce === true, weather: WEATHER_KINDS.includes(raw.settings?.weather) ? raw.settings.weather : 'random', hour: Math.floor(num(raw.settings?.hour, 0, 0, 2)) };
   return p;
 }
 
@@ -76,7 +79,7 @@ export class Garage {
   /** The free cars come and go; what was painted, and which one stood there, is remembered. */
   setTrial(on: boolean) {
     const p = this.profile, w = this.was, old = [...p.cars.filter((c) => c.trial), ...(Array.isArray(w?.cars) ? w.cars : [])]; this.trial = on; p.cars = p.cars.filter((c) => !c.trial);
-    if (on) { for (const c of trialCars()) { const o = old.find((x) => x?.uid === c.uid); if (o) { c.paint = num(o.paint, c.paint, 0, 0xffffff); if (o.livery === '') c.livery = ''; } p.cars.push(c); } if (typeof w?.selected === 'string' && this.car(w.selected)) p.selected = w.selected; }
+    if (on) { for (const c of trialCars()) { const o = old.find((x) => x?.uid === c.uid); if (o) { c.paint = num(o.paint, c.paint, 0, 0xffffff); if (o.livery === '') c.livery = ''; if (isRim(o.rim)) c.rim = o.rim; } p.cars.push(c); } if (typeof w?.selected === 'string' && this.car(w.selected)) p.selected = w.selected; }
     this.was = null; if (!this.car(p.selected)) p.selected = p.cars[p.cars.length - 1].uid;
     if (on && !p.chose && this.selected.loaner) p.selected = 'try-wrx';   // who has never picked a car starts in the WRX
   }
@@ -101,7 +104,7 @@ export class Garage {
     if (p.cars[i].loaner) this.freshenLoaner(); else if (p.cars[i].trial) this.freshenTrial(); else p.cars.splice(i, 1);
     if (!this.car(p.selected)) p.selected = p.cars[p.cars.length - 1].uid;
   }
-  freshenLoaner() { const i = this.profile.cars.findIndex((c) => c.loaner); if (i < 0) this.profile.cars.unshift(loaner()); else Object.assign(this.profile.cars[i], loaner()); }
+  freshenLoaner() { const i = this.profile.cars.findIndex((c) => c.loaner); if (i < 0) this.profile.cars.unshift(loaner()); else { const wide = this.profile.cars[i].livery === 'wide'; Object.assign(this.profile.cars[i], loaner(), wide ? { livery: 'wide' } : {}); } }
   freshenTrial() { for (const c of this.profile.cars) if (c.trial) { const e = effective(c); c.durability = e.durability; c.fuel = e.tank; c.reliability = e.reliability; c.raids = 0; } }
   addPart(id: PartId, n = 1) { const s = this.profile.stashParts; const v = (s[id] ?? 0) + n; if (v > 0) s[id] = v; else delete s[id]; }
   addRelic(id: RelicId) { this.profile.museum[id] = (this.profile.museum[id] ?? 0) + 1; }
@@ -115,7 +118,7 @@ export class Garage {
   /** Everything the garage screen can do; false when the command is not the garage's. */
   cmd(c: Command): CommandResult | null {
     const p = this.profile;
-    const owned = (uid: string) => { const x = this.car(uid); return !x ? T('没有这辆车') : x.loaner ? T('借来的车不能动') : x.trial && c.t !== 'paint' ? T('试驾车不能动，想改装就去车行买一台') : x; };
+    const owned = (uid: string) => { const x = this.car(uid); return !x ? T('没有这辆车') : x.loaner ? T('借来的车不能改') : x.trial && c.t !== 'paint' && c.t !== 'wheels' ? T('试驾车不能改，想改装去车行买一台') : x; };
     switch (c.t) {
       case 'select': if (!this.car(c.uid)) return no(T('没有这辆车')); p.selected = c.uid; p.chose = true; return this.done();
       case 'buy': {
@@ -136,16 +139,26 @@ export class Garage {
       }
       case 'paint': {
         const x = owned(c.uid); if (typeof x === 'string') return no(x);
-        if (x.livery && !x.trial) return no(T('专属涂装，舍不得喷'));
+        if (x.livery && x.livery !== 'wide' && !x.trial) return no(T('专属涂装，不能重喷')); if (MORE[x.model]?.fixedPaint) return no(T('这身涂装不能喷漆'));
         if (!(c.color >= 0 && c.color <= 0xffffff)) return no(T('没有这种颜色'));
         if (x.paint === c.color) return no(T('已经是这个颜色'));
         if (!x.trial && !this.pay(PAINT_COST)) return no(T('钱不够'));
-        x.paint = c.color; x.livery = ''; return this.done();
+        x.paint = c.color; if (x.livery !== 'wide') x.livery = ''; return this.done();
+      }
+      case 'wheels': {   // '' puts the car's own back, for nothing
+        const x = owned(c.uid); if (typeof x === 'string') return no(x);
+        if (c.rim && !isRim(c.rim)) return no(T('没有这种轮毂')); if ((x.rim ?? '') === c.rim) return no(T('已经装着这套'));
+        if (c.rim && !x.trial && !this.pay(RIM_COST)) return no(T('钱不够'));
+        if (c.rim) x.rim = c.rim; else delete x.rim; return this.done();
+      }
+      case 'body': {   // the Altima's wide body: free, on every one of them, the loaner too
+        const x = this.car(c.uid); if (!x) return no(T('没有这辆车')); if (x.model !== 'altima' || (x.livery && x.livery !== 'wide')) return no(T('这辆车没有宽体套件'));
+        x.livery = c.wide ? 'wide' : ''; return this.done();
       }
       case 'repair': case 'refuel': case 'service': {
-        const x = owned(c.uid); if (typeof x === 'string') return no(x === T('借来的车不能动') ? T('借来的车每次都给你弄好') : x);
+        const x = owned(c.uid); if (typeof x === 'string') return no(x === T('借来的车不能改') ? T('借来的车会自动修好') : x);
         const cost = (c.t === 'repair' ? repairCost : c.t === 'refuel' ? refuelCost : serviceCost)(p, x), e = effective(x);
-        if (!cost) return no(c.t === 'repair' ? T('车身完好') : c.t === 'refuel' ? T('油是满的') : T('状态正好'));
+        if (!cost) return no(c.t === 'repair' ? T('车身完好') : c.t === 'refuel' ? T('油是满的') : T('不用保养'));
         // short of money: do what the money buys
         const share = Math.min(1, p.cash / cost);
         if (share < 0.05) return no(T('钱不够'));
@@ -161,7 +174,7 @@ export class Garage {
       case 'fit': {
         const x = owned(c.uid); if (typeof x === 'string') return no(x);
         if (!p.stashParts[c.part]) return no(T('仓库里没有'));
-        if (x.parts.includes(c.part)) return no(T('已装同款'));
+        if (x.parts.includes(c.part)) return no(T('这件装过了'));
         if (x.parts.length >= MAX_PARTS) return no(T('每车最多 2 件'));
         const before = effective(x); this.addPart(c.part, -1); x.parts.push(c.part); this.grow(x, before);
         return this.done();
@@ -179,11 +192,11 @@ export class Garage {
       }
       case 'sellPart': if (!p.stashParts[c.part]) return no(T('仓库里没有')); this.addPart(c.part, -1); p.cash += sellPrice(c.part); return this.done();
       case 'buyOffer': {
-        const o = p.market[c.i]; if (!o || o.sold) return no(T('已经卖掉了'));
+        const o = p.market[c.i]; if (!o || o.sold) return no(T('这件已经买了'));
         if (!this.pay(o.price)) return no(T('钱不够'));
         o.sold = true; this.addPart(o.part); return this.done();
       }
-      case 'setting': if (c.key === 'weather') { if (!WEATHER_KINDS.includes(c.value)) return no(T('没有这种天气')); p.settings.weather = c.value; return this.done(); } (p.settings as any)[c.key] = c.key === 'camera' ? Math.max(0, Math.min(4, Math.floor(+c.value || 0))) : !!c.value; return this.done();
+      case 'setting': if (c.key === 'weather') { if (!WEATHER_KINDS.includes(c.value)) return no(T('没有这种天气')); p.settings.weather = c.value; return this.done(); } (p.settings as any)[c.key] = c.key === 'camera' ? Math.max(0, Math.min(4, Math.floor(+c.value || 0))) : c.key === 'hour' ? Math.max(0, Math.min(2, Math.floor(+c.value || 0))) : !!c.value; return this.done();
       case 'reset': this.reset(); return OK;
     }
     return null;

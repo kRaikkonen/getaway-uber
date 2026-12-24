@@ -1,0 +1,62 @@
+{
+ "id": "m3e92",
+ "name": "2010 BMW M3 (E92)",
+ "file": "BMW_M3_E92_2010.glb",
+ "scale": 0.896447,
+ "length": 4.641,
+ "wheelbase": 2.761,
+ "pivots": {
+  "FL": [
+   -0.7711,
+   0.31,
+   -1.3805
+  ],
+  "FR": [
+   0.7711,
+   0.31,
+   -1.3805
+  ],
+  "RL": [
+   -0.7612,
+   0.31,
+   1.3805
+  ],
+  "RR": [
+   0.7612,
+   0.31,
+   1.3805
+  ]
+ },
+ "radius": {
+  "F": 0.31,
+  "R": 0.31
+ },
+ "tyre_width": {
+  "F": 0.245,
+  "R": 0.286
+ },
+ "box": [
+  [
+   -0.9984,
+   0.083,
+   -2.2172
+  ],
+  [
+   0.9984,
+   1.3714,
+   2.4234
+  ]
+ ],
+ "drive": "left",
+ "cabin": [
+  -1.37,
+  2.02
+ ],
+ "title": "2010 BMW M3 (E92)",
+ "author": "ilvskf (https://sketchfab.com/ilvskf)",
+ "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "source": "https://sketchfab.com/3d-models/2010-bmw-m3-e92-1b61f48d5ebc4d9d94ac5f76ef1aede4",
+ "warnings": [
+  "guessed: exhaust -> chrome (0.25 m2), EXT_MASKS.001 -> badge (0.09 m2)"
+ ]
+}
